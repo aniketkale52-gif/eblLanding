@@ -78,3 +78,16 @@ const feeText = c => c.fee ? '₹' + c.fee.toLocaleString('en-IN') : 'Free';
 console.assert(new Set(COURSES.map(c => c.id)).size === COURSES.length, 'course ids are unique');
 console.assert(Object.keys(DEGREES).every(d => COURSES.filter(c => fits(c, d)).length >= 3), 'every degree finds 3 courses');
 console.assert(!fits(COURSES.find(c => c.id === 'customer'), 'non'), 'graduate courses stay hidden for non-graduates');
+
+// A small picture of the work itself, for course cards and student stories
+const SCENES = {
+  ledger: '<p class="g pp"><i></i><u style="--w:46%"></u><b>+ ₹2,500</b></p><p class="g pp"><i></i><u style="--w:34%"></u><b>− ₹800</b></p><p class="g pp"><i></i><u style="--w:52%"></u><b>+ ₹1,200</b></p>',
+  sheet: '<div class="sg">' + [18, 24, 31, 73, 12, 9, 16, 37, 30, 33, 47, 110].map((n, i) => `<span class="g${i % 4 === 3 ? ' on' : ''}">${n}</span>`).join('') + '</div>',
+  check: [64, 48, 56].map(w => `<p class="g pp"><svg class="im" aria-hidden="true"><use href="#i-check"/></svg><u style="--w:${w}%"></u></p>`).join(''),
+  code: '<div class="dots"><i></i><i></i><i></i></div><p class="g pp cd"><u style="--w:22%;--k:var(--v6)"></u><u style="--w:34%"></u></p><p class="g pp cd in"><u style="--w:30%;--k:var(--g4)"></u><u style="--w:24%;--k:#9DB32E"></u></p><p class="g pp cd in"><u style="--w:46%"></u></p><p class="g pp cd"><u style="--w:16%;--k:var(--v6)"></u></p>',
+  talk: '<p class="g pp bb">Hi, how can I help?</p><p class="g pp bb me">I’d like to know more</p>',
+  chart: '<div class="ch">' + [34, 52, 44, 70, 62, 92].map(h => `<i class="g" style="--h:${h}%"></i>`).join('') + '</div>',
+};
+const SCENE_FOR = { card: 'ledger', calc: 'sheet', file: 'sheet', shield: 'check', check: 'check', box: 'check', cloud: 'code', code: 'code', bolt: 'code', head: 'talk', chat: 'talk', heart: 'talk', mic: 'talk', pie: 'chart', trend: 'chart' };
+const scene = k => { const n = SCENE_FOR[k] || k; return `<span class="scn s-${n}" aria-hidden="true">${SCENES[n].replace(/<(\/?)(p|div)\b/g, '<$1span')}</span>` };
+document.querySelectorAll('[data-scene]').forEach(e => e.innerHTML = scene(e.dataset.scene));

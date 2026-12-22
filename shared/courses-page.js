@@ -5,9 +5,8 @@ const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 gsap.registerPlugin(ScrollTrigger); gsap.defaults({ ease: 'power3.out', duration: .9 });
 if (still) gsap.globalTimeline.timeScale(1000);
 const rise = (els, o = {}) => gsap.fromTo(els, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .06, clearProps: 'transform', overwrite: true, ...o });
-const bridge = '<svg class="br" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 150 C 120 140 290 100 410 20"/><path pathLength="1" d="M-10 172 C 130 162 300 128 410 58"/></svg>';
 const place = c => c.online ? 'Online, on your own time' : 'At an academy and online';
-const card = c => `<li><a class="cc ${c.topic}" href="#${c.id}"><span class="art">${bridge}<span class="lg">${icon(c.icon)}</span><span class="tag">${TOPICS[c.topic]}</span></span>
+const card = c => `<li><a class="cc ${c.topic}" href="#${c.id}"><span class="art">${scene(c.icon)}<span class="lg">${icon(c.icon)}</span><span class="tag">${TOPICS[c.topic]}</span></span>
   <h3>${c.name}</h3><p>${c.line}</p><span class="meta"><span>${icon('clock')}${c.hours} hours</span><b>${feeText(c)}</b></span></a></li>`;
 
 /* ---------- list ---------- */
@@ -37,7 +36,7 @@ function detail(c) {
     <div><nav class="crumb" aria-label="Breadcrumb"><a href="#courses">${icon('arrow')}All courses</a></nav>
       <h1 tabindex="-1">${c.name}</h1><p class="lead">${c.line}</p>
       <div class="ctas">${reg}</div></div>
-    <div class="big" aria-hidden="true">${bridge}<span class="lg">${icon(c.icon)}</span></div>
+    <div class="big" aria-hidden="true">${scene(c.icon)}<span class="lg">${icon(c.icon)}</span></div>
   </div></section>
   <section class="body"><div class="wrap split">
     <div class="main">
@@ -77,7 +76,7 @@ function route() {
     if (!first) $('#detail h1').focus({ preventScroll: true });
     rise('.det .wrap>div:first-child>*', { stagger: .09 });
     gsap.fromTo('.big', { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out' });
-    gsap.fromTo('.big .br path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: .15, ease: 'power2.inOut' });
+    gsap.fromTo('.big .g', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: .09, duration: .6, ease: 'back.out(1.6)' });
     gsap.from('.who .im', { scale: 0, duration: .42, stagger: .08, ease: 'back.out(2.2)', scrollTrigger: { trigger: '.who', start: 'top 97%', once: true } });
     rise('.facts', { delay: .25 }); rise('.blk', { delay: .3, stagger: .1 });
   }

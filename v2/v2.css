@@ -87,7 +87,6 @@ body{background:#FBFAFF}
 
 /* footer: Riya on the band, links on cards */
 .zfoot{position:relative;margin-top:150px;padding:96px 0 40px;border-radius:64px 64px 0 0;background:linear-gradient(170deg,#C9C1F0,#DCD6F5 55%,#EEEAFA)}
-.zfoot .arcs{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:inherit}
 .zend{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:40px;margin-bottom:64px}.zend h2{font-size:clamp(46px,6.6vw,98px);line-height:.98;margin:0 0 34px}
 .zend img{position:absolute;right:10px;bottom:-70px;width:520px}
 .zft{display:grid;grid-template-columns:1.1fr 1.5fr 1fr;gap:20px}.zft>*{border-radius:40px;background:#fff;padding:34px;font-size:17px}
