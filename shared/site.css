@@ -390,3 +390,7 @@ li:nth-child(2)>.cr1 .lg{background:var(--g3);color:var(--navy);--tint:#fff}li:n
 .glow::before{content:"";position:absolute;inset:-3px;pointer-events:none;border-radius:43px;padding:3px;background-image:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),radial-gradient(circle,#b9b0f4,#f4b3cf 30%,#fbd3a2 55%,#a9e3cd 80%,#b9b0f4);background-size:100% 100%,260% 260%;animation:glasslight 9s cubic-bezier(.45,0,.55,1) infinite alternate;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 @keyframes glasslight{0%{background-position:0 0,0% 30%}50%{background-position:0 0,100% 0%}100%{background-position:0 0,60% 100%}}
 @media (prefers-reduced-motion:reduce){:is(.cc,.cr1,.job,.ci,.sto,.c,.stepsp li):hover,:is(.cc,.cr1,.job):hover .lg,.stepsp li:hover .n{translate:none;scale:none;rotate:none}}
+/* review only: V1 | V2 switch */
+.vsw{position:fixed;left:16px;bottom:16px;z-index:55;display:flex;padding:4px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 30px rgba(29,36,59,.2);font:700 14px/1 var(--sans)}
+.vsw a{display:grid;place-items:center;min-width:44px;height:36px;border-radius:999px;color:var(--navy)}.vsw [aria-current]{background:var(--v6);color:#fff}
+@media (max-width:640px){.vsw{bottom:88px;left:12px}}

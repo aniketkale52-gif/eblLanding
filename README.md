@@ -1,13 +1,17 @@
 # EduBridge Learning: landing page
 
-Design prototype. Plain HTML, CSS and JavaScript, no build step: open `index.html`.
+Design prototype. Plain HTML, CSS and JavaScript, no build step: open `index.html`, which goes to the latest version.
 
-- `index.html`: landing page
-- `courses.html`: course list; `courses.html#java` opens one course
-- `courses.js`: the course list used by both pages
-- `site.css`, `courses.css`: styles
-- `courses-page.js`: search, filters and course details
+- `v1/`: the violet design
+- `v2/`: the light design (`v2.css` holds its own styles)
+- `shared/`: used by both versions: images, fonts, base styles, the course list (`courses.js`) and the course pages
+- In each version, `courses.html` is the course list and `courses.html#java` opens one course
 
-Register, Log in and the invite code are not connected yet. Scores, job matches and other figures are examples or still to be approved.
+To start a V3: copy `v2/` to `v3/`, add `'v3'` to `shared/version.js`, and change `v2` to `v3` in the root `index.html`.
+A change in `shared/` affects every version.
+
+Before launch, delete `shared/version.js` (the V1 | V2 switch) and its script tags.
+
+Register and Log in are not connected yet. Scores, job matches and other figures are examples or still to be approved.
 
 Credits: IconaMoon icons, GSAP, Source Serif 4 and Source Sans 3 (OFL), interview video from Pexels.
