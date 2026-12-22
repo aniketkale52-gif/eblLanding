@@ -5,7 +5,7 @@ Design prototype. Plain HTML, CSS and JavaScript, no build step: open `index.htm
 - `v1/`: the violet design
 - `v2/`: the light design (`v2.css` holds its own styles)
 - `shared/`: used by both versions: images, fonts, base styles, the course list (`courses.js`) and the course pages
-- `shared/flow.css` and `shared/flow.js`: the sections added for the flow review. Grey dashed boxes are content still to come
+- `shared/flow.css` and `shared/flow.js`: the sections added for the flow review. Photos and logos in `shared/assets/real` come from edubridgeindia.com and bridgebeyond.in
 - `about.html` in each version is the About us page
 - In each version, `courses.html` is the course list and `courses.html#java` opens one course
 
