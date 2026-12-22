@@ -32,3 +32,23 @@ ul.x-mods li::before{content:none}
 @media (max-width:640px){.x-sm{padding:52px 0}.x-logos{grid-template-columns:1fr 1fr}.x-band{padding:32px 22px;border-radius:40px}.x-card{padding:22px;border-radius:30px}.x-cards.x4{grid-template-columns:1fr}.x-toast{bottom:150px;border-radius:24px}}
 @media (max-width:940px){.x-ceo{height:340px}.x-row>.x-faces{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.x-row>.x-faces{grid-template-columns:1fr 1fr}.hv .x-pic,.x-band .x-pic{height:230px}.x-logo{height:88px}}
+
+/* Calm type scale for every page. This file loads last, so these sizes win over site.css, courses.css and v2.css. */
+.hv h1,.zh h1{font-size:clamp(38px,4.4vw,60px);line-height:1.08;letter-spacing:-.022em}.hv h1{margin:20px 0 26px}.zh h1{max-width:760px}
+.hv.sub h1{font-size:clamp(34px,3.7vw,50px);line-height:1.1;margin:18px 0 22px}
+h2,.head h2,.x-sm h2,#programmes h2,.x-band h2,.x-two h2,.x-h h2,.zbox h2{font-size:clamp(27px,2.8vw,38px);line-height:1.16;letter-spacing:-.018em}
+.foot h2,.zend h2{font-size:clamp(33px,3.7vw,50px);line-height:1.1;margin-bottom:26px}
+.zlist h3{font-size:clamp(23px,2.1vw,28px);line-height:1.2}
+.bx h3,.sto h3,.x-card h3,.cr1 h3,.cc h3,.zft h3,.zc{font-family:var(--sans);font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.01em}.sto h3{min-height:0}
+.zft .say{font-size:24px;line-height:1.2}.x-nums b{font-size:clamp(28px,2.9vw,40px);line-height:1.2}.x-tl b{font-size:22px}.foot .x-talk b{font-size:22px}
+.head p,.two .txt,.hv .lead,.zh .lead,.zhead p,.zlist p,.zbox .txt,.x-h p,.x-band p,#programmes h2+p,.x-bio,.foot .x-end-p,.zend .x-end-p{font-size:18px}
+.foot .x-end-p,.zend .x-end-p{margin-top:0}.bx p,.x-card p,.x-nums div{font-size:16.5px}.cap-0 b{font-size:60px}
+.btn{height:50px;padding:0 24px;font-weight:600}.nav .btn{height:44px}.label{font-size:12px;font-weight:600}.c,.x-code,.nav .r .ghost,.x-mods li{font-weight:600}
+section{padding:92px 0}.x-sm{padding:52px 0}.x-band{padding:44px;border-radius:44px}.zst{scale:.82}
+/* one left edge for every section title, and cards in one straight row */
+.head{max-width:760px;margin:0 0 40px;text-align:left}#stories .note{text-align:left}
+.zhead{margin-bottom:36px}.zhead:has(>p){grid-template-columns:1fr;gap:12px}.zhead p{max-width:620px;justify-self:start}
+.zsts .sto.sto{margin-top:0}
+/* a menu link must stop with the title below the bar */
+#founder{scroll-margin-top:0}#free{scroll-margin-top:40px}#services{scroll-margin-top:62px}#courses,#programmes,#stories,#partners{scroll-margin-top:112px}#numbers,#germany{scroll-margin-top:52px}
+@media (max-width:640px){section{padding:64px 0}.x-sm{padding:40px 0}.x-band{padding:28px 20px;border-radius:32px}}
