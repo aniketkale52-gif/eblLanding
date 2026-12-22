@@ -50,7 +50,7 @@ section{padding:92px 0}.x-sm{padding:52px 0}.x-band{padding:44px;border-radius:4
 .zhead{margin-bottom:36px}.zhead:has(>p){grid-template-columns:1fr;gap:12px}.zhead p{max-width:620px;justify-self:start}
 .zsts .sto.sto{margin-top:0}
 /* a menu link must stop with the title below the bar */
-#founder{scroll-margin-top:0}#free{scroll-margin-top:40px}#services{scroll-margin-top:62px}#courses,#programmes,#stories,#partners{scroll-margin-top:112px}#numbers,#germany{scroll-margin-top:52px}
+#founder,#free,#services,#courses,#programmes,#stories,#partners,#numbers,#germany{scroll-margin-top:112px}
 @media (max-width:640px){section{padding:64px 0}.x-sm{padding:40px 0}.x-band{padding:28px 20px;border-radius:32px}}
 
 /* ===== Elements: each one shows something the student gets, or is Riya reacting to it. No loose shapes. ===== */
@@ -119,3 +119,32 @@ ul.x-mods li::before{content:"";background:radial-gradient(circle,var(--v6) 0 4p
   .foot,.zfoot{width:calc(100% - 32px);border-radius:32px;margin-bottom:56px;padding:0}.foot .wrap,.zfoot .wrap{padding:0 24px}
   .ft{padding:48px 0 150px}.ftg{grid-template-columns:1fr 1fr;gap:32px 20px}.ftg>a,.ftg .ct{grid-column:1/-1}.ft nav a,.ft .ct>a{min-height:44px}
 }
+
+/* ===== Fixes, 22 Dec ===== */
+/* home page: the same gap after every section */
+main:has(#numbers)>section:not(.hv,.zh,.foot,.zfoot){padding:0 0 104px}main>#numbers#numbers{padding-top:72px}main:has(#numbers)>:is(.foot,.zfoot){margin-top:0}
+/* solid menu bar, so the page does not show through it */
+.nav.scrolled .bar{background:rgba(255,255,255,.97);backdrop-filter:none}
+/* V2 tools: li styles were leaking into the resume ticks, and the resume lost its two columns */
+.zlist .ticks li{min-height:0;padding:0;background:none;border-radius:0;flex-direction:row;align-items:center;justify-content:flex-start}
+.dm .cv.cv.cv{display:grid}.dm .stack{height:340px}
+.zlist{padding-left:0}.zlist::before,.zbar{display:none}
+@media (min-width:941px){.zlist>li{min-height:480px}.zstick{height:480px;top:calc(50vh - 206px);padding:36px;border-radius:44px}.dm .talk.talk{min-height:0}.bub{min-height:0}}
+/* photos */
+.x-ceo.x-ceo{padding-top:28px;box-sizing:border-box;object-fit:contain;object-position:50% 100%;background:linear-gradient(160deg,#E9E6FA,#CFC8F0)}
+.x-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.x-duo img{display:block;width:100%;height:320px;object-fit:cover;border-radius:28px}
+.x-ic{--tint:#fff;--to:.75}.bx .hint{text-align:center}
+/* draft switch: a small tab in the right margin; on phones it waits at the end of the page */
+.vsw{left:auto;right:10px;bottom:50%;translate:0 50%;flex-direction:column;padding:3px;border-radius:16px}.vsw span{display:none}.vsw a{min-width:36px;height:34px;border-radius:13px;font-size:13px}
+/* phone menu, built by flow.js from the desktop links */
+.mm{display:none;position:relative;overflow:visible;margin:0;background:none}.mm summary{padding:0;list-style:none;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-content:center;color:var(--navy);background:var(--v1)}.mm summary::-webkit-details-marker{display:none}
+.mm div{position:absolute;right:0;top:calc(100% + 16px);width:240px;padding:10px;border-radius:24px;background:#fff;box-shadow:var(--sh-lg),0 0 0 1px var(--line)}.mm div a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;color:var(--navy);font-weight:600}.mm div a:hover{background:var(--v1)}
+@media (max-width:1060px){.mm{display:block}}
+@media (max-width:940px){.zlist .dm .cv.cv.cv{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  main:has(#numbers)>section:not(.hv,.zh,.foot,.zfoot){padding-bottom:68px}main>#numbers#numbers{padding-top:52px}
+  .zlist .dm .cv.cv.cv{grid-template-columns:1fr}.x-duo img{height:220px;border-radius:22px}.x-duo{gap:10px}
+  body{position:relative}.vsw{position:absolute;bottom:92px;right:50%;translate:50% 0;flex-direction:row}.vsw a{min-width:48px;height:40px}
+}
+.lead,.x-code{text-wrap:balance}
+.nav .bar:has(.mm[open]){overflow:visible}
