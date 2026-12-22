@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EduBridge Learning: learn, get ready, get hired</title>
+<title>EduBridge Learning: your first job starts here</title>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo')</script>
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="../shared/site.css">
+<link rel="stylesheet" href="../shared/flow.css">
 </head>
 <body>
 
@@ -41,8 +43,8 @@
 </defs></svg>
 
 <header class="nav" id="nav"><div class="bar">
-  <a href="#" aria-label="EduBridge Learning home"><img src="../shared/assets/eb-logo.svg" alt="EduBridge Learning" style="height:38px"></a>
-  <nav aria-label="Main"><a href="#services">What you get</a><a href="#courses">Courses</a><a href="#journey">How it works</a><a href="#free">Is it free?</a><a href="#faq">FAQ</a></nav>
+  <a href="index.html" aria-label="EduBridge Learning home"><img src="../shared/assets/eb-logo.svg" alt="EduBridge Learning" style="height:38px"></a>
+  <nav aria-label="Main"><a href="courses.html">Courses</a><a href="#programmes">Programmes</a><a href="#services">Get job-ready</a><a href="#free">Scholarships</a></nav>
   <div class="r"><a class="ghost" href="#">Log in</a><a class="btn btn-primary" href="#">Register for free <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </div></header>
 
@@ -54,14 +56,11 @@
   <div class="wrap">
     <div>
       <span class="label rise"><i></i>EduBridge Learning · since 2009</span>
-      <h1><span class="ln rise">Learn the skills.</span> <span class="ln rise">Get <em>hired.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10"/></svg></em></span></h1>
-      <p class="lead rise">One account for a free job-readiness test, spoken English, your resume, interview practice and real jobs. For most students, the course is free.</p>
-      <div class="ctas rise"><a class="btn btn-gold" href="#">Register for free <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      <div class="hstats rise">
-        <div><b data-n="72" data-s="%">72%</b><span>Placement rate</span></div>
-        <div><b data-n="321" data-s="+">321+</b><span>Hiring partners</span></div>
-        <div><b data-n="80" data-s="+">80+</b><span>Career Academies</span></div>
-      </div>
+      <h1><span class="ln rise">Your first job</span> <span class="ln rise">starts <em>here.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10"/></svg></em></span></h1>
+      <p class="lead rise">We’re with you all the way. Tell us your state and we’ll show you what’s near you.</p>
+      <form class="x-st rise" id="stForm"><label class="x-vh" for="state">Choose your state</label><select id="state" name="state" required><option value="">Choose your state</option></select><button class="btn btn-primary">Show me</button></form>
+      <div class="ctas rise"><a class="btn btn-gold" href="#">Take the free test <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <a class="x-code rise" href="#">Have a link or code from your college? Open it here</a>
     </div>
 
     <div class="hstage" id="hstage" aria-hidden="true">
@@ -86,42 +85,38 @@
       </div>
       <div class="ly" data-d="44">
         <div class="hchip hc1 pop"><span class="ic" style="background:var(--v1);color:var(--v6)">B</span><div>Test result<b>Grade B</b></div></div>
-        <div class="hchip hc2 pop"><span class="ic" style="background:var(--g1);color:var(--g7)">₹0</span><div>Scholarship<b>Course paid by CSR</b></div></div>
+        <div class="hchip hc2 pop"><span class="ic" style="background:var(--g1);color:var(--g7)">2</span><div>What’s next<b>Skills to work on</b></div></div>
       </div>
     </div>
   </div>
   <span class="scrollcue" aria-hidden="true"></span>
 </section>
 
-<!-- MARQUEE -->
-<div class="marq"><p>Career Academies across India</p><div class="fade"><div class="track" id="track"></div></div></div>
-
-<!-- ABOUT -->
-<section id="about"><div class="wrap two">
-  <div class="reveal"><span class="label"><i></i>Since 2009</span><h2>Seventeen years of <span class="grad">first jobs</span></h2><p class="txt">We train young people across India, help them get ready, and introduce them to companies that are hiring.</p><a class="btn btn-primary" href="#services">See what you get <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-  <div class="cluster reveal">
-    <div class="row"><div class="pl gold"><b data-n="17" data-s="">17</b>years</div><span class="ci l"><svg class="im" aria-hidden="true"><use href="#i-cal"/></svg></span></div>
-    <div class="pl big"><b data-n="3" data-s=" lakh+">3 lakh+</b><span>young people trained</span></div>
-    <div class="row"><span class="ci v"><svg class="im" aria-hidden="true"><use href="#i-heart"/></svg></span><div class="pl grow"><b data-n="500" data-s="+">500+</b><span>CSR donors and partners</span></div></div>
-  </div>
+<section class="x-sm" id="numbers"><div class="wrap reveal">
+  <h2>3 lakh+ students started just like you. Now it’s your turn.</h2>
+  <div class="x-nums"><div><b>3 lakh+</b>students trained</div><div><b>2.1 lakh+</b>careers launched</div><div><b>321+</b>hiring partners</div><div><b>100+</b>centres across India</div></div>
+</div></section>
+<section class="x-sm" id="partners" style="padding-top:0"><div class="wrap reveal">
+  <h2>Big names work with us. That’s good for you.</h2>
+  <div class="x-logos"><div class="x-ph">Accenture</div><div class="x-ph">Capgemini</div><div class="x-ph">IBM</div><div class="x-ph">SAP</div><div class="x-ph">Citi</div><div class="x-ph">AWS</div></div>
 </div></section>
 
 <!-- SERVICES -->
 <section id="services" style="padding-top:40px"><div class="wrap">
-  <div class="head reveal"><span class="label"><i></i>One account, five tools</span><h2>Everything between you and your <span class="grad">first job</span></h2></div>
+  <div class="head reveal"><span class="label"><i></i>Why EduBridge</span><h2>Whatever’s holding you back, we’ll work on it <span class="grad">together</span></h2><p>Pick one, or use them all. It’s one account.</p></div>
   <div class="bento">
-    <article class="bx reveal"><h3>Job Readiness Test<span class="tag">Free</span></h3><p>See your grade and what to work on next.</p>
+    <article class="bx reveal"><h3>Job Readiness Test<span class="tag">Free</span></h3><p>“Am I ready?” Find out, and see what to work on.</p>
       <div class="pic"><div class="win qz"><div class="qh"><span>Reasoning · 4 of 15</span><b id="clock">00:42</b></div><div class="pbar"><i id="pb"></i></div><p class="q">Revenue grew from ₹40 lakh to ₹52 lakh. What was the growth?</p>
       <div class="opts" id="quiz"><button class="opt" aria-pressed="false">20%</button><button class="opt" aria-pressed="false">25%</button><button class="opt ok" aria-pressed="false">30%</button><button class="opt" aria-pressed="false">35%</button></div></div><div class="hint" id="fb" aria-live="polite">Tap an answer to try it</div></div></article>
-    <article class="bx vi reveal"><h3>Speak English</h3><p>Every day with your batch, your trainer and Riya.</p>
+    <article class="bx vi reveal"><h3>Speak English</h3><p>Scared to speak? Practice with Riya. She never judges.</p>
       <div class="pic talk" id="talk"><div class="bub"><img src="../shared/assets/riya.webp" alt="Riya"><span id="rq">Tell me about your hometown.</span></div><div class="bub me" aria-live="polite"><span id="ra">I'm from Nashik. It's famous for its grapes.</span></div>
       <div class="microw"><button class="mic" id="mic" aria-label="Next question"><svg class="im" aria-hidden="true"><use href="#i-mic"/></svg></button><div class="wave" aria-hidden="true"></div></div><div class="hint">Tap the mic for the next question</div></div></article>
-    <article class="bx reveal"><h3>Jobs<span class="tag">321+ partners</span></h3><p>Apply with the profile you already have. No new forms.</p>
+    <article class="bx reveal"><h3>Jobs<span class="tag">321+ partners</span></h3><p>When you’re ready, we’ll help you take the next step.</p>
       <div class="pic"><div class="jobs" id="jobs"><button class="job" aria-pressed="false"><span class="lg" style="background:#5B43B5"><svg class="im" aria-hidden="true"><use href="#i-head"/></svg></span><span><b>Support Associate</b>Pune · Full time</span><span class="m">92%</span></button><button class="job" aria-pressed="false"><span class="lg" style="background:#C98A1E"><svg class="im" aria-hidden="true"><use href="#i-trend"/></svg></span><span><b>Data Analyst</b>Bengaluru · Full time</span><span class="m">85%</span></button><button class="job" aria-pressed="false"><span class="lg" style="background:#0F7A52"><svg class="im" aria-hidden="true"><use href="#i-store"/></svg></span><span><b>Store Executive</b>Nashik · Full time</span><span class="m">81%</span></button></div><div class="hint" id="jh" aria-live="polite">% shows how well you match. Tap a job to try it.</div></div></article>
-    <article class="bx w cr reveal"><h3>Resume<span class="tag">Free</span></h3><p>See how hiring software (ATS) reads it, then fix it with Riya.</p>
+    <article class="bx w cr reveal"><h3>Resume<span class="tag">Free</span></h3><p>No experience? We’ll help you show what you can do.</p>
       <div class="pic cv" id="cv"><div class="stack" aria-hidden="true"><div class="sheet b1"></div><div class="sheet b2"></div><div class="sheet win"><div class="cvh"><i></i><div><i class="sk " style="width:70%"></i><i class="sk " style="width:45%"></i></div></div><h4>Skills</h4><div class="keys"><span>Excel</span><span>Tally</span><span>Customer service</span></div><h4>Projects</h4><i class="sk k" style="width:95%"></i><i class="sk " style="width:82%"></i><i class="sk k" style="width:60%"></i><h4>Education</h4><i class="sk " style="width:88%"></i><i class="sk k" style="width:52%"></i><div class="scan"></div></div></div>
       <div class="ats"><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" pathLength="100"/></svg><span aria-live="polite"><b id="atsn">52%</b>ATS friendly</span></div><ul class="ticks"><li><svg class="im" aria-hidden="true"><use href="#i-check"/></svg>Right keywords</li><li><svg class="im" aria-hidden="true"><use href="#i-check"/></svg>Clean layout</li><li><svg class="im" aria-hidden="true"><use href="#i-check"/></svg>Clear dates</li></ul><button class="pillb" id="fix">Fix with Riya</button></div></div></article>
-    <article class="bx w reveal"><h3>Interviews<span class="tag">First one free</span></h3><p>Practise on video. Riya asks, you answer.</p>
+    <article class="bx w reveal"><h3>Interviews<span class="tag">First one free</span></h3><p>Get the nerves out here, before the real one.</p>
       <div class="pic"><div class="call" id="call"><video src="../shared/assets/interview-1.mp4" muted playsinline preload="none" aria-hidden="true"></video><video src="../shared/assets/interview-2.mp4" muted playsinline preload="none" aria-hidden="true"></video><video src="../shared/assets/interview-3.mp4" muted playsinline preload="none" aria-hidden="true"></video><button class="vplay" id="play" aria-label="Play video"><svg class="im" aria-hidden="true"><use href="#i-play"/></svg></button><div class="ask"><img src="../shared/assets/riya.webp" alt="Riya asks:"><span id="iq">Tell me about yourself.</span><div class="wave" aria-hidden="true"></div></div></div>
       <div class="rounds" id="rounds"><button aria-pressed="true">HR</button><button aria-pressed="false">Technical</button><button aria-pressed="false">Manager</button></div></div></article>
   </div>
@@ -129,25 +124,31 @@
 
 <!-- COURSE FINDER -->
 <section id="courses"><div class="wrap two">
-  <div class="reveal"><span class="label"><i></i>Find your course</span><h2>What did you <span class="grad">study?</span></h2><p class="txt">Pick one. See the courses you can join and the jobs they lead to.</p>
+  <div class="reveal"><span class="label"><i></i>Popular courses</span><h2>What do you want to be <span class="grad">great at?</span></h2><p class="txt">Tell us what you studied. We’ll show you courses you can join and the jobs they lead to.</p><p class="x-near" id="near" aria-live="polite"></p>
     <div class="chips" id="deg"><button class="c" aria-pressed="true" data-d="com">B.Com, BBA or BMS</button><button class="c" aria-pressed="false" data-d="eng">B.E. or B.Tech</button><button class="c" aria-pressed="false" data-d="bca">BCA or B.Sc IT</button><button class="c" aria-pressed="false" data-d="any">Any other degree</button><button class="c" aria-pressed="false" data-d="non">Not a graduate yet</button></div>
     <p class="note" id="degn"></p>
     <a class="btn btn-primary" href="courses.html">See all courses <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   <ul class="crs" id="crs" aria-live="polite"></ul>
 </div></section>
 
-<!-- JOURNEY -->
-<section class="panel violet" id="journey"><span class="st" style="width:34px;height:34px;left:46%;top:14%" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></span><div class="wrap">
-  <div class="two">
-    <div class="reveal"><span class="label"><i></i>How it works</span><h2>From <span style="white-space:nowrap">sign-up</span> to <em>offer letter</em></h2><p class="txt">Four steps, one login. Riya walks with you through each one and tells you what to do next.</p><a class="btn btn-gold" href="#">Register for free <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    <div class="caps reveal" aria-hidden="true"><div class="cap cap-r">Riya is with you at every step<img src="../shared/assets/riya-lg.webp" alt=""></div><div class="cap cap-s"><div class="fan f1">Offer</div><div class="fan f2">Resume</div><div class="fan f3">Grade<b>B</b><span class="bar"><i style="width:82%"></i></span><span class="bar"><i style="width:64%"></i></span><span class="bar"><i style="width:73%"></i></span><span class="bar"><i style="width:58%"></i></span><span class="bar"><i style="width:69%"></i></span></div></div></div>
-  </div>
-  <ol class="stepsp reveal"><li><span class="n">1</span><div><b>Register once</b>With your mobile number</div></li><li><span class="n">2</span><div><b>Take the test</b>Free, with your grade</div></li><li><span class="n">3</span><div><b>Learn skills</b>In a batch near you</div></li><li><span class="n">4</span><div><b>Apply for jobs</b>With one profile</div></li></ol>
+<section id="programmes"><div class="wrap">
+  <h2>Or let us guide you step by step</h2><p>A programme is the full path, one step after another.</p>
+  <div class="x-cards"><article class="x-card"><h3>Speak English</h3><p>From first words to work talk.</p><ol class="x-mods"><li>Courage</li><li>Confidence</li><li>Competence</li><li>Communication</li></ol></article><article class="x-card"><h3>German for nurses</h3><p>From zero to working in Germany.</p><ol class="x-mods"><li>Steps to confirm</li></ol></article><article class="x-card"><h3>School of AI</h3><p>AI, cybersecurity and tech tools.</p><ol class="x-mods"><li>Steps to confirm</li></ol></article></div>
+</div></section>
+<section class="x-sm" id="germany"><div class="wrap"><div class="x-band">
+  <div class="reveal"><span class="label"><i></i>Work abroad · BridgeBeyond</span><h2>Are you a nurse? Germany needs you.</h2><p>We’ll help with the language, the papers and the move.</p><a class="btn btn-primary" href="#">See the Germany path <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="x-ph">Real photo: nurse in Germany</div>
+</div></div></section>
+<!-- LEARNER STORIES -->
+<section id="stories"><div class="wrap">
+  <div class="head reveal"><span class="label"><i></i>Student stories</span><h2>They were nervous too. Look at them <span class="grad">now</span></h2></div>
+  <div class="sts reveal"><article class="sto"><small>Before</small><p>Studying for a Master's. Heard about us at a college seminar.</p><svg class="brl" viewBox="0 0 300 74" fill="none" aria-hidden="true"><path pathLength="1" d="M8 64C80 60 190 44 290 10" stroke="#B9ABE6" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="64" r="8" fill="#5B43B5"/><circle class="end" cx="290" cy="10" r="10" fill="#C9DC53"/></svg><small>Now</small><h3>Modelling Analyst</h3><p class="at">After the Data Analysis course</p><span class="tag">₹58,000 a month</span></article><article class="sto"><small>Before</small><p>Wanted to speak better and feel more confident.</p><svg class="brl" viewBox="0 0 300 74" fill="none" aria-hidden="true"><path pathLength="1" d="M8 64C80 60 190 44 290 10" stroke="#F6D083" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="64" r="8" fill="#fff"/><circle class="end" cx="290" cy="10" r="10" fill="#C9DC53"/></svg><small>Now</small><h3>Software Developer</h3><p class="at">At Capgemini, after the CIS program</p><span class="tag">₹40,000 a month</span></article><article class="sto"><small>Before</small><p>An engineering graduate from a village in Tamil Nadu.</p><svg class="brl" viewBox="0 0 300 74" fill="none" aria-hidden="true"><path pathLength="1" d="M8 64C80 60 190 44 290 10" stroke="#EEB54E" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="64" r="8" fill="#7A520B"/><circle class="end" cx="290" cy="10" r="10" fill="#C9DC53"/></svg><small>Now</small><h3>Associate Software Engineer</h3><p class="at">At Accenture, after Java Full Stack</p><span class="tag">₹37,500 a month</span></article></div>
+  <p class="note">Real students. Names left out for their privacy.</p>
 </div></section>
 
 <!-- FREE -->
 <section class="free" id="free"><div class="wrap two">
-  <div class="reveal"><span class="label"><i></i>Scholarships</span><h2>For most students, the course is <span class="grad">free</span></h2><p class="txt">If your family earns under ₹8 lakh a year, a company's CSR fund can pay for your course. Check in 3 taps, no <span style="white-space:nowrap">sign-up</span> needed.</p>
+  <div class="reveal"><span class="label"><i></i>Scholarships</span><h2>Money shouldn’t <span class="grad">stop you</span></h2><p class="txt">Companies help pay for students who need it. See if you qualify in 3 taps, no <span style="white-space:nowrap">sign-up</span> needed.</p>
     <label class="fld">Where do you live?<select id="city"><option value="">Choose your city</option></select></label>
     <div class="fld">Family income a year<div class="chips" data-k="inc"><button class="c" aria-pressed="false" data-v="low">Under ₹8 lakh</button><button class="c" aria-pressed="false" data-v="high">₹8 lakh or more</button><button class="c" aria-pressed="false" data-v="unsure">Not sure</button></div></div>
       <div class="fld">What do you want?<div class="chips" data-k="goal"><button class="c" aria-pressed="false" data-v="a job in IT">A job in IT</button><button class="c" aria-pressed="false" data-v="spoken English">Speak English</button><button class="c" aria-pressed="false" data-v="nursing in Germany">Nursing in Germany</button></div></div>
@@ -155,44 +156,26 @@
   <div class="caps reveal" aria-hidden="true"><div class="cap cap-0"><b>₹0</b>course fee</div><div class="cap cap-g"><svg viewBox="0 0 290 540" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-linecap="round"><path stroke="#fff" pathLength="1" stroke-width="22" d="M-20 330 C 90 318 200 250 310 110"/><path stroke="#F6D083" pathLength="1" stroke-width="14" d="M-20 368 C 100 354 210 290 310 170"/><path stroke="#C9DC53" pathLength="1" stroke-width="8" d="M-20 398 C 106 384 216 326 310 222"/></g><path fill="#F6D083" transform="translate(104 104) scale(3.4)" d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg><span>Paid by a company, not by you</span></div></div>
 </div></section>
 
-<!-- LEARNER STORIES -->
-<section id="stories"><div class="wrap">
-  <div class="head reveal"><span class="label"><i></i>Learner stories</span><h2>Where they started, where they <span class="grad">work now</span></h2></div>
-  <div class="sts reveal"><article class="sto"><small>Before</small><p>Studying for a Master's. Heard about us at a college seminar.</p><svg class="brl" viewBox="0 0 300 74" fill="none" aria-hidden="true"><path pathLength="1" d="M8 64C80 60 190 44 290 10" stroke="#B9ABE6" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="64" r="8" fill="#5B43B5"/><circle class="end" cx="290" cy="10" r="10" fill="#C9DC53"/></svg><small>Now</small><h3>Modelling Analyst</h3><p class="at">After the Data Analysis course</p><span class="tag">₹58,000 a month</span></article><article class="sto"><small>Before</small><p>Wanted to speak better and feel more confident.</p><svg class="brl" viewBox="0 0 300 74" fill="none" aria-hidden="true"><path pathLength="1" d="M8 64C80 60 190 44 290 10" stroke="#F6D083" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="64" r="8" fill="#fff"/><circle class="end" cx="290" cy="10" r="10" fill="#C9DC53"/></svg><small>Now</small><h3>Software Developer</h3><p class="at">At Capgemini, after the CIS program</p><span class="tag">₹40,000 a month</span></article><article class="sto"><small>Before</small><p>An engineering graduate from a village in Tamil Nadu.</p><svg class="brl" viewBox="0 0 300 74" fill="none" aria-hidden="true"><path pathLength="1" d="M8 64C80 60 190 44 290 10" stroke="#EEB54E" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="64" r="8" fill="#7A520B"/><circle class="end" cx="290" cy="10" r="10" fill="#C9DC53"/></svg><small>Now</small><h3>Associate Software Engineer</h3><p class="at">At Accenture, after Java Full Stack</p><span class="tag">₹37,500 a month</span></article></div>
-  <p class="note">Real EduBridge learners. Names left out for their privacy.</p>
+<section class="x-sm" id="founder"><div class="wrap x-two">
+  <div class="x-ph">Photo of our CEO</div>
+  <div class="reveal"><span class="label"><i></i>Our mission</span><h2>Why we do this</h2><blockquote>Two or three lines from the CEO go here: why this matters for students.</blockquote><p>Girish Singhania, Founder &amp; CEO</p><div class="x-goal"><b>The goal</b>One number and one date, from the CSR team.</div></div>
 </div></section>
-
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="head reveal"><span class="label"><i></i>FAQ</span><h2>Questions, answered</h2></div>
-    <div class="reveal">
-      <details open class="op"><summary>What do I need to register?<span class="pm"><svg class="im" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>A mobile number, an email, and your college ID card or mark sheet. You do it once, and it opens everything.</p></details>
-      <details><summary>Is the test really free?<span class="pm"><svg class="im" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Yes. Your first Job Readiness Test is free for every learner.</p></details>
-      <details><summary>Why do you need my face and voice?<span class="pm"><svg class="im" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Only to confirm it's really you at each test. You see what you agree to at your first login, and you can withdraw it any time.</p></details>
-      <details><summary>Can I use it on my phone?<span class="pm"><svg class="im" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Yes, in any phone browser. The test itself needs a laptop or tablet.</p></details>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot violet"><span class="st" style="width:44px;height:44px;right:12%;top:16%" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></span><span class="st" style="width:24px;height:24px;right:22%;top:34%;color:var(--lime);animation-delay:-2s" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></span><div class="wrap">
-  <span class="label"><i></i>Start today</span><h2>Your first step<br>is <em>free.</em></h2>
-  <div class="ctas"><a class="btn btn-gold" href="#">Register for free <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="#">Log in</a><form class="inv" onsubmit="return false"><input placeholder="Invite code" aria-label="Invite code"><button>Use</button></form></div>
-  <nav class="links" aria-label="Footer"><a href="courses.html">Courses</a><a href="#services">Job Readiness Test</a><a href="#services">Speak English</a><a href="#services">Resume</a><a href="#services">Interview practice</a><a href="#services">Jobs</a><a href="#free">Scholarships</a><a href="https://www.edubridgeindia.com/about-us">About</a><a href="https://www.edubridgeindia.com/">Colleges and CSR</a><a href="mailto:wecare@edubridgeindia.in">Help</a></nav>
+  <span class="label"><i></i>Start today</span><h2>We don’t just teach. We help you <em>earn.</em></h2><p class="x-end-p">Not sure you’re ready? Find out free. Whatever you score, we’ll show you what’s next.</p>
+  <div class="ctas"><a class="btn btn-gold" href="#">Register and take the test <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><form class="inv" onsubmit="return false"><input placeholder="Invite code" aria-label="Invite code"><button>Use</button></form></div>
+  <p class="x-talk"><b>Stuck? Talk to us.</b>We’re real people, and we’re happy to help. Call <a href="tel:18001201193" style="font-weight:700;white-space:nowrap">1800 120 1193</a></p>
+  <nav class="links" aria-label="Footer"><a href="courses.html">Courses</a><a href="#services">Job Readiness Test</a><a href="#services">Speak English</a><a href="#services">Resume</a><a href="#services">Interview practice</a><a href="#services">Jobs</a><a href="#free">Scholarships</a><a href="about.html">About us</a><a href="https://www.edubridgeindia.com/">Colleges and CSR</a><a href="mailto:wecare@edubridgeindia.in">Help</a></nav>
   <div class="base"><img src="../shared/assets/eb-logo-white.svg" alt="EduBridge Learning" style="height:44px;margin-left:-5px"><span>Privacy and consent · Terms · © 2026 EduBridge Learning Pvt Ltd · Design concept, not live</span></div>
 </div></footer>
-<div class="mcta" id="mcta"><span><b>Your first test is free</b><br>Register once</span><a class="btn btn-gold" href="#">Register</a></div>
+<div class="mcta" id="mcta"><span><b>See where you stand</b><br>The test is free</span><a class="btn btn-gold" href="#">Take the test</a></div>
 
 <script src="../shared/gsap.js"></script>
 <script src="../shared/courses.js"></script>
 <script>
 const CITIES="Agra,Aurangabad,Bangalore Urban,Bhopal,Bhubaneswar,Chandigarh,Chennai,Coimbatore,Cuttack,Gurgaon,Hubli,Howrah,Hyderabad,Indore,Jaipur,Jabalpur,Jodhpur,Kolhapur,Kolkata,Latur,Lucknow,Mumbai,Mysore,Nashik,New Delhi,Noida,Patna,Pune,Ranchi,Shimla,Thane,Udaipur,Ujjain,Vijayawada,Visakhapatnam".split(","); // shortcut: 35 of the 95 centre cities, load the full list from the API when live
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const dotc=['#5B43B5','#EEB54E','#0F7A52','#B04C8A','#7F77DD'];
-const pills=CITIES.map((c,i)=>`<span><svg class="im" style="color:${dotc[i%5]}" aria-hidden="true"><use href="#i-pin"/></svg>${c}</span>`).join('');
-$('#track').innerHTML=pills+pills;
 
 // services: small live demos, nothing is recorded or sent
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -271,9 +254,6 @@ $$('main h2,.foot h2').forEach(h=>{[...h.childNodes].forEach(n=>{
     if(n.nodeType===3)n.replaceWith(...n.textContent.split(/(\s+)/).filter(Boolean).map(t=>t.trim()?Object.assign(document.createElement('span'),{className:'wd',textContent:t}):t));
     else if(n.tagName!=='BR')n.classList.add('wd')});
   gsap.fromTo(h.querySelectorAll('.wd'),{y:'.7em',rotation:4,opacity:0},{y:0,rotation:0,opacity:1,stagger:.07,clearProps:'transform',scrollTrigger:{trigger:h,start:'top 86%',once:true}})});
-// the four steps link up in order as you scroll
-gsap.timeline({scrollTrigger:{trigger:'.stepsp',start:'top 78%',end:'bottom 55%',scrub:1}})
-  .to('.stepsp li+li',{'--p':1,ease:'none',stagger:.5}).fromTo('.stepsp li+li .n',{scale:.7},{scale:1,stagger:.5,ease:'back.out(2)'},.3);
 gsap.set('.bx',{y:56,opacity:0});
 ScrollTrigger.batch('.bx',{start:'top 88%',once:true,onEnter:b=>gsap.to(b,{...IN,stagger:.12})});
 
@@ -292,15 +272,10 @@ gsap.timeline({defaults:{ease:'expo.out',duration:1.4}})
   .fromTo('.hchip',{y:30,scale:.85,opacity:0},{y:0,scale:1,opacity:1,stagger:.15},.8)
   .add(()=>{if(!still)$$('.hchip').forEach((c,i)=>gsap.to(c,{y:-12,duration:2.8+i*.5,ease:'sine.inOut',repeat:-1,yoyo:true}))});
 
-const fan={'.f1':[30,-52,8],'.f2':[2,-14,2],'.f3':[-34,34,-5]};
-if(still){for(const k in fan)gsap.set(k,{x:fan[k][0],y:fan[k][1],rotation:fan[k][2]})}
-else{
-  // tied to the scroll: cards fan out, scholarship lines draw, hero picture drifts
-  for(const k in fan)gsap.fromTo(k,{x:0,y:0,rotation:0},{x:fan[k][0],y:fan[k][1],rotation:fan[k][2],ease:'none',scrollTrigger:{trigger:'.cap-s',start:'top 85%',end:'center 55%',scrub:1}});
+if(!still){
+  // tied to the scroll: scholarship lines draw, hero picture drifts
   gsap.fromTo('.cap-g path[pathLength]',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,ease:'none',stagger:.15,scrollTrigger:{trigger:'.cap-g',start:'top 80%',end:'center 55%',scrub:1}});
   gsap.to('#hstage',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hv',start:'top top',end:'bottom top',scrub:.6}});
-  const run=gsap.to('#track',{xPercent:-50,duration:70,ease:'none',repeat:-1}),speed=v=>gsap.to(run,{timeScale:v,duration:.8,overwrite:true});
-  $('.marq').addEventListener('pointerenter',()=>speed(.15));$('.marq').addEventListener('pointerleave',()=>speed(1));
 }
 // loops rest while their section is off screen
 const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
@@ -324,6 +299,7 @@ if(!still&&matchMedia('(pointer:fine)').matches){
   $('.hv').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;lys.forEach(([d,qx,qy])=>{qx(-x*d);qy(-y*d)})},{passive:true});
 }
 </script>
+<script src="../shared/flow.js"></script>
 <script src="../shared/version.js"></script>
 </body>
 </html>
