@@ -1,15 +1,11 @@
 /* Sections added for the flow review, used by both versions. Every class starts with "x-" so it never clashes. Grey dashed boxes = content still to come. */
 .x-ph{display:grid;place-items:center;text-align:center;padding:14px;border-radius:24px;border:2px dashed #A9A3BF;background:#F0EEF6;color:var(--ink6);font-weight:600;font-size:15px;line-height:1.35}
-.x-st{display:flex;gap:8px;max-width:520px;padding:7px;border-radius:999px;background:#fff;box-shadow:var(--sh)}
-.x-st select{flex:1;min-width:0;border:0;max-width:none;height:50px}.x-st .btn{height:50px}
 .x-code{display:inline-block;margin-top:18px;padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .x-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hv .x-st{margin-bottom:22px}.zh .x-st{margin:0 auto 20px;text-align:left}
 .x-sm{padding:72px 0}.x-sm h2{font-size:clamp(30px,3.4vw,48px);line-height:1.1;max-width:900px}
 .x-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
 .x-nums b{display:block;font:700 clamp(38px,4.4vw,62px)/1 var(--serif);letter-spacing:-.03em;color:var(--v6);white-space:nowrap}.x-nums div{font-size:18px;font-weight:600;color:var(--ink6)}
 .x-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}.x-logos .x-ph{min-height:88px;border-radius:20px;font-size:17px}
-.x-near{margin-top:14px;font-weight:700;color:var(--v6)}.x-near:empty{display:none}
 .x-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.x-cards.x4{grid-template-columns:repeat(4,1fr)}
 .x-card{padding:28px;border-radius:36px;background:#fff;box-shadow:var(--sh)}.x-card h3{font-size:26px;line-height:1.12;margin-bottom:8px}.x-card p{margin:0;color:var(--ink6);font-size:18px;line-height:1.45}.x-card .x-ph{margin-bottom:20px;min-height:150px}
 .x-mods{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none;counter-reset:m}.x-mods li{counter-increment:m;padding:6px 14px;border-radius:999px;background:var(--v1);color:var(--v6);font-weight:700;font-size:15px}.x-mods li::before{content:counter(m) ". "}
@@ -27,4 +23,4 @@
 .x-toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:60;padding:14px 22px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;box-shadow:0 14px 34px rgba(29,36,59,.35);width:max-content;max-width:calc(100% - 32px);text-align:center}
 .vsw span{display:grid;place-items:center;padding:0 10px 0 12px;color:var(--ink6)}
 @media (max-width:940px){.x-cards.x4,.x-tl{grid-template-columns:1fr 1fr}.x-cards,.x-band,.x-two{grid-template-columns:1fr}.x-two,.x-band{gap:32px}.x-logos{grid-template-columns:repeat(3,1fr)}.x-nums{grid-template-columns:1fr 1fr}.x-two>.x-ph{min-height:300px}}
-@media (max-width:640px){.x-sm{padding:52px 0}.x-logos{grid-template-columns:1fr 1fr}.x-band{padding:32px 22px;border-radius:40px}.x-card{padding:22px;border-radius:30px}.x-cards.x4{grid-template-columns:1fr}.x-toast{bottom:150px;border-radius:24px}.x-st .btn{padding:0 18px}.x-st select{padding-left:16px}}
+@media (max-width:640px){.x-sm{padding:52px 0}.x-logos{grid-template-columns:1fr 1fr}.x-band{padding:32px 22px;border-radius:40px}.x-card{padding:22px;border-radius:30px}.x-cards.x4{grid-template-columns:1fr}.x-toast{bottom:150px;border-radius:24px}}
