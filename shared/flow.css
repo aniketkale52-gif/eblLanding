@@ -52,3 +52,70 @@ section{padding:92px 0}.x-sm{padding:52px 0}.x-band{padding:44px;border-radius:4
 /* a menu link must stop with the title below the bar */
 #founder{scroll-margin-top:0}#free{scroll-margin-top:40px}#services{scroll-margin-top:62px}#courses,#programmes,#stories,#partners{scroll-margin-top:112px}#numbers,#germany{scroll-margin-top:52px}
 @media (max-width:640px){section{padding:64px 0}.x-sm{padding:40px 0}.x-band{padding:28px 20px;border-radius:32px}}
+
+/* ===== Elements: each one shows something the student gets, or is Riya reacting to it. No loose shapes. ===== */
+/* mini product card, used in both heroes */
+.mc{display:block;width:236px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 18px 40px rgba(29,20,80,.2),0 0 0 1px rgba(41,51,83,.05);color:var(--ink6);font:500 14px/1.35 var(--sans);text-align:left;position:relative}
+.mc b{display:block;color:var(--navy);font-weight:600;font-size:16px;line-height:1.25}
+.mc .row{display:flex;align-items:center;gap:12px}.mc .row+.row,.mc .row+.bars,.mc .doc{margin-top:12px}
+.mc .tile{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--c,var(--v1));color:var(--i,var(--v6))}.mc .tile .im{width:24px;height:24px}
+.mc .ok{margin-left:auto;flex:none;padding:4px 10px;border-radius:999px;background:var(--green1);color:var(--green);font-weight:600;font-size:13px}
+.mc .ring{flex:none;position:relative;width:62px;height:62px;display:grid;place-items:center;font:700 23px/1 var(--serif);color:var(--navy)}
+.mc .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.mc .ring circle{fill:none;stroke:var(--v1);stroke-width:7}.mc .ring circle+circle{stroke:var(--v6);stroke-linecap:round;stroke-dasharray:74 100}
+.mc .bars{display:grid;gap:9px}.mc .bars span{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:10px;font-size:13px}.mc .bars i{height:7px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--w),var(--v1) 0)}
+.mc .say{padding:9px 13px;border-radius:15px 15px 15px 4px;background:var(--v1);color:var(--navy);font-weight:600;font-size:14px}.mc .row>img{width:42px;height:42px;object-fit:contain;flex:none}
+.mc .wv{flex:1;height:26px;background:repeating-linear-gradient(90deg,var(--lav) 0 3px,transparent 3px 8px);-webkit-mask:var(--wv) center/100% 100% no-repeat;mask:var(--wv) center/100% 100% no-repeat;--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 26' preserveAspectRatio='none'%3E%3Cpath d='M0 11 10 6 20 10 30 1 40 8 50 3 60 9 70 0 80 8 90 5 100 11V15L90 21 80 18 70 26 60 17 50 23 40 18 30 25 20 16 10 20 0 15Z'/%3E%3C/svg%3E")}
+.mc .doc{display:grid;gap:7px;padding:0;border:0;background:none;box-shadow:none}.mc .doc i{height:7px;border:0;border-radius:9px;background:#E9E6F4;width:var(--w)}.mc .doc i.k{background:var(--v3)}
+/* Riya sits on the top edge of a card */
+.perch{position:absolute;z-index:2;right:14px;bottom:100%;margin-bottom:-13px;width:84px;height:auto;pointer-events:none}
+
+/* V1 hero: one circle, one bold arc, the student, two cards */
+.arc{width:430px;height:430px;right:-96px;top:-6px;animation:none}.disc::after{display:none}
+.hv .hchip{display:block;padding:0;background:none;box-shadow:none;border-radius:22px}.hc1{left:-24px;top:150px}.hc2{right:-12px;bottom:56px}
+/* V2 hero cards */
+.zst{scale:1;filter:none}.zst .mc{box-shadow:0 16px 36px rgba(41,51,83,.14),0 0 0 1px rgba(41,51,83,.05)}
+
+/* numbers: one strip, an icon for each */
+.x-nums{gap:0;padding:28px 8px;border-radius:32px;background:#fff;box-shadow:var(--sh);margin-top:32px}
+.x-nums>div{display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:center;padding:4px 24px;line-height:1.3}.x-nums>div+div{border-left:1px solid var(--line)}
+.x-nums b{font-size:clamp(25px,2.3vw,32px);line-height:1.15;align-self:end}.x-nums em{font-style:normal;font-size:15.5px;font-weight:500;align-self:start}
+.x-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--c,var(--v1));color:var(--navy)}.x-ic .im{width:30px;height:30px}.x-nums .x-ic{grid-row:1/3}
+.x-card>.x-ic{margin-bottom:18px}
+
+/* programmes: a path you follow, not a pile of tags */
+.x-mods{display:grid;gap:0;margin-top:22px}.x-mods li,.x-mods li:nth-child(n){position:relative;display:flex;align-items:center;gap:14px;min-height:42px;padding:0;background:none;border-radius:0;color:var(--navy);font-size:16px;font-weight:600}
+.x-mods li::before,ul.x-mods li::before{flex:none;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--v1);color:var(--v6);font-size:14px;font-weight:700}.x-mods li::before{content:counter(m)}
+ol.x-mods li+li::after{content:"";position:absolute;left:13px;top:-7px;width:2px;height:14px;background:var(--v3)}ol.x-mods li:last-child::before{background:var(--v6);color:#fff}
+ul.x-mods li::before{content:"";background:radial-gradient(circle,var(--v6) 0 4px,var(--v1) 4.6px)}
+
+/* scholarship: the receipt */
+.rcwrap{position:relative;display:grid;place-items:center;min-height:430px;border-radius:44px;background:linear-gradient(155deg,#8F86E8,#5B43B5 58%,#4a37a3)}
+.rcwrap>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.rcpt{position:relative;width:min(336px,calc(100% - 40px));margin-top:56px;padding:26px 26px 24px;border-radius:28px;background:#fff;box-shadow:0 30px 60px rgba(20,12,60,.34);font-size:16px;color:var(--ink6)}
+.rcpt h3{font:600 18px/1.3 var(--sans);letter-spacing:0;margin-bottom:12px}.rcpt p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:9px 0}.rcpt p b{color:var(--navy);font-weight:600;text-align:right}
+.rcpt .tot{align-items:center;margin-top:8px;padding-top:16px;border-top:2px dashed var(--v2);color:var(--navy);font-weight:600}.rcpt .tot b{font:700 44px/1 var(--serif);color:var(--v6)}.rcpt .perch{width:124px;right:26px;margin-bottom:-5px}
+.zform{position:relative}.zbox{overflow:visible}
+
+/* the ending: one panel, Riya standing on the bridge */
+.foot,.zfoot{width:min(1240px,calc(100% - 48px));margin:0 auto 88px;padding:0;border-radius:44px;overflow:hidden}.zfoot{margin-top:24px}
+.foot .wrap,.zfoot .wrap{position:relative;padding:0 56px}.zfoot .arcs,.foot .arcs{position:absolute;inset:0;width:100%;height:100%}
+.zend{position:relative;display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:40px;margin:0;min-height:400px}.zend>div{align-self:center;padding:56px 0}.zend .label{margin-bottom:18px}.zend h2,.foot .zend h2{margin:0 0 16px}
+.zend img{position:static;justify-self:center;display:block;width:min(390px,100%);height:auto;margin:36px 0 -4px}
+
+/* the simple footer */
+.ft{background:linear-gradient(120deg,#1F2740,#293353 55%,#33406B);color:#C6CCDE;font-size:16px;padding:64px 0 32px}
+.ftg{display:grid;grid-template-columns:1.25fr 1fr 1.1fr 1.1fr 1.1fr 1.55fr;gap:32px}.ftg>a img{height:46px;margin-left:-5px}
+.ft h3{font:600 17px/1.3 var(--sans);letter-spacing:0;color:#fff;margin:0 0 10px}.ft nav a,.ft .ct>a{display:flex;align-items:center;min-height:36px;color:inherit}.ft a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ft .ct>a{color:#fff;white-space:nowrap}.soc{display:flex;gap:12px;margin-top:14px}.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff;transition:background .25s,color .25s}.soc a:hover{background:#fff;color:var(--navy)}.soc svg{width:20px;height:20px}
+.ft .cr{margin:44px 0 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:14.5px;color:#AEB6CC}.ft :focus-visible{outline-color:var(--g3)}
+
+@media (max-width:1280px){.zst .mc{width:206px;padding:14px}.hc1{left:-8px}.hc2{right:0}}
+@media (max-width:1140px){.zst{display:none}.ftg{grid-template-columns:repeat(3,1fr);gap:36px 32px}.x-nums{grid-template-columns:1fr 1fr;row-gap:24px}.x-nums>div:nth-child(3){border-left:0}}
+@media (max-width:1060px){.arc{width:320px;height:320px;right:-30px}}
+@media (max-width:940px){.zform{margin-top:56px}.ft{padding-bottom:110px}.zend{grid-template-columns:1fr;gap:0}.zend>div{padding:44px 0 0}.zend img{width:min(300px,80%)}.rcwrap{min-height:400px}}
+@media (max-width:640px){
+  .arc{width:250px;height:250px;right:-44px;top:0}.mc{width:186px;padding:12px;font-size:12.5px}.mc b{font-size:14px}.mc .ring{width:48px;height:48px;font-size:18px}.mc .bars span{grid-template-columns:54px 1fr;font-size:12px}.hc1{left:0;top:196px}.hc2{right:0;bottom:6px}.hc1 .perch{display:none}
+  .x-nums{padding:22px 4px;border-radius:26px}.x-nums>div{grid-template-columns:1fr;padding:0 16px;row-gap:4px}.x-nums .x-ic{grid-row:auto;width:44px;height:44px;border-radius:14px;margin-bottom:6px}.x-nums .x-ic .im{width:24px;height:24px}
+  .foot,.zfoot{width:calc(100% - 32px);border-radius:32px;margin-bottom:56px;padding:0}.foot .wrap,.zfoot .wrap{padding:0 24px}
+  .ft{padding:48px 0 150px}.ftg{grid-template-columns:1fr 1fr;gap:32px 20px}.ftg>a,.ftg .ct{grid-column:1/-1}.ft nav a,.ft .ct>a{min-height:44px}
+}
