@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduBridge Learning V3: the student portal look</title>
+<meta name="claude:search" content="EduBridge Learning student landing page, version 3. White and navy, styled like a learning portal: a playable lesson with a quiz in the hero, five job tools in one app window, a course catalogue with filters, learning paths and a scholarship check.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="v3.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none"><path d="M12 19L19 12L12 5M19 12L5 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 6V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none"><rect class="t" x="9" y="3" width="6" height="11" rx="3" /><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11C19 14.866 15.866 18 12 18C8.13401 18 5 14.866 5 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18V21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24" fill="none"><path class="t" d="M3 15H6C6.55228 15 7 15.4477 7 16V19C7 20.1046 6.10457 21 5 21C3.89543 21 3 20.1046 3 19V15Z" /><path class="t" d="M17 16C17 15.4477 17.4477 15 18 15H21V19C21 20.1046 20.1046 21 19 21C17.8954 21 17 20.1046 17 19V16Z" /><path d="M21 15V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12V15" stroke="currentColor" stroke-linecap="round"/><path d="M3 15V14H2V15H3ZM3 16H6V14H3V16ZM6 16V19H8V16H6ZM4 19V15H2V19H4ZM5 20C4.44772 20 4 19.5523 4 19H2C2 20.6569 3.34315 22 5 22V20ZM6 19C6 19.5523 5.55228 20 5 20V22C6.65685 22 8 20.6569 8 19H6ZM6 16H8C8 14.8954 7.10457 14 6 14V16Z" fill="currentColor"/><path d="M21 15H22V14H21V15ZM18 16H21V14H18V16ZM20 15V19H22V15H20ZM18 19V16H16V19H18ZM19 20C18.4477 20 18 19.5523 18 19H16C16 20.6569 17.3431 22 19 22V20ZM20 19C20 19.5523 19.5523 20 19 20V22C20.6569 22 22 20.6569 22 19H20ZM18 14C16.8954 14 16 14.8954 16 16H18V16V14Z" fill="currentColor"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24" fill="none"><path d="M3 17L9 11L13 15L21 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 7H21V11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none"><circle class="t" cx="12" cy="11.9999" r="9" /><circle cx="12" cy="11.9999" r="9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none"><path class="t" d="M19.0711 13.1421L13.4142 18.799C12.6332 19.58 11.3668 19.58 10.5858 18.799L4.92894 13.1421C2.97632 11.1895 2.97632 8.02369 4.92894 6.07106C6.88157 4.11844 10.0474 4.11844 12 6.07106C13.9526 4.11844 17.1185 4.11844 19.0711 6.07106C21.0237 8.02369 21.0237 11.1895 19.0711 13.1421Z" /><path d="M19.071 13.1421L13.4141 18.799C12.6331 19.58 11.3667 19.58 10.5857 18.799L4.92882 13.1421C2.9762 11.1895 2.9762 8.02366 4.92882 6.07103C6.88144 4.11841 10.0473 4.11841 11.9999 6.07103C13.9525 4.11841 17.1183 4.11841 19.071 6.07103C21.0236 8.02366 21.0236 11.1895 19.071 13.1421Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none"><path class="t" d="M19 10.2679C20.3333 11.0377 20.3333 12.9623 19 13.7321L10 18.9282C8.66667 19.698 7 18.7358 7 17.1962L7 6.80385C7 5.26425 8.66667 4.302 10 5.0718L19 10.2679Z" /><path d="M19 10.2679C20.3333 11.0377 20.3333 12.9623 19 13.7321L10 18.9282C8.66667 19.698 7 18.7358 7 17.1962L7 6.80385C7 5.26425 8.66667 4.302 10 5.0718L19 10.2679Z" stroke="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="none"><path class="t" d="M5 7C5 5.89543 5.89543 5 7 5H8C9.10457 5 10 5.89543 10 7V17C10 18.1046 9.10457 19 8 19H7C5.89543 19 5 18.1046 5 17V7Z" /><path class="t" d="M14 7C14 5.89543 14.8954 5 16 5H17C18.1046 5 19 5.89543 19 7V17C19 18.1046 18.1046 19 17 19H16C14.8954 19 14 18.1046 14 17V7Z" /><path d="M5 7C5 5.89543 5.89543 5 7 5H8C9.10457 5 10 5.89543 10 7V17C10 18.1046 9.10457 19 8 19H7C5.89543 19 5 18.1046 5 17V7Z" stroke="currentColor" stroke-linejoin="round"/><path d="M14 7C14 5.89543 14.8954 5 16 5H17C18.1046 5 19 5.89543 19 7V17C19 18.1046 18.1046 19 17 19H16C14.8954 19 14 18.1046 14 17V7Z" stroke="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24" fill="none"><path class="t" d="M5 19H19C20.1046 19 21 18.1046 21 17V9H12H3V17C3 18.1046 3.89543 19 5 19Z"/> <path d="M3 9H12H21M3 5H21V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 13H10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24" fill="none"><path class="t" d="M5 9H19V19C19 20.1046 18.1046 21 17 21H7C5.89543 21 5 20.1046 5 19V9Z"/> <path d="M5 9H19" stroke="currentColor" stroke-linecap="round"/> <path d="M5 3H19V19C19 20.1046 18.1046 21 17 21H7C5.89543 21 5 20.1046 5 19V3Z" stroke="currentColor" stroke-linejoin="round"/> <path d="M9 13H10" stroke="currentColor" stroke-linecap="round"/> <path d="M14 13H15" stroke="currentColor" stroke-linecap="round"/> <path d="M9 17H10" stroke="currentColor" stroke-linecap="round"/> <path d="M14 17H15" stroke="currentColor" stroke-linecap="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none"><path class="t" d="M5.60608 5.74025L12 3L18.3939 5.74025C18.7616 5.89783 19 6.25937 19 6.6594V13.5181C19 15.6712 17.8463 17.6593 15.9768 18.7275L12 21L8.02317 18.7275C6.15372 17.6593 5 15.6712 5 13.5181V6.6594C5 6.25937 5.2384 5.89783 5.60608 5.74025Z"/> <path d="M12 3L12.3939 2.08085C12.1424 1.97305 11.8576 1.97305 11.6061 2.08085L12 3ZM12 21L11.5039 21.8682C11.8113 22.0439 12.1887 22.0439 12.4961 21.8682L12 21ZM18.3939 5.74025L18 6.6594L18.3939 5.74025ZM8.02317 18.7275L7.52703 19.5958L8.02317 18.7275ZM11.6061 2.08085L5.21216 4.82111L6 6.6594L12.3939 3.91915L11.6061 2.08085ZM4 6.6594V13.5181H6V6.6594H4ZM7.52703 19.5958L11.5039 21.8682L12.4961 20.1318L8.51931 17.8593L7.52703 19.5958ZM12.4961 21.8682L16.473 19.5958L15.4807 17.8593L11.5039 20.1318L12.4961 21.8682ZM20 13.5181V6.6594H18V13.5181H20ZM18.7878 4.82111L12.3939 2.08085L11.6061 3.91915L18 6.6594L18.7878 4.82111ZM20 6.6594C20 5.85934 19.5232 5.13626 18.7878 4.82111L18 6.6594H20ZM16.473 19.5958C18.654 18.3495 20 16.0301 20 13.5181H18C18 15.3123 17.0386 16.9691 15.4807 17.8593L16.473 19.5958ZM4 13.5181C4 16.0301 5.346 18.3495 7.52703 19.5958L8.51931 17.8593C6.96143 16.9691 6 15.3123 6 13.5181H4ZM5.21216 4.82111C4.47679 5.13626 4 5.85934 4 6.6594H6L6 6.6594L5.21216 4.82111Z" fill="currentColor"/> <path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none"><path class="t" d="M12 3L15 6L12 9L9 6L12 3Z"/> <path class="t" d="M12 15L15 18L12 21L9 18L12 15Z"/> <path class="t" d="M18 9L21 12L18 15L15 12L18 9Z"/> <path class="t" d="M6 9L9 12L6 15L3 12L6 9Z"/> <path d="M12 3L15 6L12 9L9 6L12 3Z" stroke="currentColor" stroke-linejoin="round"/> <path d="M12 15L15 18L12 21L9 18L12 15Z" stroke="currentColor" stroke-linejoin="round"/> <path d="M18 9L21 12L18 15L15 12L18 9Z" stroke="currentColor" stroke-linejoin="round"/> <path d="M6 9L9 12L6 15L3 12L6 9Z" stroke="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none"> <path class="t" d="M2 14.5C2 16.9853 4.01472 19 6.5 19H18.5C20.433 19 22 17.433 22 15.5C22 13.7367 20.6961 12.278 18.9999 12.0354C19.009 10.2322 18.3256 8.4261 16.9497 7.05025C14.2161 4.31658 9.78392 4.31658 7.05025 7.05025C6.15091 7.9496 5.54744 9.03278 5.23984 10.1788C3.36791 10.7238 2 12.4522 2 14.5Z"/> <path d="M2 14.5C2 16.9853 4.01472 19 6.5 19H18.5C20.433 19 22 17.433 22 15.5C22 13.7367 20.6961 12.278 18.9999 12.0354C19.009 10.2322 18.3256 8.4261 16.9497 7.05025C14.2161 4.31658 9.78392 4.31658 7.05025 7.05025C6.15091 7.9496 5.54744 9.03278 5.23984 10.1788C3.36791 10.7238 2 12.4522 2 14.5Z" stroke="currentColor" stroke-linejoin="round"/>  </symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none"><path class="t" d="M6 14L13 2V10H18L11 22V14H6Z"/> <path d="M6 14L13 2V10H18L11 22V14H6Z" stroke="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none"><path class="t" d="M12 21C16.9706 21 21 16.9705 21 12C21 7.02941 16.9706 2.99997 12 2.99997C7.02944 2.99997 3 7.02941 3 12C3 13.4876 3.36093 14.8909 4 16.1272L3 21L7.8728 20C9.10904 20.639 10.5124 21 12 21Z"/> <path d="M12 21C16.9706 21 21 16.9705 21 12C21 7.02941 16.9706 2.99997 12 2.99997C7.02944 2.99997 3 7.02941 3 12C3 13.4876 3.36093 14.8909 4 16.1272L3 21L7.8728 20C9.10904 20.639 10.5124 21 12 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <rect x="12" y="12" width="0.01" height="0.01" stroke="currentColor" stroke-linejoin="round"/> <rect x="7.5" y="12" width="0.01" height="0.01" stroke="currentColor" stroke-linejoin="round"/> <rect x="16.5" y="12" width="0.01" height="0.01" stroke="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none"><path class="t" d="M7 21C5.89543 21 5 20.1046 5 19V3H13V9H19V19C19 20.1046 18.1046 21 17 21H7Z"/> <path d="M7 21C5.89543 21 5 20.1046 5 19V3H14L19 8V19C19 20.1046 18.1046 21 17 21H7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 3V9H19" stroke="currentColor" stroke-linejoin="round"/> <path d="M9 13H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 17H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none"><path class="t" d="M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"/> <path d="M21 21L16.6569 16.6569M16.6569 16.6569C18.1046 15.2091 19 13.2091 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C13.2091 19 15.2091 18.1046 16.6569 16.6569Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none"><path class="t" d="M4 8H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V8Z"/> <path d="M4 8H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V8Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 4H16L20 8H4L8 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 12H12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24" fill="none"><path class="t" fill-rule="evenodd" clip-rule="evenodd" d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM15 9L11.3074 9.73851C10.5157 9.89686 9.89686 10.5157 9.73851 11.3074L9 15L12.6926 14.2615C13.4843 14.1031 14.1031 13.4843 14.2615 12.6926L15 9Z"/> <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M11.3074 9.73851L15 9L14.2615 12.6926C14.1031 13.4843 13.4843 14.1031 12.6926 14.2615L9 15L9.73851 11.3074C9.89686 10.5157 10.5157 9.89686 11.3074 9.73851Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24" fill="none"><path class="t" d="M3 13H21V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18Z"/><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor"/><path d="M8.5 7V5.5C8.5 4.7 9.2 4 10 4H14C14.8 4 15.5 4.7 15.5 5.5V7M3 13H21M12 12V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header class="nav" id="nav"><div class="wrap bar">
+  <a class="logo" href="index.html" aria-label="EduBridge Learning home"><img src="../shared/assets/eb-logo.svg" alt="EduBridge Learning"></a>
+  <form class="find" id="navfind" role="search"><svg class="im" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="nq" placeholder="Search courses" aria-label="Search courses"></form>
+  <nav aria-label="Main"><a href="#courses">Courses</a><a href="#programmes">Programmes</a><a href="#services">Get job-ready</a><a href="#free">Scholarships</a></nav>
+  <div class="r"><a class="login" href="#">Log in</a><a class="btn" href="#">Register for free</a></div>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <div class="intro">
+    <h1>Your first job starts here</h1>
+    <p>We’re with you all the way. Take the free test, see where you stand, and we’ll show you what’s next.</p>
+    <div class="ctas"><a class="btn big" href="#">Take the free test</a><a class="btn big line" href="#courses">Browse courses</a></div>
+    <a class="code" href="#">Have a link or code from your college?</a>
+  </div>
+  <div class="player" id="player" role="group" aria-label="Try a lesson">
+    <div class="ptop"><b>Banking and Finance</b><span class="prog"><i id="cbar"></i></span><span id="cpct">20% done</span></div>
+    <div class="pmain">
+      <div class="screen"><div class="slide" id="slide"></div>
+        <video src="../shared/assets/interview-3.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <div class="ctrl"><button id="pp" aria-label="Pause lesson"><svg class="im" aria-hidden="true"><use href="#i-pause"/></svg></button><span class="seek"><i id="seek"></i></span><span id="time">0:00</span></div></div>
+      <ol class="mods" id="mods" aria-label="Course contents"></ol>
+    </div>
+    <div class="check" id="check"><p><b>Quick check</b><span id="ask">What does KYC stand for?</span></p>
+      <div class="ans" id="ans"><button data-ok>Know Your Customer</button><button>Keep Your Cash</button><button>Key Yearly Cost</button></div><p class="fb" id="fb" aria-live="polite">Try it. This is what a lesson feels like.</p></div>
+  </div>
+</div></section>
+
+<section class="proof" id="numbers"><div class="wrap two">
+  <img src="../shared/assets/real/batch.webp" alt="A batch of EduBridge students with their trainers" loading="lazy">
+  <div><h2>3 lakh+ students started just like you. Now it’s your turn.</h2>
+    <dl><div><dd data-n="3">3 lakh+</dd><dt>students trained</dt></div><div><dd data-n="2.1">2.1 lakh+</dd><dt>careers launched</dt></div><div><dd data-n="321">321+</dd><dt>hiring partners</dt></div><div><dd data-n="100">100+</dd><dt>centres across India</dt></div></dl></div>
+</div>
+<div class="wrap logos" id="partners"><p>Big names work with us. That’s good for you.</p><ul><li><img src="../shared/assets/real/logo-accenture.webp" alt="Accenture"></li><li><img src="../shared/assets/real/logo-capgemini.webp" alt="Capgemini"></li><li><img src="../shared/assets/real/logo-ibm.webp" alt="IBM"></li><li><img src="../shared/assets/real/logo-sap.webp" alt="SAP"></li><li><img src="../shared/assets/real/logo-citi.webp" alt="Citi"></li><li><img src="../shared/assets/real/logo-aws.webp" alt="AWS"></li></ul></div>
+</section>
+
+<section class="desk" id="services"><div class="wrap">
+  <div class="head"><h2>Whatever’s holding you back, we’ll work on it together</h2><p>Five tools, one account. Pick one, or use them all.</p></div>
+  <div class="app">
+    <div class="side" role="tablist" aria-label="Tools" aria-orientation="vertical">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true"><svg class="im" aria-hidden="true"><use href="#i-trend"/></svg><span><b>Job Readiness Test</b>“Am I ready?” Find out.</span></button>
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-mic"/></svg><span><b>Speak English</b>Practice. Nobody judges.</span></button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-file"/></svg><span><b>Resume</b>Show what you can do.</span></button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Interviews</b>Get the nerves out here.</span></button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-case"/></svg><span><b>Jobs</b>Take the next step.</span></button>
+    </div>
+    <div class="panes">
+      <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0"><div class="ph"><h3>Your report</h3><span class="pill">Sample</span></div>
+        <div class="rep"><div class="grade"><b>B</b><span>You’re close.<br>Two things to work on.</span></div>
+          <ul class="bars"><li><span>Reasoning</span><i style="--w:82%"></i><em>Strong</em></li><li><span>Computer skills</span><i style="--w:74%"></i><em>Good</em></li><li class="low"><span>English</span><i style="--w:52%"></i><em>Work on this</em></li><li class="low"><span>Workplace skills</span><i style="--w:46%"></i><em>Work on this</em></li></ul></div>
+        <p class="next">Next step for you <button data-go="1">Practice English <svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></button></p></div>
+      <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="ph"><h3>Talk with Riya</h3><span class="pill">Today, 10 minutes</span></div>
+        <div class="talk"><p class="riya"><img src="../shared/assets/riya.webp" alt="Riya"><span id="rq">Tell me about your hometown.</span></p><p class="me"><span id="ra">I’m from Nashik. It’s famous for its grapes.</span></p></div>
+        <div class="mic"><button id="mic" aria-label="Next question"><svg class="im" aria-hidden="true"><use href="#i-mic"/></svg></button><span class="wave" aria-hidden="true"></span><span>Tap the mic to go on</span></div></div>
+      <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ph"><h3>Your resume</h3><span class="pill" id="score">52% ready</span></div>
+        <div class="cv"><div class="page" aria-hidden="true"><b></b><i style="--w:44%"></i><h4>Skills</h4><p class="keys"><span>Excel</span><span class="new">Tally</span><span class="new">Customer service</span></p><h4>Project</h4><i style="--w:92%"></i><i class="new" style="--w:78%"></i><h4>Education</h4><i style="--w:70%"></i></div>
+          <ul class="todo" id="todo"><li>Add the skills this job asks for</li><li>Say what you did in your project</li><li>Keep the layout easy to scan</li></ul></div>
+        <p class="next">Riya found 3 things to fix <button id="fix">Fix them with Riya</button></p></div>
+      <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="ph"><h3>Mock interview</h3><span class="pill">First one free</span></div>
+        <div class="call"><video src="../shared/assets/interview-1.mp4" poster="../shared/assets/interview-poster.webp" muted loop playsinline preload="none" id="iv" aria-label="A student practising an interview answer"></video><p><img src="../shared/assets/riya.webp" alt="Riya asks:">Tell me about yourself.</p></div></div>
+      <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="ph"><h3>Jobs that fit you</h3><span class="pill">Sample</span></div>
+        <ul class="jobs" id="jobs"><li><span><b>Support Associate</b>Pune · Full time</span><em>92% match</em><button>Apply</button></li><li><span><b>Accounts Executive</b>Nashik · Full time</span><em>85% match</em><button>Apply</button></li><li><span><b>Junior Data Analyst</b>Bengaluru · Full time</span><em>81% match</em><button>Apply</button></li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="courses"><div class="wrap">
+  <div class="head"><h2>What do you want to be great at?</h2><p>Tell us what you studied and we’ll show what fits.</p></div>
+  <div class="cat">
+    <aside class="filt" aria-label="Filter courses">
+      <label class="find"><svg class="im" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search courses" aria-label="Search courses"></label>
+      <label class="sel">I studied<select id="deg"></select></label>
+      <div class="tops" id="tops" role="group" aria-label="Topic"></div>
+      <label class="tog"><input type="checkbox" id="fr"><span></span>Free courses only</label>
+    </aside>
+    <div><p class="count" id="count" aria-live="polite"></p><ul class="grid" id="grid"></ul><button class="btn line" id="more"></button></div>
+  </div>
+</div></section>
+
+<section class="paths" id="programmes"><div class="wrap">
+  <div class="head"><h2>Or let us guide you step by step</h2><p>A programme is the full path, one step after another.</p></div>
+  <article><div><h3>Speak English</h3><p>From first words to work talk.</p></div><ol><li>Courage</li><li>Confidence</li><li>Competence</li><li>Communication</li></ol></article>
+  <article><div><h3>German for nurses</h3><p>From zero to working in Germany.</p></div><ol><li>Courage</li><li>Competence</li><li>Confidence</li><li>Germany ready</li></ol></article>
+  <article><div><h3>School of AI</h3><p>For the new jobs opening up in tech.</p></div><ol><li>AI</li><li>Cybersecurity</li><li>Tech tools</li></ol></article>
+</div></section>
+
+<section class="germany" id="germany"><div class="wrap"><div><h2>Are you a nurse? Germany needs you.</h2><p>We’ll help with the language, the papers and the move.</p><a class="btn" href="#">See the Germany path</a></div><img src="../shared/assets/real/nurse-care.webp" alt="An Indian nurse holding an older patient’s hand" loading="lazy"><img src="../shared/assets/real/nurse.webp" alt="A smiling Indian nurse" loading="lazy"></div></section>
+
+<section id="stories"><div class="wrap">
+  <div class="head"><h2>They were nervous too. Look at them now.</h2><p>Real students. Names left out for their privacy.</p></div>
+  <ul class="log"><li><p><small>Before</small>Studying for a Master’s. Heard about us at a college seminar.</p><p><small>Learned</small>Data Analysis</p><p><small>Now</small><b>Modelling Analyst</b></p><strong>₹58,000<small>a month</small></strong></li>
+  <li><p><small>Before</small>Wanted to speak better and feel more confident.</p><p><small>Learned</small>CIS program</p><p><small>Now</small><b>Software Developer</b>at Capgemini</p><strong>₹40,000<small>a month</small></strong></li>
+  <li><p><small>Before</small>An engineering graduate from a village in Tamil Nadu.</p><p><small>Learned</small>Java Full Stack</p><p><small>Now</small><b>Associate Software Engineer</b>at Accenture</p><strong>₹37,500<small>a month</small></strong></li></ul>
+</div></section>
+
+<section class="free" id="free"><div class="wrap two">
+  <div><h2>Money shouldn’t stop you</h2><p>Companies help pay for students who need it. See if you qualify in 3 taps, before you register.</p>
+    <div class="res" id="res" aria-live="polite"><ol class="dots" aria-hidden="true"><li></li><li></li><li></li></ol><b id="resT">Answer three questions</b><span id="resB">We’ll tell you here if your course could be free.</span></div></div>
+  <form class="ask3" id="ask3">
+    <label class="sel">Where do you live?<select id="city"><option value="">Choose your city</option></select></label>
+    <fieldset><legend>Family income a year</legend><label><input type="radio" name="inc" value="low">Under ₹8 lakh</label><label><input type="radio" name="inc" value="high">₹8 lakh or more</label><label><input type="radio" name="inc" value="unsure">Not sure</label></fieldset>
+    <fieldset><legend>What do you want?</legend><label><input type="radio" name="goal" value="a job in IT">A job in IT</label><label><input type="radio" name="goal" value="spoken English">Speak English</label><label><input type="radio" name="goal" value="nursing in Germany">Nursing in Germany</label></fieldset>
+  </form>
+</div></section>
+
+<section class="who" id="founder"><div class="wrap two"><img src="../shared/assets/real/girish-cut.webp" alt="Girish Singhania, Founder and CEO of EduBridge" loading="lazy">
+  <div><h2>Good people shouldn’t miss out on good jobs.</h2><p>Girish started EduBridge to build a business that’s good for people too. He says he’d have played cricket for India if IIM Bangalore hadn’t come first.</p><p><b>Girish Singhania</b><br>Founder &amp; CEO</p></div></div></section>
+</main>
+
+<section class="end"><div class="wrap"><div><h2>We don’t just teach. We help you earn.</h2><p>Not sure you’re ready? Find out free. Whatever you score, we’ll show you what’s next.</p><a class="btn big white" href="#">Take the free test</a></div><img src="../shared/assets/riya-lg.webp" alt="Riya, your owl guide" loading="lazy"></div></section>
+<footer class="ft"><div class="wrap">
+  <div class="ftg"><a href="index.html" aria-label="EduBridge Learning home"><img src="../shared/assets/eb-logo-white.svg" alt="EduBridge Learning"></a>
+    <nav aria-label="Learn"><h3>Learn</h3><a href="#courses">Courses</a><a href="#programmes">Programmes</a><a href="#free">Scholarships</a></nav>
+    <nav aria-label="Get job-ready"><h3>Get job-ready</h3><a href="#services">Job Readiness Test</a><a href="#services">Speak English</a><a href="#services">Resume</a><a href="#services">Interview practice</a><a href="#services">Jobs</a></nav>
+    <nav aria-label="About"><h3>About</h3><a href="../v2/about.html">About us</a><a href="https://www.edubridgeindia.com/our-impact">Our impact</a><a href="https://www.edubridgeindia.com/csr">Colleges and CSR</a><a href="https://edubridgelearning.greythr.com/hire/jobs/">Careers at EduBridge</a></nav>
+    <nav aria-label="Help"><h3>Help</h3><a href="https://www.edubridgeindia.com/help-center">Help center</a><a href="https://www.edubridgeindia.com/security-center">Security center</a><a href="https://www.edubridgeindia.com/terms-and-conditions">Terms and conditions</a><a href="https://www.edubridgeindia.com/privacy-and-policy">Privacy policy</a></nav>
+    <div class="ct"><h3>Stuck? Talk to us</h3><a href="tel:18001201193">1800 120 1193</a><a href="mailto:wecare@edubridgeindia.in">wecare@edubridgeindia.in</a><div class="soc"><a href="https://www.facebook.com/Edubridgelearning/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.5 0-4 1.6-4 4v2H7.5v3.5H10V22h3.6v-7.5h2.6l.5-3.5h-3.1V9.3c0-.5.2-.8.4-.8z"/></svg></a><a href="https://www.youtube.com/@learnonlinewithedubridge1310/videos" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.6a2.5 2.5 0 0 0-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12c0 1.500.1 3 .4 4.400a2.500 2.500 0 0 0 1.800 1.800c1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.3-1.400.4-2.900.4-4.400s-.1-3-.4-4.400zM10 15V9l5.200 3z"/></svg></a><a href="https://www.linkedin.com/company/edubridgelearning" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.200 9h3.100v10H5.200zM6.750 4a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600zM10.300 9h3v1.400c.5-.9 1.600-1.700 3.200-1.700 3 0 3.700 1.900 3.700 4.600V19h-3.100v-5c0-1.300-.1-2.700-1.700-2.700s-2 1.300-2 2.600V19h-3.100z"/></svg></a></div></div>
+  </div>
+  <p class="cr">© 2026 EduBridge Learning Pvt Ltd. All rights reserved. · Design concept, not live</p>
+</div></footer>
+<dialog id="course" aria-labelledby="cname"></dialog>
+
+<script src="../shared/gsap.js"></script>
+<script src="../shared/courses.js"></script>
+<script src="v3.js"></script>
+<script src="../shared/flow.js"></script>
+<script src="../shared/version.js"></script>
+</body>
+</html>

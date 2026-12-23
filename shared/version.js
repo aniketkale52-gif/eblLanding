@@ -1,4 +1,4 @@
 // Review only: V1 | V2 switch. Remove this file and its script tags before launch.
-const VERSIONS = ['v1', 'v2'], here = VERSIONS.find(v => location.pathname.includes('/' + v + '/')) || VERSIONS.at(-1);
+const VERSIONS = ['v1', 'v2', 'v3'], here = VERSIONS.find(v => location.pathname.includes('/' + v + '/')) || VERSIONS.at(-1);
 const page = ['courses.html', 'about.html'].find(p => location.pathname.endsWith(p)) || 'index.html';
-document.body.insertAdjacentHTML('beforeend', `<nav class="vsw" aria-label="Design version"><span>Draft</span>${VERSIONS.map(v => `<a href="../${v}/${page}"${v === here ? ' aria-current="page"' : ''}>${v.toUpperCase()}</a>`).join('')}</nav>`);
+document.body.insertAdjacentHTML('beforeend', `<nav class="vsw" aria-label="Design version"><span>Draft</span>${VERSIONS.map(v => `<a href="../${v}/${v === 'v3' ? 'index.html' : page}"${v === here ? ' aria-current="page"' : ''}>${v.toUpperCase()}</a>`).join('')}</nav>`);
