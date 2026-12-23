@@ -61,6 +61,7 @@ function signUp(form, popup) {
         Object.assign(data, fromId); go.disabled = false;
         drop.classList.add('ok'); drop.innerHTML = `${im('check')}<b>College ID added</b><span>We filled in your details from it.</span>`; go.focus() });
     }
+    form.closest('.scroll').scrollTop = 0;
     if (!first) form.querySelector('.f input, h2').focus({ preventScroll: true });
   }
   const move = to => STEPS[to] ? show(to) : location.href = to;
@@ -95,11 +96,11 @@ if (page) {
       box.addEventListener('close', () => document.documentElement.style.overflow = '');
       box.setAttribute('aria-labelledby', 'reg-title');
       box.innerHTML = `<div class="side"><p>One sign-up.<br><em>Everything you need.</em></p><ul><li>${im('check')}Free to join</li><li>${im('check')}Your first test is free</li><li>${im('check')}Help until you’re ready to earn</li></ul></div>
-        <div class="main"><button class="x" aria-label="Close">${im('plus')}</button><form class="reg"></form><p class="have">Already have an account? <a href="${dash('/app/p6-08?flow=day4')}">Log in</a></p></div>`;
+        <div class="main"><button class="x" aria-label="Close">${im('plus')}</button><div class="scroll"><form class="reg"></form><p class="have">Already have an account? <a href="${dash('/app/p6-08?flow=day4')}">Log in</a></p></div></div>`;
       signUp(box.querySelector('form'), true);
       box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) box.close() });
     }
-    const open = () => { document.documentElement.style.overflow = 'hidden'; box.showModal() };
+    const open = () => { document.documentElement.style.overflow = 'hidden'; box.showModal(); box.querySelector('h2').focus() };
     const css = box.getRootNode().querySelector('link');
     if (css.sheet) open(); else css.onload = css.onerror = open; // never flash it unstyled
   });
