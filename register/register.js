@@ -7,6 +7,8 @@ const v = (location.pathname + location.search).match(/\bv[1-4]\b/)?.[0] || 'v4'
 const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const input = (label, name, attrs, hint = '') => `<label class="f"><span>${label}</span><input name="${name}" ${attrs}>${hint && `<small>${hint}</small>`}</label>`;
 const chips = (label, name, all) => `<fieldset class="chips"><legend>${label}</legend>${all.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('')}</fieldset>`;
+const need = (icon, title, why) => `<li>${im(icon)}<span><b>${title}</b><small>${why}</small></span></li>`;
+const opt = (name, title, why) => `<label><input type="checkbox" name="${name}" value="yes"><span><b>${title}</b><small>${why}</small></span></label>`;
 const pass = (label, name, hint) => `<div class="f"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Show password" aria-pressed="false">${im('eye')}</button></span><small${name === 'confirm' ? ' role="status"' : ''}>${hint}</small></div>`;
 // the field an OTP proves, and the OTP boxes the main button opens above itself
 const verified = (label, name, attrs) => `<div class="f ver"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" ${attrs} required><b class="ok" role="status"></b></span></div>`;
@@ -25,35 +27,37 @@ const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Co
 const STEPS = {
   about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Continue', next: 'phone', skip: ['I don’t have an email', 'phone'],
     body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"') + `<div class="two pw">${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</div>` + otp('Enter the 4-digit OTP from your email', 'Not in your inbox? Look in Spam.') },
-  phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit OTP by SMS.', cta: 'Continue', next: 'id', back: 'about',
+  phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit OTP by SMS.', cta: 'Continue', next: 'consent', back: 'about',
     body: verified('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number"') + otp('Enter the 4-digit OTP from your SMS', 'It can take a minute.') },
-  done: { part: 2, title: 'You’re in, <span data-v="first"></span>!', sub: 'Your account is ready. Tell us a little more and we’ll find what fits you.', cta: 'Finish my profile', skip: ['Go to my dashboard', HOME], go: `${base}index.html?v=${v}#profile`,
-    body: `<div class="yay">${im('check')}</div>` },
-  id: { part: 3, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'phone', skip: ['I don’t have it now, I’ll type instead', 'details'],
+  consent: { part: 3, title: 'Your data, your choice', sub: 'Tell us what we may use. You can change this any time in Profile.', cta: 'Accept and continue', next: 'id', back: 'phone',
+    body: `<section class="need"><h3>Needed to join <span>Always on</span></h3><ul>
+        ${need('file', 'Run your classes and tests', 'Name, mobile, email, college, attendance, scores')}
+        ${need('check', 'Share progress with your college and programme sponsor', 'Attendance and test results, for programme reports')}
+        ${need('shield', 'Use my face and voice to check it’s me', 'At tests, so nobody else sits them for you. Never to score you')}</ul></section>
+      <fieldset class="opts"><legend>Your choice</legend>${opt('record', 'Record my speaking practice', 'So you and your trainer can hear your progress')}${opt('alerts', 'Job alerts on SMS and WhatsApp', 'New jobs that fit you')}</fieldset>
+      <p class="hint">Under 18? A parent or guardian needs to agree too. <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Read the full notice</a></p>` },
+  id: { part: 4, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'consent', skip: ['I don’t have it now, I’ll type instead', 'details'],
     body: `<div class="drop">${im('file')}<b>Front side</b><span>College ID or marks memo</span><div><button type="button" class="btn">Take a photo</button><button type="button" class="btn line">Choose a file</button></div></div>
       <ul class="tips"><li>${im('check')}Flat, dark surface, all 4 corners showing</li><li>${im('check')}No shadow or glare on the name</li><li>${im('shield')}Only your trainer and our team can see this</li></ul>` },
-  details: { part: 4, title: 'Check your details', sub: 'Fix anything that looks wrong.', cta: 'Go to my dashboard', go: HOME, back: 'id',
+  details: { part: 5, title: 'Check your details', sub: 'Fix anything that looks wrong.', cta: 'Go to my dashboard', go: HOME, back: 'id',
     body: input('College', 'college', 'required') + `<div class="two">${input('Course or stream', 'course', 'required')}${input('Your pincode', 'pin', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 digits" required')}</div>` + chips('Year', 'year', ['1st year', '2nd year', '3rd year', 'Finished']) + chips('Gender', 'gender', ['Woman', 'Man', 'Other', 'Prefer not to say']) },
 };
 
-function signUp(form, popup) {
-  const parts = popup ? 2 : 4;
+function signUp(form) {
+  const parts = 5;
   let at;
-  const keep = () => Object.assign(data, Object.fromEntries(new FormData(form)));
+  const keep = () => Object.assign(data, at === 'consent' && { record: '', alerts: '' }, Object.fromEntries(new FormData(form)));
   function show(id, first) {
-    if (popup && id === 'id') id = 'done'; // the popup stops at the account; the rest is on the full page
     const s = STEPS[at = id];
     form.innerHTML = `
       <button type="button" class="back" aria-label="Back"${s.back ? '' : ' hidden'}>${im('arrow')}</button>
-      <div class="prog"><span>${id === 'done' ? 'All done' : `Step ${s.part} of ${parts}`}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>
+      <div class="prog"><span>Step ${s.part} of ${parts}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>
       <h2 tabindex="-1" id="reg-title">${s.title}</h2><p class="sub">${s.sub}</p>
       ${s.body}
       <button class="btn big">${s.cta}${im('arrow')}</button>
       ${s.skip ? `<button type="button" class="skip">${s.skip[0]}</button>` : ''}
       <p class="fine">${id === 'about' ? 'By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.<br>' : ''}Design preview: ${s.body.includes('codes') ? 'any 4 digits work and ' : ''}nothing you type is saved.</p>`;
-    data.first = data.name.trim().split(/\s+/)[0];
-    form.querySelectorAll('[data-v]').forEach(b => b.textContent = data[b.dataset.v]);
-    form.querySelectorAll('[name]').forEach(f => f.type === 'radio' ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
+    form.querySelectorAll('[name]').forEach(f => /radio|checkbox/.test(f.type) ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
     paint(); check();
     const go = form.querySelector('.btn.big'), drop = form.querySelector('.drop');
     if (drop) {
@@ -63,6 +67,7 @@ function signUp(form, popup) {
         drop.classList.add('ok'); drop.innerHTML = `${im('check')}<b>College ID added</b><span>We filled in your details from it.</span>`; go.focus() });
     }
     form.closest('.scroll').scrollTop = 0;
+    if (page && !first) scrollTo(0, 0); // on phones the whole page scrolls, not .scroll
     if (!first) form.querySelector('.f input, h2').focus({ preventScroll: true });
   }
   // code boxes: one real input (so paste and autofill work) over boxes that show each digit
@@ -111,7 +116,7 @@ function signUp(form, popup) {
     if (e.target.closest('.back')) { keep(); move(STEPS[at].back) }
     if (e.target.closest('.skip')) { keep(); move(STEPS[at].skip[1]) }
   });
-  show(!popup && location.hash === '#profile' ? 'id' : 'about', true);
+  show('about', true);
 }
 
 const page = document.querySelector('form.reg');
@@ -138,7 +143,7 @@ if (page) {
       box.setAttribute('aria-labelledby', 'reg-title');
       box.innerHTML = `<div class="side"><p>One sign-up.<br><em>Everything you need.</em></p><ul><li>${im('check')}Free to join</li><li>${im('check')}Your first test is free</li><li>${im('check')}Help until you’re ready to earn</li></ul></div>
         <div class="main"><button class="x" aria-label="Close">${im('plus')}</button><div class="scroll"><form class="reg"></form><p class="have">Already have an account? <a href="${dash('/app/p6-08?flow=day4')}">Log in</a></p></div></div>`;
-      signUp(box.querySelector('form'), true);
+      signUp(box.querySelector('form'));
       box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) box.close() });
     }
     const open = () => { document.documentElement.style.overflow = 'hidden'; box.showModal(); box.querySelector('h2').focus() };
