@@ -7,7 +7,7 @@ const v = (location.pathname + location.search).match(/\bv[1-4]\b/)?.[0] || 'v4'
 const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const input = (label, name, attrs, hint = '') => `<label class="f"><span>${label}</span><input name="${name}" ${attrs}>${hint && `<small>${hint}</small>`}</label>`;
 const chips = (label, name, all) => `<fieldset class="chips"><legend>${label}</legend>${all.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('')}</fieldset>`;
-const code = (label, n) => `<label class="f"><span>${label}</span><input class="otp" style="--n:${n}" name="code${n}" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{${n}}" maxlength="${n}" title="${n} digits" required></label>`;
+const code = (label, name, n = 4) => `<label class="f"><span>${label}</span><span class="otp"><input name="${name}" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{${n}}" title="${n} digits" required>${'<i></i>'.repeat(n)}</span></label>`;
 
 // The dashboard is a separate project. On the live site vercel.json shows it under /app; localhost has no such rule.
 const local = /^(localhost|127\.|$)/.test(location.hostname);
@@ -16,17 +16,17 @@ document.querySelectorAll('a[href^="/app/"]').forEach(a => a.href = dash(a.getAt
 const HOME = dash('/app/p6-06?flow=new');
 
 // demo person: the same one the dashboard greets
-const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', phone: '+91 98765 43210', code6: '739204', code4: '4816' };
+const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', phone: '+91 98765 43210', emailCode: '7392', smsCode: '4816' };
 const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Com', pin: '571401', year: '1st year', gender: 'Woman' };
 
 const STEPS = {
   about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Send email code', next: 'email', skip: ['I don’t have an email', 'phone'],
     body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + input('Email', 'email', 'type="email" autocomplete="email" required') + input('Password', 'password', 'type="password" autocomplete="new-password" minlength="8" required', '8 or more letters and numbers') },
-  email: { part: 1, title: 'Check your email', sub: 'We sent a 6-digit code to <b data-v="email"></b>.', cta: 'Verify email', next: 'phone', back: 'about',
-    body: code('Code from email', 6) + '<p class="hint">Not in your inbox? Look in Spam.</p>' },
+  email: { part: 1, title: 'Check your email', sub: 'We sent a 4-digit code to <b data-v="email"></b>.', cta: 'Verify email', next: 'phone', back: 'about',
+    body: code('Code from email', 'emailCode') + '<p class="hint">Not in your inbox? Look in Spam.</p>' },
   phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit code by SMS.', cta: 'Send code', next: 'sms', back: 'about',
     body: input('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number" required') },
-  sms: { part: 2, title: 'Enter the code', sub: 'Sent to <b data-v="phone"></b>.', cta: 'Verify', next: 'id', back: 'phone', body: code('Code from SMS', 4) },
+  sms: { part: 2, title: 'Enter the code', sub: 'Sent to <b data-v="phone"></b>.', cta: 'Verify', next: 'id', back: 'phone', body: code('Code from SMS', 'smsCode') },
   done: { part: 2, title: 'You’re in, <span data-v="first"></span>!', sub: 'Your account is ready. Tell us a little more and we’ll find what fits you.', cta: 'Finish my profile', skip: ['Go to my dashboard', HOME], go: `${base}index.html?v=${v}#profile`,
     body: `<div class="yay">${im('check')}</div>` },
   id: { part: 3, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'phone', skip: ['I don’t have it now, I’ll type instead', 'details'],
@@ -54,6 +54,7 @@ function signUp(form, popup) {
     data.first = data.name.trim().split(/\s+/)[0];
     form.querySelectorAll('[data-v]').forEach(b => b.textContent = data[b.dataset.v]);
     form.querySelectorAll('[name]').forEach(f => f.type === 'radio' ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
+    paint();
     const go = form.querySelector('.btn.big'), drop = form.querySelector('.drop');
     if (drop) {
       go.disabled = true;
@@ -64,6 +65,11 @@ function signUp(form, popup) {
     form.closest('.scroll').scrollTop = 0;
     if (!first) form.querySelector('.f input, h2').focus({ preventScroll: true });
   }
+  // code boxes: one real input (so paste and autofill work) over boxes that show each digit
+  const paint = () => form.querySelectorAll('.otp').forEach(o => { const c = o.firstChild, all = o.querySelectorAll('i'); c.value = c.value.replace(/\D/g, '').slice(0, all.length);
+    all.forEach((b, i) => { b.textContent = c.value[i] ?? ''; b.classList.toggle('at', i === Math.min(c.value.length, all.length - 1)) }) });
+  form.addEventListener('input', paint);
+  form.addEventListener('focusin', e => e.target.matches('.otp input') && e.target.select());
   const move = to => STEPS[to] ? show(to) : location.href = to;
   form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; move(s.go || s.next) });
   form.addEventListener('click', e => {
