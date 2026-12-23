@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EduBridge Learning V3: the student portal look</title>
-<meta name="claude:search" content="EduBridge Learning student landing page, version 3. White and navy, styled like a learning portal: a playable lesson with a quiz in the hero, five job tools in one app window, a course catalogue with filters, learning paths and a scholarship check.">
+<title>EduBridge Learning V3: learn, prove, earn</title>
+<meta name="claude:search" content="EduBridge Learning student landing page, version 3. Three student photos open one at a time for Learn, Prove and Earn while Riya the owl guides you, then the page follows the same steps: courses and spoken English, a readiness report, then resume, interview and job tools.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
@@ -37,20 +37,34 @@
 <header class="nav" id="nav"><div class="wrap bar">
   <a class="logo" href="index.html" aria-label="EduBridge Learning home"><img src="../shared/assets/eb-logo.svg" alt="EduBridge Learning"></a>
   <form class="find" id="navfind" role="search"><svg class="im" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="nq" placeholder="Search courses" aria-label="Search courses"></form>
-  <nav aria-label="Main"><a href="#courses">Courses</a><a href="#programmes">Programmes</a><a href="#services">Get job-ready</a><a href="#free">Scholarships</a></nav>
+  <nav aria-label="Main"><a href="#courses">Courses</a><a href="#programmes">Programmes</a><a href="#prove">Get job-ready</a><a href="#free">Scholarships</a></nav>
   <div class="r"><a class="login" href="#">Log in</a><a class="btn" href="#">Register for free</a></div>
 </div></header>
 
 <main>
-<section class="hero" id="top"><canvas class="letters" aria-hidden="true"></canvas><div class="wrap">
+<section class="hero" id="top"><div class="wrap">
   <div class="intro">
-    <h1>Your first job starts here</h1>
-    <p>We’re with you all the way. Take the free test, see where you stand, and we’ll show you what’s next.</p>
-    <div class="ctas"><a class="btn big white" href="#">Take the free test<i><svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></i></a><a class="btn big clear" href="#courses">Browse courses</a></div>
+    <h1>Don’t just learn.<br>Earn.</h1>
+    <p>Learn a skill, prove you’re ready, and get help finding work. We guide you at every step.</p>
+    <div class="ctas"><a class="btn big" href="#">Take the free test<i><svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></i></a><a class="btn big line" href="#learn">See how it works</a></div>
     <a class="code" href="#">Have a link or code from your college?</a>
   </div>
-  <div class="stage"><img class="perch" src="../shared/assets/riya-lg.webp" alt="">
-  <div class="player" id="player" role="group" aria-label="Try a lesson">
+  <div class="trio" id="trio" role="group" aria-label="How it works, in three steps">
+    <p class="guide" id="guide"><img src="../shared/assets/riya-lg.webp" alt="Riya"><span id="says" aria-live="polite">Hi, I’m Riya! Pick a skill you like.</span></p>
+    <div class="pns">
+      <button class="pn" id="s0" aria-pressed="true"><img src="img/learn.webp" alt="A student learning on a laptop"><span class="tag"><i>1</i>Learn</span><span class="card"><b>Banking and Finance</b><small>Lesson 2 of 5</small><u style="--w:40%"></u></span></button>
+      <button class="pn" id="s1" aria-pressed="false"><img src="img/prove.webp" alt="A student with headphones, thinking"><span class="tag"><i>2</i>Prove</span><span class="card"><em>B</em><span><b>You’re close</b><small>2 things to work on</small></span></span></button>
+      <button class="pn" id="s2" aria-pressed="false"><img src="img/earn.webp" alt="A smiling young woman at an office table"><span class="tag"><i>3</i>Earn</span><span class="card"><span class="ln"><svg class="im" aria-hidden="true"><use href="#i-check"/></svg>Resume ready</span><span class="ln"><svg class="im" aria-hidden="true"><use href="#i-check"/></svg>Mock interview done</span><span class="ln go"><svg class="im" aria-hidden="true"><use href="#i-case"/></svg>Interview on Friday</span></span></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="strip" id="numbers" aria-label="EduBridge in numbers"><dl class="wrap"><div><dd data-n="3">3 lakh+</dd><dt>students trained</dt></div><div><dd data-n="2.1">2.1 lakh+</dd><dt>careers launched</dt></div><div><dd data-n="321">321+</dd><dt>hiring partners</dt></div><div><dd data-n="100">100+</dd><dt>centres across India</dt></div></dl></section>
+
+<section class="learn" id="learn"><div class="wrap">
+  <div class="step s1"><span class="num"><i>1</i>Learn</span><h2>Pick a skill. Find your voice.</h2><p>Short lessons you can finish on your phone, and English practice where nobody judges you.</p></div>
+  <div class="duo">
+    <div><h3>Try a lesson</h3><div class="player" id="player" role="group" aria-label="Try a lesson">
     <div class="ptop"><b>Banking and Finance</b><span class="prog"><i id="cbar"></i></span><span id="cpct">20% done</span></div>
     <div class="pmain">
       <div class="screen"><div class="slide" id="slide"></div>
@@ -59,49 +73,13 @@
       <ol class="mods" id="mods" aria-label="Course contents"></ol>
     </div>
     <div class="check" id="check"><p><b>Quick check</b><span id="ask">What does KYC stand for?</span></p>
-      <div class="ans" id="ans"><button data-ok>Know Your Customer</button><button>Keep Your Cash</button><button>Key Yearly Cost</button></div><p class="fb" id="fb" aria-live="polite">Try it. This is what a lesson feels like.</p></div>
-  </div></div>
-</div></section>
-
-<section class="proof" id="numbers"><div class="wrap two">
-  <img src="../shared/assets/real/batch.webp" alt="A batch of EduBridge students with their trainers" loading="lazy">
-  <div><h2>3 lakh+ students started just like you. Now it’s your turn.</h2>
-    <dl><div><dd data-n="3">3 lakh+</dd><dt>students trained</dt></div><div><dd data-n="2.1">2.1 lakh+</dd><dt>careers launched</dt></div><div><dd data-n="321">321+</dd><dt>hiring partners</dt></div><div><dd data-n="100">100+</dd><dt>centres across India</dt></div></dl></div>
-</div>
-<div class="wrap logos" id="partners"><p>Big names work with us. That’s good for you.</p><ul><li><img src="../shared/assets/real/logo-accenture.webp" alt="Accenture"></li><li><img src="../shared/assets/real/logo-capgemini.webp" alt="Capgemini"></li><li><img src="../shared/assets/real/logo-ibm.webp" alt="IBM"></li><li><img src="../shared/assets/real/logo-sap.webp" alt="SAP"></li><li><img src="../shared/assets/real/logo-citi.webp" alt="Citi"></li><li><img src="../shared/assets/real/logo-aws.webp" alt="AWS"></li></ul></div>
-</section>
-
-<section class="desk" id="services"><div class="wrap">
-  <div class="head"><h2>Whatever’s holding you back, we’ll work on it together</h2><p>Five tools, one account. Pick one, or use them all.</p></div>
-  <div class="app">
-    <div class="side" role="tablist" aria-label="Tools" aria-orientation="vertical">
-      <button role="tab" id="t0" aria-controls="p0" aria-selected="true"><svg class="im" aria-hidden="true"><use href="#i-trend"/></svg><span><b>Job Readiness Test</b>“Am I ready?” Find out.</span></button>
-      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-mic"/></svg><span><b>Speak English</b>Practice. Nobody judges.</span></button>
-      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-file"/></svg><span><b>Resume</b>Show what you can do.</span></button>
-      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Interviews</b>Get the nerves out here.</span></button>
-      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-case"/></svg><span><b>Jobs</b>Take the next step.</span></button>
-    </div>
-    <div class="panes">
-      <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0"><div class="ph"><h3>Your report</h3><span class="pill">Sample</span></div>
-        <div class="rep"><div class="grade"><b>B</b><span>You’re close.<br>Two things to work on.</span></div>
-          <ul class="bars"><li><span>Reasoning</span><i style="--w:82%"></i><em>Strong</em></li><li><span>Computer skills</span><i style="--w:74%"></i><em>Good</em></li><li class="low"><span>English</span><i style="--w:52%"></i><em>Work on this</em></li><li class="low"><span>Workplace skills</span><i style="--w:46%"></i><em>Work on this</em></li></ul></div>
-        <p class="next">Next step for you <button data-go="1">Practice English <svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></button></p></div>
-      <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="ph"><h3>Talk with Riya</h3><span class="pill">Today, 10 minutes</span></div>
-        <div class="talk"><p class="riya"><img src="../shared/assets/riya.webp" alt="Riya"><span id="rq">Tell me about your hometown.</span></p><p class="me"><span id="ra">I’m from Nashik. It’s famous for its grapes.</span></p></div>
+      <div class="ans" id="ans"><button data-ok>Know Your Customer</button><button>Keep Your Cash</button><button>Key Yearly Cost</button></div><p class="fb" id="fb" aria-live="polite">Try it. This is what a lesson feels like.</p></div></div></div>
+    <div class="speak" id="speak"><div class="ph"><h3>Speak English with Riya</h3><span class="pill">VOICE app</span></div>
+        <p class="sub">10 minutes a day. No marks, no judging.</p><div class="talk"><p class="riya"><img src="../shared/assets/riya.webp" alt="Riya"><span id="rq">Tell me about your hometown.</span></p><p class="me"><span id="ra">I’m from Nashik. It’s famous for its grapes.</span></p></div>
         <div class="mic"><button id="mic" aria-label="Next question"><svg class="im" aria-hidden="true"><use href="#i-mic"/></svg></button><span class="wave" aria-hidden="true"></span><span>Tap the mic to go on</span></div></div>
-      <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ph"><h3>Your resume</h3><span class="pill" id="score">52% ready</span></div>
-        <div class="cv"><div class="page" aria-hidden="true"><b></b><i style="--w:44%"></i><h4>Skills</h4><p class="keys"><span>Excel</span><span class="new">Tally</span><span class="new">Customer service</span></p><h4>Project</h4><i style="--w:92%"></i><i class="new" style="--w:78%"></i><h4>Education</h4><i style="--w:70%"></i></div>
-          <ul class="todo" id="todo"><li>Add the skills this job asks for</li><li>Say what you did in your project</li><li>Keep the layout easy to scan</li></ul></div>
-        <p class="next">Riya found 3 things to fix <button id="fix">Fix them with Riya</button></p></div>
-      <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="ph"><h3>Mock interview</h3><span class="pill">First one free</span></div>
-        <div class="call"><video src="../shared/assets/interview-1.mp4" poster="../shared/assets/interview-poster.webp" muted loop playsinline preload="none" id="iv" aria-label="A student practising an interview answer"></video><p><img src="../shared/assets/riya.webp" alt="Riya asks:">Tell me about yourself.</p></div></div>
-      <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="ph"><h3>Jobs that fit you</h3><span class="pill">Sample</span></div>
-        <ul class="jobs" id="jobs"><li><span><b>Support Associate</b>Pune · Full time</span><em>92% match</em><button>Apply</button></li><li><span><b>Accounts Executive</b>Nashik · Full time</span><em>85% match</em><button>Apply</button></li><li><span><b>Junior Data Analyst</b>Bengaluru · Full time</span><em>81% match</em><button>Apply</button></li></ul></div>
-    </div>
   </div>
-</div></section>
-
-<section id="courses"><div class="wrap">
+</div>
+<div class="wrap" id="courses">
   <div class="head"><h2>What do you want to be great at?</h2><p>Tell us what you studied and we’ll show what fits.</p></div>
   <div class="cat">
     <aside class="filt" aria-label="Filter courses">
@@ -121,14 +99,46 @@
   <article><div><h3>School of AI</h3><p>For the new jobs opening up in tech.</p></div><ol><li>AI</li><li>Cybersecurity</li><li>Tech tools</li></ol></article>
 </div></section>
 
-<section class="germany" id="germany"><div class="wrap"><div><h2>Are you a nurse? Germany needs you.</h2><p>We’ll help with the language, the papers and the move.</p><a class="btn" href="#">See the Germany path</a></div><img src="../shared/assets/real/nurse-care.webp" alt="An Indian nurse holding an older patient’s hand" loading="lazy"><img src="../shared/assets/real/nurse.webp" alt="A smiling Indian nurse" loading="lazy"></div></section>
+<section class="prove" id="prove"><div class="wrap">
+  <div class="step s2"><span class="num"><i>2</i>Prove</span><h2>Find out if you’re ready</h2><p>Take the Job Readiness Test. You’ll see what you’re good at and what to work on next. Your first try is free.</p></div>
+  <div class="report"><div class="ph"><h3>Your report</h3><span class="pill">Sample</span></div>
+        <div class="rep"><div class="grade"><b>B</b><span>You’re close.<br>Two things to work on.</span></div>
+          <ul class="bars"><li><span>Reasoning</span><i style="--w:82%"></i><em>Strong</em></li><li><span>Computer skills</span><i style="--w:74%"></i><em>Good</em></li><li class="low"><span>English</span><i style="--w:52%"></i><em>Work on this</em></li><li class="low"><span>Workplace skills</span><i style="--w:46%"></i><em>Work on this</em></li></ul></div>
+        <p class="next"><span class="rs"><img src="../shared/assets/riya.webp" alt="">Riya says: work on your English next</span> <button data-go="1">Practice English <svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></button></p></div>
+</div></section>
+
+<section class="earn" id="earn"><div class="wrap">
+  <div class="step s3"><span class="num"><i>3</i>Earn</span><h2>Now go and get the job</h2><p>Build your resume, practice the interview and apply. We stay with you through all of it.</p></div>
+  <div class="app">
+    <div class="side" role="tablist" aria-label="Job tools" aria-orientation="vertical">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true"><svg class="im" aria-hidden="true"><use href="#i-file"/></svg><span><b>Resume</b>Show what you can do.</span></button>
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Interviews</b>Get the nerves out here.</span></button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><svg class="im" aria-hidden="true"><use href="#i-case"/></svg><span><b>Jobs</b>Take the next step.</span></button>
+      <p>All three are part of SahiCareer.</p>
+    </div>
+    <div class="panes">
+      <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0"><div class="ph"><h3>Your resume</h3><span class="pill" id="score">52% ready</span></div>
+        <div class="cv"><div class="page" aria-hidden="true"><b></b><i style="--w:44%"></i><h4>Skills</h4><p class="keys"><span>Excel</span><span class="new">Tally</span><span class="new">Customer service</span></p><h4>Project</h4><i style="--w:92%"></i><i class="new" style="--w:78%"></i><h4>Education</h4><i style="--w:70%"></i></div>
+          <ul class="todo" id="todo"><li>Add the skills this job asks for</li><li>Say what you did in your project</li><li>Keep the layout easy to scan</li></ul></div>
+        <p class="next">Riya found 3 things to fix <button id="fix">Fix them with Riya</button></p></div>
+      <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="ph"><h3>Mock interview</h3><span class="pill">First one free</span></div>
+        <div class="call"><video src="../shared/assets/interview-1.mp4" poster="../shared/assets/interview-poster.webp" muted loop playsinline preload="none" id="iv" aria-label="A student practising an interview answer"></video><p><img src="../shared/assets/riya.webp" alt="Riya asks:">Tell me about yourself.</p></div></div>
+      <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ph"><h3>Jobs that fit you</h3><span class="pill">Sample</span></div>
+        <ul class="jobs" id="jobs"><li><span><b>Support Associate</b>Pune · Full time</span><em>92% match</em><button>Apply</button></li><li><span><b>Accounts Executive</b>Nashik · Full time</span><em>85% match</em><button>Apply</button></li><li><span><b>Junior Data Analyst</b>Bengaluru · Full time</span><em>81% match</em><button>Apply</button></li></ul></div>
+    </div>
+  </div>
+</div></section>
 
 <section id="stories"><div class="wrap">
-  <div class="head"><h2>They were nervous too. Look at them now.</h2><p>Real students. Names left out for their privacy.</p></div>
+  <div class="now"><img src="../shared/assets/real/batch.webp" alt="A batch of EduBridge students with their trainers" loading="lazy"><div class="head"><h2>They were nervous too. Look at them now.</h2><p>Real students. Names left out for their privacy.</p></div></div>
   <ul class="log"><li><p><small>Before</small>Studying for a Master’s. Heard about us at a college seminar.</p><p><small>Learned</small>Data Analysis</p><p><small>Now</small><b>Modelling Analyst</b></p><strong>₹58,000<small>a month</small></strong></li>
   <li><p><small>Before</small>Wanted to speak better and feel more confident.</p><p><small>Learned</small>CIS program</p><p><small>Now</small><b>Software Developer</b>at Capgemini</p><strong>₹40,000<small>a month</small></strong></li>
   <li><p><small>Before</small>An engineering graduate from a village in Tamil Nadu.</p><p><small>Learned</small>Java Full Stack</p><p><small>Now</small><b>Associate Software Engineer</b>at Accenture</p><strong>₹37,500<small>a month</small></strong></li></ul>
-</div></section>
+</div>
+<div class="wrap logos" id="partners"><p>Big names work with us. That’s good for you.</p><ul><li><img src="../shared/assets/real/logo-accenture.webp" alt="Accenture"></li><li><img src="../shared/assets/real/logo-capgemini.webp" alt="Capgemini"></li><li><img src="../shared/assets/real/logo-ibm.webp" alt="IBM"></li><li><img src="../shared/assets/real/logo-sap.webp" alt="SAP"></li><li><img src="../shared/assets/real/logo-citi.webp" alt="Citi"></li><li><img src="../shared/assets/real/logo-aws.webp" alt="AWS"></li></ul></div>
+</section>
+
+<section class="germany" id="germany"><div class="wrap"><div><h2>Are you a nurse? Germany needs you.</h2><p>We’ll help with the language, the papers and the move.</p><a class="btn" href="#">See the Germany path</a></div><img src="../shared/assets/real/nurse-care.webp" alt="An Indian nurse holding an older patient’s hand" loading="lazy"><img src="../shared/assets/real/nurse.webp" alt="A smiling Indian nurse" loading="lazy"></div></section>
 
 <section class="free" id="free"><div class="wrap two">
   <div><h2>Money shouldn’t stop you</h2><p>Companies help pay for students who need it. See if you qualify in 3 taps, before you register.</p>
@@ -144,11 +154,11 @@
   <div><h2>Good people shouldn’t miss out on good jobs.</h2><p>Girish started EduBridge to build a business that’s good for people too. He says he’d have played cricket for India if IIM Bangalore hadn’t come first.</p><p><b>Girish Singhania</b><br>Founder &amp; CEO</p></div></div></section>
 </main>
 
-<section class="end"><canvas class="letters" aria-hidden="true"></canvas><div class="wrap"><div><h2>We don’t just teach. We help you earn.</h2><p>Not sure you’re ready? Find out free. Whatever you score, we’ll show you what’s next.</p><a class="btn big white" href="#">Take the free test</a></div><img src="../shared/assets/riya-lg.webp" alt="Riya, your owl guide" loading="lazy"></div></section>
+<section class="end"><div class="wrap"><div><h2>We don’t just teach. We help you earn.</h2><p>Not sure you’re ready? Find out free. Whatever you score, we’ll show you what’s next.</p><a class="btn big white" href="#">Take the free test</a></div><img src="../shared/assets/riya-lg.webp" alt="Riya, your owl guide" loading="lazy"></div></section>
 <footer class="ft"><div class="wrap">
   <div class="ftg"><a href="index.html" aria-label="EduBridge Learning home"><img src="../shared/assets/eb-logo-white.svg" alt="EduBridge Learning"></a>
     <nav aria-label="Learn"><h3>Learn</h3><a href="#courses">Courses</a><a href="#programmes">Programmes</a><a href="#free">Scholarships</a></nav>
-    <nav aria-label="Get job-ready"><h3>Get job-ready</h3><a href="#services">Job Readiness Test</a><a href="#services">Speak English</a><a href="#services">Resume</a><a href="#services">Interview practice</a><a href="#services">Jobs</a></nav>
+    <nav aria-label="Get job-ready"><h3>Get job-ready</h3><a href="#prove">Job Readiness Test</a><a href="#speak">Speak English</a><a href="#earn">Resume</a><a href="#earn">Interview practice</a><a href="#earn">Jobs</a></nav>
     <nav aria-label="About"><h3>About</h3><a href="../v2/about.html">About us</a><a href="https://www.edubridgeindia.com/our-impact">Our impact</a><a href="https://www.edubridgeindia.com/csr">Colleges and CSR</a><a href="https://edubridgelearning.greythr.com/hire/jobs/">Careers at EduBridge</a></nav>
     <nav aria-label="Help"><h3>Help</h3><a href="https://www.edubridgeindia.com/help-center">Help center</a><a href="https://www.edubridgeindia.com/security-center">Security center</a><a href="https://www.edubridgeindia.com/terms-and-conditions">Terms and conditions</a><a href="https://www.edubridgeindia.com/privacy-and-policy">Privacy policy</a></nav>
     <div class="ct"><h3>Stuck? Talk to us</h3><a href="tel:18001201193">1800 120 1193</a><a href="mailto:wecare@edubridgeindia.in">wecare@edubridgeindia.in</a><div class="soc"><a href="https://www.facebook.com/Edubridgelearning/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.5 0-4 1.6-4 4v2H7.5v3.5H10V22h3.6v-7.5h2.6l.5-3.5h-3.1V9.3c0-.5.2-.8.4-.8z"/></svg></a><a href="https://www.youtube.com/@learnonlinewithedubridge1310/videos" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.6a2.5 2.5 0 0 0-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12c0 1.500.1 3 .4 4.400a2.500 2.500 0 0 0 1.800 1.800c1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.3-1.400.4-2.900.4-4.400s-.1-3-.4-4.400zM10 15V9l5.200 3z"/></svg></a><a href="https://www.linkedin.com/company/edubridgelearning" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.200 9h3.100v10H5.200zM6.750 4a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600zM10.300 9h3v1.400c.5-.9 1.600-1.700 3.200-1.700 3 0 3.700 1.900 3.700 4.600V19h-3.100v-5c0-1.300-.1-2.700-1.700-2.700s-2 1.300-2 2.600V19h-3.100z"/></svg></a></div></div>

@@ -7,7 +7,21 @@ if (still) gsap.globalTimeline.timeScale(1000);
 const swap = (el, t) => { el.textContent = t; gsap.fromTo(el, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .45, overwrite: true, clearProps: 'transform' }) };
 const seen = (el, on, off = () => {}) => new IntersectionObserver(e => e.at(-1).isIntersecting ? on() : off(), { threshold: .3 }).observe(el);
 
-/* ---------- the lesson in the hero: modules come from the real Banking course ---------- */
+/* ---------- learn, prove, earn: one photo opens at a time and Riya hops along with it ---------- */
+const pns = $$('.pn'), guide = $('#guide'), SAYS = ['Pick a skill you like.', 'Now let’s see if you’re ready.', 'You’re ready. Go get it!'];
+const seat = i => { const box = $('.pns'), g = parseFloat(getComputedStyle(box).columnGap), w = (box.clientWidth - 2 * g) / 5.8; return i * (w + g) + (i ? 0 : w * .5) }; // 5.8 = the open photo (3.8) + two closed ones
+let on3 = 0, tour;
+function show(i) { on3 = i; pns.forEach((p, n) => p.setAttribute('aria-pressed', n === i));
+  const room = $('.pns').clientWidth - seat(i) - guide.firstChild.offsetWidth - 10; $('#says').style.maxWidth = Math.min(210, room) + 'px';
+  gsap.to(guide, { x: seat(i), duration: .8, ease: 'power2.inOut', overwrite: 'auto' }); if (!still) gsap.fromTo(guide.firstChild, { y: 0 }, { keyframes: [{ y: -34, duration: .4, ease: 'power2.out' }, { y: 0, duration: .4, ease: 'bounce.out' }], overwrite: true });
+  swap($('#says'), SAYS[i]) }
+const stopTour = () => { clearInterval(tour); tour = 0 };
+pns.forEach((p, i) => p.addEventListener('click', () => { stopTour(); show(i) }));
+gsap.set(guide, { x: seat(0) }); addEventListener('resize', () => gsap.set(guide, { x: seat(on3) }));
+/* one tour through the steps, then it rests; hovering or tabbing in stops it */
+if (!still) { let n = 0; tour = setInterval(() => { show(++n % 3); if (n === 3) stopTour() }, 4200); $('.pns').addEventListener('pointerenter', stopTour); $('.pns').addEventListener('focusin', stopTour) }
+
+/* ---------- try a lesson: modules come from the real Banking course ---------- */
 const row = (a, b = '') => `<li>${ic('check')}${a}${b && `<small>${b}</small>`}</li>`;
 const LESSON = [
   ['What a bank does all day', `<ul class="g4">${row('Deposits') + row('Payments') + row('Accounts') + row('Loans')}</ul>`],
@@ -46,15 +60,13 @@ lesson(1); seen($('#player'), () => playing && run(true), () => run(false));
 /* ---------- tools ---------- */
 const tabs = $$('.side [role=tab]'), panes = $$('.pane'), iv = $('#iv');
 const enter = [
-  () => { gsap.fromTo('.bars li', { '--s': 0 }, { '--s': 1, duration: 1, stagger: .1 }); gsap.from('.grade b', { scale: .6, opacity: 0, transformOrigin: '0 100%' }) },
-  () => gsap.from('.talk p', { y: 20, opacity: 0, stagger: .2 }),
   () => gsap.from('.page, .todo li', { y: 20, opacity: 0, stagger: .08, clearProps: 'all' }),
   () => { if (!still) iv.play().catch(() => {}) },
   () => gsap.from('.jobs li', { y: 20, opacity: 0, stagger: .1, clearProps: 'all' })];
 function tab(i, focus) { tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; panes[n].hidden = n !== i }); iv.pause(); enter[i]();
   if (focus) tabs[i].focus(); const s = $('.side'); s.scrollTo({ left: tabs[i].offsetLeft - s.offsetLeft - 16, behavior: 'smooth' }) }
-tabs.forEach((t, i) => { t.addEventListener('click', () => tab(i)); t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); tab((i + d + 5) % 5, true) } }) });
-$('[data-go]').addEventListener('click', () => tab(1, true));
+tabs.forEach((t, i) => { t.addEventListener('click', () => tab(i)); t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); tab((i + d + 3) % 3, true) } }) });
+$('[data-go]').addEventListener('click', () => $('#speak').scrollIntoView({ block: 'center' }));
 const TALK = [['Tell me about your hometown.', 'I’m from Nashik. It’s famous for its grapes.'], ['What do you do on Sundays?', 'I play cricket with my friends.'], ['What job do you want?', 'I want to work in a bank.']];
 $('.wave').innerHTML = Array.from({ length: 44 }, (_, i) => `<i style="height:${30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%"></i>`).join('');
 const wave = gsap.fromTo('.wave i', { scaleY: .25 }, { scaleY: 1, duration: .45, ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: .05, paused: true });
@@ -109,30 +121,14 @@ $('#ask3').addEventListener('change', () => { const d = [$('#city').value, $('[n
   const [t, b] = verdict(...d); $('#res').classList.add('show'); swap($('#resT'), t); swap($('#resB'), b) });
 
 /* ---------- motion on scroll ---------- */
-/* ---------- letters from India's scripts light up in slow waves and around the pointer ---------- */
-const GLYPHS = [...'AअআઅఅಅഅਅଅஅاBकকકకಕകਕକகبCमমમమಮമਮମமم123+?'];
-$$('.letters').forEach(c => {
-  const x = c.getContext('2d'), G = 38, m = { x: -999, y: -999 }; let cells = [], on = false, last = 0;
-  const paint = t => { x.clearRect(0, 0, c.width, c.height);
-    for (const [cx, cy, g] of cells) { const w = Math.sin(cx * .006 + t * .5) + Math.sin(cy * .009 - t * .4 + cx * .002), near = Math.max(0, 1 - Math.hypot(cx - m.x, cy - m.y) / 170);
-      x.globalAlpha = Math.min(.8, .07 + Math.max(0, w) * .13 + near * .5); x.fillText(g, cx, cy) } };
-  new ResizeObserver(() => { c.width = c.offsetWidth; c.height = c.offsetHeight; x.font = '500 16px Poppins,"Nirmala UI","Noto Sans",sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'center'; cells = [];
-    for (let j = 0, y = 20; y < c.height; y += G, j++) for (let i = 0, cx = 20; cx < c.width; cx += G, i++) cells.push([cx, y, GLYPHS[(i * 7 + j * 13) % GLYPHS.length]]);
-    paint(0) }).observe(c);
-  if (still) return;
-  c.parentElement.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); m.x = e.clientX - b.left; m.y = e.clientY - b.top });
-  c.parentElement.addEventListener('pointerleave', () => m.x = -999);
-  new IntersectionObserver(e => on = e.at(-1).isIntersecting).observe(c);
-  /* 15 frames a second is plenty for a slow glow and easy on cheap phones */
-  gsap.ticker.add(t => { if (on && t - last > .066) { last = t; paint(t) } });
-});
 gsap.from('.intro > *', { y: 26, opacity: 0, stagger: .09, duration: .9, clearProps: 'all' });
-gsap.from('.stage', { y: 60, opacity: 0, duration: 1.1, delay: .15, clearProps: 'all' });
-gsap.from('.perch', { yPercent: 70, duration: .9, delay: 1, ease: 'back.out(1.6)', clearProps: 'all' });
+gsap.from('.trio', { y: 50, opacity: 0, duration: 1, delay: .15, clearProps: 'all' });
 const when = (t, start = 'top 82%') => ({ scrollTrigger: { trigger: t, start, once: true } });
-$$('.head, .proof .two > div, .germany .wrap > *, .free .two > *, .who .two > *, .end .wrap > div').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: .9, clearProps: 'all', ...when(el, 'top 88%') }));
-gsap.from('.proof .two > img', { clipPath: 'inset(0 100% 0 0 round 18px)', duration: 1.200, ease: 'power3.inOut', clearProps: 'all', ...when('.proof .two') });
-$$('.proof dd').forEach(el => { const end = +el.dataset.n, tail = el.textContent.replace(/^[\d.]+/, ''), o = { v: 0 }; gsap.to(o, { v: end, duration: 1.400, ease: 'power2.out', onUpdate: () => el.textContent = (end % 1 ? o.v.toFixed(1) : Math.round(o.v)) + tail, ...when('.proof dl', 'top 90%') }) });
+$$('.head, .step, .speak, .germany .wrap > *, .free .two > *, .who .two > *, .end .wrap > div').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: .9, clearProps: 'all', ...when(el, 'top 88%') }));
+gsap.from('.now > img', { clipPath: 'inset(0 100% 0 0)', duration: 1.2, ease: 'power3.inOut', clearProps: 'all', ...when('.now') });
+gsap.from('.duo .player', { y: 50, opacity: 0, duration: 1, clearProps: 'all', ...when('.duo') });
+gsap.from('.report', { y: 50, opacity: 0, duration: 1, clearProps: 'all', scrollTrigger: { trigger: '.report', start: 'top 80%', once: true, onEnter() { gsap.fromTo('.bars li', { '--s': 0 }, { '--s': 1, duration: 1.1, stagger: .12, delay: .3 }); gsap.from('.grade b', { scale: .5, opacity: 0, delay: .3, ease: 'back.out(1.8)', transformOrigin: '0 100%' }) } } });
+$$('.strip dd').forEach(el => { const end = +el.dataset.n, tail = el.textContent.replace(/^[\d.]+/, ''), o = { v: 0 }; gsap.to(o, { v: end, duration: 1.400, ease: 'power2.out', onUpdate: () => el.textContent = (end % 1 ? o.v.toFixed(1) : Math.round(o.v)) + tail, ...when('.strip', 'top 96%') }) });
 gsap.from('.logos li', { opacity: 0, y: 14, stagger: .07, clearProps: 'all', ...when('.logos', 'top 92%') });
 gsap.from('.app', { y: 60, opacity: 0, duration: 1, clearProps: 'all', scrollTrigger: { trigger: '.app', start: 'top 85%', once: true, onEnter: () => enter[0]() } });
 $$('.paths article').forEach(a => { const li = a.querySelectorAll('li'); gsap.timeline(when(a, 'top 80%')).from(li, { opacity: .25, stagger: .28, duration: .4 }).fromTo(li, { '--on': 0 }, { '--on': 1, stagger: .28, duration: .45, ease: 'none' }, .15) });
