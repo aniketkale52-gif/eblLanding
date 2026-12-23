@@ -89,6 +89,22 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
   if (!still) ScrollTrigger.create({ trigger: cards, start: 'top 85%', once: true, onEnter: rise });
 }
 
+/* scholarships: the slip follows the two answers */
+{
+  const form = $('#aid'), slip = $('.slip'), rs = n => '₹' + n.toLocaleString('en-IN');
+  const work = (fee, inc) => ({
+    low: ['− ' + rs(fee), 'You could pay', rs(0), 'Bring proof of your family income when you join.'],
+    high: [rs(0), 'You pay', rs(fee), 'Want to try first? Some courses are free for everyone.'],
+    unsure: ['We’ll check', 'You could pay', `${rs(0)} to ${rs(fee)}`, 'That’s okay. Register and we’ll help you check.'] })[inc];
+  console.assert(work(2000, 'low')[2] === '₹0' && work(2000, 'high')[2] === '₹2,000', 'scholarship sums');
+  form.aidc.innerHTML = COURSES.filter(c => c.fee).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  const show = () => { const c = COURSES.find(x => x.id === form.aidc.value), inc = form.inc.value, [off, who, total, say] = work(c.fee, inc);
+    slip.dataset.inc = inc; $('.slip h3').textContent = c.name; $('.slip .fee').textContent = rs(c.fee); $('.slip .off').textContent = off; $('.slip .tot span').textContent = who; $('.slip .tot b').textContent = total; $('.aid-say').textContent = say };
+  form.addEventListener('change', e => { show(); if (e.target.name === 'inc') $('.paper').scrollIntoView({ block: 'nearest' }); still || gsap.fromTo('.slip .tot b', { scale: .8, opacity: .3 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2.5)' }) });
+  $('.slip .more').addEventListener('click', () => $('[data-g=free]').click());
+  show();
+}
+
 /* entrance */
 if (!still) {
   gsap.from('.msg > *', { y: 28, opacity: 0, stagger: .1, clearProps: 'all' });
