@@ -8,9 +8,9 @@ const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`
 const input = (label, name, attrs, hint = '') => `<label class="f"><span>${label}</span><input name="${name}" ${attrs}>${hint && `<small>${hint}</small>`}</label>`;
 const chips = (label, name, all) => `<fieldset class="chips"><legend>${label}</legend>${all.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('')}</fieldset>`;
 const pass = (label, name, hint) => `<div class="f"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Show password" aria-pressed="false">${im('eye')}</button></span><small${name === 'confirm' ? ' role="status"' : ''}>${hint}</small></div>`;
-// a field that proves itself in place: Send code, type the code under it, "Verified"
-const verified = (label, name, attrs, from, tip) => `<div class="f ver"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" ${attrs} required><button type="button" class="send">Send code</button><b class="ok" role="status"></b></span>
-      <div class="codes" hidden><label for="reg-code">${from}</label><span class="otp"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code">${'<i></i>'.repeat(4)}</span><p class="hint">${tip} <button type="button" class="again"></button></p></div></div>`;
+// the field an OTP proves, and the OTP boxes the main button opens above itself
+const verified = (label, name, attrs) => `<div class="f ver"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" ${attrs} required><b class="ok" role="status"></b></span></div>`;
+const otp = (label, tip) => `<div class="f codes" hidden><label for="reg-code">${label}</label><span class="otp"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code">${'<i></i>'.repeat(4)}</span><p class="hint">${tip} <button type="button" class="again"></button></p></div>`;
 
 // The dashboard is a separate project. On the live site vercel.json shows it under /app; localhost has no such rule.
 const local = /^(localhost|127\.|$)/.test(location.hostname);
@@ -24,9 +24,9 @@ const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Co
 
 const STEPS = {
   about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Continue', next: 'phone', skip: ['I don’t have an email', 'phone'],
-    body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"', 'Code from email', 'Not in your inbox? Look in Spam.') + `<div class="two pw">${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</div>` },
-  phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit code by SMS.', cta: 'Continue', next: 'id', back: 'about',
-    body: verified('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number"', 'Code from SMS', 'It can take a minute.') },
+    body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"') + `<div class="two pw">${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</div>` + otp('Enter the 4-digit OTP from your email', 'Not in your inbox? Look in Spam.') },
+  phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit OTP by SMS.', cta: 'Continue', next: 'id', back: 'about',
+    body: verified('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number"') + otp('Enter the 4-digit OTP from your SMS', 'It can take a minute.') },
   done: { part: 2, title: 'You’re in, <span data-v="first"></span>!', sub: 'Your account is ready. Tell us a little more and we’ll find what fits you.', cta: 'Finish my profile', skip: ['Go to my dashboard', HOME], go: `${base}index.html?v=${v}#profile`,
     body: `<div class="yay">${im('check')}</div>` },
   id: { part: 3, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'phone', skip: ['I don’t have it now, I’ll type instead', 'details'],
@@ -50,7 +50,7 @@ function signUp(form, popup) {
       ${s.body}
       <button class="btn big">${s.cta}${im('arrow')}</button>
       ${s.skip ? `<button type="button" class="skip">${s.skip[0]}</button>` : ''}
-      <p class="fine">${id === 'about' ? 'By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.<br>' : ''}Design preview: ${s.body.includes('class="codes"') ? 'any 4 digits work and ' : ''}nothing you type is saved.</p>`;
+      <p class="fine">${id === 'about' ? 'By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.<br>' : ''}Design preview: ${s.body.includes('codes') ? 'any 4 digits work and ' : ''}nothing you type is saved.</p>`;
     data.first = data.name.trim().split(/\s+/)[0];
     form.querySelectorAll('[data-v]').forEach(b => b.textContent = data[b.dataset.v]);
     form.querySelectorAll('[name]').forEach(f => f.type === 'radio' ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
@@ -70,12 +70,13 @@ function signUp(form, popup) {
     all.forEach((b, i) => { b.textContent = c.value[i] ?? ''; b.classList.toggle('at', i === Math.min(c.value.length, all.length - 1)) }) });
   // what the current step still needs: the code, and two passwords that match
   function check() {
-    const f = form.querySelector('.ver'), two = form.querySelector('[name=confirm]');
+    const f = form.querySelector('.ver'), codes = form.querySelector('.codes'), big = form.querySelector('.btn.big'), two = form.querySelector('[name=confirm]');
     if (f) {
       const el = f.querySelector('input'), ok = !!el.value && data[el.name + 'Ok'] === el.value;
       f.classList.toggle('done', ok);
       const say = f.querySelector('.ok'); if (!!say.firstChild !== ok) say.innerHTML = ok ? im('check') + 'Verified' : '';
-      form.querySelector('.btn.big').disabled = !ok;
+      big.firstChild.data = ok || !codes.hidden ? 'Continue' : 'Send OTP';
+      big.disabled = !ok && !codes.hidden;
     }
     if (two) {
       const same = two.value === form.querySelector('[name=password]').value;
@@ -84,32 +85,27 @@ function signUp(form, popup) {
     }
   }
   let timer;
-  function send(f) {
-    const el = f.querySelector('input'), codes = f.querySelector('.codes'), again = f.querySelector('.again');
-    if (!el.reportValidity()) return;
-    codes.hidden = false; codes.querySelector('input').value = ''; paint(); codes.querySelector('input').focus();
+  function send() {
+    const codes = form.querySelector('.codes'), again = codes.querySelector('.again'), el = codes.querySelector('input');
+    codes.hidden = false; el.value = ''; paint(); check(); el.focus({ preventScroll: true }); codes.scrollIntoView({ block: 'center', behavior: 'smooth' });
     let left = 30; clearInterval(timer);
-    const tick = () => { again.disabled = left > 0; again.textContent = left > 0 ? `Resend in 0:${String(left).padStart(2, '0')}` : 'Resend code'; if (left-- <= 0) clearInterval(timer) };
+    const tick = () => { again.disabled = left > 0; again.textContent = left > 0 ? `Resend in 0:${String(left).padStart(2, '0')}` : 'Resend OTP'; if (left-- <= 0) clearInterval(timer) };
     tick(); timer = setInterval(tick, 1000);
   }
   form.addEventListener('input', e => {
     paint();
-    const f = e.target.closest('.ver'), el = f?.querySelector('input'), codes = f?.querySelector('.codes');
-    if (e.target === el) codes.hidden = true; // a new address needs a new code
-    else if (f && e.target.value.length === 4) {
-      data[el.name + 'Ok'] = el.value; codes.hidden = true; check();
-      (form.querySelector('[name=password]') || form.querySelector('.btn.big')).focus();
+    const el = form.querySelector('.ver input'), codes = form.querySelector('.codes');
+    if (e.target === el) codes.hidden = true; // a new address needs a new OTP
+    else if (e.target.id === 'reg-code' && e.target.value.length === 4) {
+      data[el.name + 'Ok'] = el.value; codes.hidden = true; check(); form.querySelector('.btn.big').focus();
     }
     check();
   });
-  form.addEventListener('keydown', e => { // Enter in the field sends the code
-    if (e.key === 'Enter' && e.target.matches('.ver:not(.done) > .in input')) { e.preventDefault(); send(e.target.closest('.ver')) }
-  });
   form.addEventListener('focusin', e => e.target.matches('.otp input') && e.target.select());
   const move = to => STEPS[to] ? show(to) : location.href = to;
-  form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; move(s.go || s.next) });
+  form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; if (form.querySelector('.ver:not(.done)')) return send(); move(s.go || s.next) });
   form.addEventListener('click', e => {
-    if (e.target.closest('.send, .again')) send(e.target.closest('.ver'));
+    if (e.target.closest('.again')) send();
     const eye = e.target.closest('.eye');
     if (eye) { const el = eye.previousElementSibling, on = el.type === 'password'; el.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on) }
     if (e.target.closest('.back')) { keep(); move(STEPS[at].back) }
