@@ -9,7 +9,7 @@ const input = (label, name, attrs, hint = '') => `<label class="f"><span>${label
 const chips = (label, name, all) => `<fieldset class="chips"><legend>${label}</legend>${all.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('')}</fieldset>`;
 const need = (icon, title, why) => `<li>${im(icon)}<span><b>${title}</b><small>${why}</small></span></li>`;
 const opt = (name, title, why) => `<label><input type="checkbox" name="${name}" value="yes"><span><b>${title}</b><small>${why}</small></span></label>`;
-const pass = (label, name, hint) => `<div class="f"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Show password" aria-pressed="false">${im('eye')}</button></span><small${name === 'confirm' ? ' role="status"' : ''}>${hint}</small></div>`;
+const pass = (label, name, hint, auto = 'new-password') => `<div class="f"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" type="password" autocomplete="${auto}"${auto === 'new-password' ? ' minlength="8"' : ''} required><button type="button" class="eye" aria-label="Show password" aria-pressed="false">${im('eye')}</button></span>${hint === null ? '' : `<small${name === 'confirm' ? ' role="status"' : ''}>${hint}</small>`}</div>`;
 // the field an OTP proves, and the OTP boxes the main button opens above itself
 const verified = (label, name, attrs) => `<div class="f ver"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" ${attrs} required><b class="ok" role="status"></b></span></div>`;
 const otp = (label, tip) => `<div class="f codes" hidden><label for="reg-code">${label}</label><span class="otp"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code">${'<i></i>'.repeat(4)}</span><p class="hint">${tip} <button type="button" class="again"></button></p></div>`;
@@ -17,14 +17,19 @@ const otp = (label, tip) => `<div class="f codes" hidden><label for="reg-code">$
 // The dashboard is a separate project. On the live site vercel.json shows it under /app; localhost has no such rule.
 const local = /^(localhost|127\.|$)/.test(location.hostname);
 const dash = path => local ? path.replace('/app/', 'https://eblearning.vercel.app/') : path;
-document.querySelectorAll('a[href^="/app/"]').forEach(a => a.href = dash(a.getAttribute('href')));
 const HOME = dash('/app/p6-06?flow=new');
 
 // demo person: the same one the dashboard greets
-const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', confirm: 'demo-pass-1', phone: '+91 98765 43210' };
+const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', confirm: 'demo-pass-1', phone: '+91 98765 43210', user: 'priya.rao@example.com', work: 'anita.shetty@example.com', workpass: 'demo-pass-1' };
 const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Com', pin: '571401', year: '1st year', gender: 'Woman' };
 
 const STEPS = {
+  // log in: the two screens without a step number
+  login: { title: 'Welcome back', sub: 'Log in to continue your course or test.', cta: 'Log in', go: dash('/app/p6-08?flow=day4'),
+    body: input('Email or mobile number', 'user', 'autocomplete="username" pattern="[^\\s@]+@[^\\s@]+\\.[^\\s@]+|[+0-9 ]{10,16}" title="Your email or 10-digit mobile number" required') + pass('Password', 'password', null, 'current-password') },
+  // shortcut: there are no staff pages yet, so Log in only says so; add `go` once they exist
+  staff: { title: 'Welcome back', sub: 'For EduBridge admins and content managers.', cta: 'Log in', soon: 'Staff pages aren’t ready yet.',
+    body: input('Work email', 'work', 'type="email" autocomplete="username" required') + pass('Password', 'workpass', null, 'current-password') },
   about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Continue', next: 'phone',
     body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"') + `<div class="two pw">${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</div>` + otp('Enter the 4-digit OTP from your email', 'Not in your inbox? Look in Spam.') },
   phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit OTP by SMS.', cta: 'Continue', next: 'consent', back: 'about',
@@ -43,15 +48,20 @@ const STEPS = {
     body: input('College', 'college', 'required') + `<div class="two">${input('Course or stream', 'course', 'required')}${input('Your pincode', 'pin', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 digits" required')}</div>` + chips('Year', 'year', ['1st year', '2nd year', '3rd year', 'Finished']) + chips('Gender', 'gender', ['Woman', 'Man', 'Other', 'Prefer not to say']) },
 };
 
-function signUp(form) {
+function signUp(form, start) {
   const parts = 5;
   let at;
   const keep = () => Object.assign(data, at === 'consent' && { record: '', alerts: '' }, Object.fromEntries(new FormData(form)));
+  const swap = form.closest('.scroll').querySelector('.swap'); // the link between Register and Log in
   function show(id, first) {
+    form.classList.toggle('still', !!at && !STEPS[at].part && !STEPS[id].part); // no slide between the two tabs
     const s = STEPS[at = id];
+    swap.innerHTML = s.part ? '<span>Already have an account?</span> <a href="#login">Log in</a>' : '<span>New here?</span> <a href="#">Register for free</a>';
+    swap.style.visibility = id === 'staff' ? 'hidden' : ''; // staff don't register
+    if (page) document.title = `${s.part ? 'Register' : 'Log in'} · EduBridge Learning`;
     form.innerHTML = `
       <button type="button" class="back" aria-label="Back"${s.back ? '' : ' hidden'}>${im('arrow')}</button>
-      <div class="prog"><span>Step ${s.part} of ${parts}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>
+      ${s.part ? `<div class="prog"><span>Step ${s.part} of ${parts}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>` : `<div class="tabs" role="group" aria-label="Who is logging in">${[['login', 'Learner login'], ['staff', 'Staff login']].map(([to, who]) => `<button type="button" data-to="${to}" aria-pressed="${to === id}">${who}</button>`).join('')}</div>`}
       <h2 tabindex="-1" id="reg-title">${s.title}</h2><p class="sub">${s.sub}</p>
       ${s.body}
       <button class="btn big">${s.cta}${im('arrow')}</button>
@@ -108,15 +118,19 @@ function signUp(form) {
   });
   form.addEventListener('focusin', e => e.target.matches('.otp input') && e.target.select());
   const move = to => STEPS[to] ? show(to) : location.href = to;
-  form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; if (form.querySelector('.ver:not(.done)')) return send(); move(s.go || s.next) });
+  form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; if (form.querySelector('.ver:not(.done)')) return send(); if (s.soon) return form.querySelector('.sub').innerHTML = `<b role="alert">${s.soon}</b>`; move(s.go || s.next) });
   form.addEventListener('click', e => {
     if (e.target.closest('.again')) send();
+    const tab = e.target.closest('[data-to]');
+    if (tab) { keep(); show(tab.dataset.to) }
     const eye = e.target.closest('.eye');
     if (eye) { const el = eye.previousElementSibling, on = el.type === 'password'; el.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on) }
     if (e.target.closest('.back')) { keep(); move(STEPS[at].back) }
     if (e.target.closest('.skip')) { keep(); move(STEPS[at].skip[1]) }
   });
-  show('about', true);
+  swap.addEventListener('click', e => { if (!e.target.closest('a')) return; e.preventDefault(); keep(); show(STEPS[at].part ? 'login' : 'about') });
+  show(start, true);
+  return id => { if (!STEPS[at].part !== (id === 'login')) show(id, true) }; // reopening keeps the step they were on
 }
 
 const page = document.querySelector('form.reg');
@@ -124,10 +138,10 @@ if (page) {
   document.body.insertAdjacentHTML('afterbegin', SPRITE);
   document.querySelectorAll('[data-home]').forEach(a => a.href = `../${v}/index.html`);
   if (v < 'v3') { document.documentElement.style.setProperty('--sans', '"Source Sans 3",sans-serif'); document.documentElement.style.setProperty('--serif', '"Source Serif 4",serif') }
-  signUp(page);
+  signUp(page, location.hash === '#login' ? 'login' : 'about');
 } else {
-  // Register links open the popup; phones, new tabs and no-JS get the full page
-  let box;
+  // Register and Log in (#login) links open the popup; phones, new tabs and no-JS get the full page
+  let box, goTo;
   const isReg = a => a?.pathname.endsWith('/register/index.html');
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
@@ -135,6 +149,7 @@ if (page) {
     a.search = '?v=' + v;
     if (e.ctrlKey || e.metaKey || e.shiftKey || innerWidth <= 640) return;
     e.preventDefault();
+    const id = a.hash === '#login' ? 'login' : 'about';
     if (!box) {
       const root = document.body.appendChild(document.createElement('div')).attachShadow({ mode: 'open' });
       root.innerHTML = `<link rel="stylesheet" href="${base}register.css">${SPRITE}`;
@@ -142,10 +157,11 @@ if (page) {
       box.addEventListener('close', () => document.documentElement.style.overflow = '');
       box.setAttribute('aria-labelledby', 'reg-title');
       box.innerHTML = `<div class="side"><p>One sign-up.<br><em>Everything you need.</em></p><ul><li>${im('check')}Free to join</li><li>${im('check')}Your first test is free</li><li>${im('check')}Help until you’re ready to earn</li></ul></div>
-        <div class="main"><button class="x" aria-label="Close">${im('plus')}</button><div class="scroll"><form class="reg"></form><p class="have">Already have an account? <a href="${dash('/app/p6-08?flow=day4')}">Log in</a></p></div></div>`;
-      signUp(box.querySelector('form'));
+        <div class="main"><button class="x" aria-label="Close">${im('plus')}</button><div class="scroll"><form class="reg"></form><p class="have swap"></p></div></div>`;
+      goTo = signUp(box.querySelector('form'), id);
       box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) box.close() });
     }
+    goTo(id);
     const open = () => { document.documentElement.style.overflow = 'hidden'; box.showModal(); box.querySelector('h2').focus() };
     const css = box.getRootNode().querySelector('link');
     if (css.sheet) open(); else css.onload = css.onerror = open; // never flash it unstyled
