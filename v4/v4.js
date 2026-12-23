@@ -23,12 +23,17 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
 
 /* what we do: tabs, and a small demo that plays in the open card while it is on screen */
 {
-  const tabs = $$('.tabs button'), panels = $$('.hp'), bar = $('.tabs'), LAST = [4, 5, 5]; // steps in each demo, see .s1 to .s5 in the css
+  const tabs = $$('.tabs button'), panels = $$('.hp'), bar = $('.tabs'), demos = $$('.demo'), CAPS = demos.map(d => d.dataset.cap.split('|')); // one caption per step, see .s1 to .s5 in the css
   let at = 0, step = 0, timer, seen = false;
-  const paint = () => { for (let k = 1; k <= 5; k++) $('.d' + at).classList.toggle('s' + k, step >= k) };
-  const play = () => { clearTimeout(timer); if (seen && !still) timer = setTimeout(() => { step = step < LAST[at] ? step + 1 : 0; paint(); play() }, step === LAST[at] ? 2800 : 1000) };
+  const last = () => CAPS[at].length - 1;
+  const paint = () => {
+    const d = demos[at], cap = d.lastElementChild, text = CAPS[at][step];
+    for (let k = 1; k <= 5; k++) d.classList.toggle('s' + k, step >= k);
+    if (cap.textContent !== text) cap.replaceChildren(Object.assign(document.createElement('span'), { textContent: text }));
+  };
+  const play = () => { clearTimeout(timer); if (seen && !still) timer = setTimeout(() => { step = step < last() ? step + 1 : 0; paint(); play() }, step === last() ? 3400 : 1900) };
   const show = (i, focus) => {
-    at = (i + tabs.length) % tabs.length; step = still ? LAST[at] : 0;
+    at = (i + tabs.length) % tabs.length; step = still ? last() : 0;
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === at); t.tabIndex = k === at ? 0 : -1; panels[k].classList.toggle('on', k === at) });
     bar.style.setProperty('--at', at); bar.style.setProperty('--c', getComputedStyle(panels[at]).getPropertyValue('--c'));
     if (focus) tabs[at].focus();
