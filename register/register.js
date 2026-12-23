@@ -60,7 +60,7 @@ function signUp(form, start) {
     swap.style.visibility = id === 'staff' ? 'hidden' : ''; // staff don't register
     if (page) document.title = `${s.part ? 'Register' : 'Log in'} · EduBridge Learning`;
     form.innerHTML = `
-      <button type="button" class="back" aria-label="Back"${s.back ? '' : ' hidden'}>${im('arrow')}</button>
+      <button type="button" class="back" aria-label="Back"${s.back || page ? '' : ' hidden'}>${im('arrow')}</button>
       ${s.part ? `<div class="prog"><span>Step ${s.part} of ${parts}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>` : `<div class="tabs" role="group" aria-label="Who is logging in">${[['login', 'Learner login'], ['staff', 'Staff login']].map(([to, who]) => `<button type="button" data-to="${to}" aria-pressed="${to === id}">${who}</button>`).join('')}</div>`}
       <h2 tabindex="-1" id="reg-title">${s.title}</h2><p class="sub">${s.sub}</p>
       ${s.body}
@@ -117,6 +117,8 @@ function signUp(form, start) {
     check();
   });
   form.addEventListener('focusin', e => e.target.matches('.otp input') && e.target.select());
+  // out of the full page: back to where they were on the site, or its home if they came straight here
+  const leave = () => document.referrer.startsWith(location.origin + '/') && history.length > 1 ? history.back() : location.href = `../${v}/index.html`;
   const move = to => STEPS[to] ? show(to) : location.href = to;
   form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; if (form.querySelector('.ver:not(.done)')) return send(); if (s.soon) return form.querySelector('.sub').innerHTML = `<b role="alert">${s.soon}</b>`; move(s.go || s.next) });
   form.addEventListener('click', e => {
@@ -125,7 +127,7 @@ function signUp(form, start) {
     if (tab) { keep(); show(tab.dataset.to) }
     const eye = e.target.closest('.eye');
     if (eye) { const el = eye.previousElementSibling, on = el.type === 'password'; el.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on) }
-    if (e.target.closest('.back')) { keep(); move(STEPS[at].back) }
+    if (e.target.closest('.back')) { keep(); STEPS[at].back ? show(STEPS[at].back) : leave() }
     if (e.target.closest('.skip')) { keep(); move(STEPS[at].skip[1]) }
   });
   swap.addEventListener('click', e => { if (!e.target.closest('a')) return; e.preventDefault(); keep(); show(STEPS[at].part ? 'login' : 'about') });
