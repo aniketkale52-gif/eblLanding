@@ -1,13 +1,16 @@
 // One sign-up for every version: any link to register/index.html opens the popup; that page is the full version.
 // shortcut: design preview, any code works and nothing is sent or saved; connect the real sign-up before launch
 {
-const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24" fill="none"><path d="M12 19L19 12L12 5M19 12L5 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none"><circle class="t" cx="12" cy="11.9999" r="9" /><circle cx="12" cy="11.9999" r="9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 6V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none"><path class="t" d="M7 21C5.89543 21 5 20.1046 5 19V3H13V9H19V19C19 20.1046 18.1046 21 17 21H7Z"/> <path d="M7 21C5.89543 21 5 20.1046 5 19V3H14L19 8V19C19 20.1046 18.1046 21 17 21H7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 3V9H19" stroke="currentColor" stroke-linejoin="round"/> <path d="M9 13H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 17H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none"><path class="t" d="M5.60608 5.74025L12 3L18.3939 5.74025C18.7616 5.89783 19 6.25937 19 6.6594V13.5181C19 15.6712 17.8463 17.6593 15.9768 18.7275L12 21L8.02317 18.7275C6.15372 17.6593 5 15.6712 5 13.5181V6.6594C5 6.25937 5.2384 5.89783 5.60608 5.74025Z"/> <path d="M12 3L12.3939 2.08085C12.1424 1.97305 11.8576 1.97305 11.6061 2.08085L12 3ZM12 21L11.5039 21.8682C11.8113 22.0439 12.1887 22.0439 12.4961 21.8682L12 21ZM18.3939 5.74025L18 6.6594L18.3939 5.74025ZM8.02317 18.7275L7.52703 19.5958L8.02317 18.7275ZM11.6061 2.08085L5.21216 4.82111L6 6.6594L12.3939 3.91915L11.6061 2.08085ZM4 6.6594V13.5181H6V6.6594H4ZM7.52703 19.5958L11.5039 21.8682L12.4961 20.1318L8.51931 17.8593L7.52703 19.5958ZM12.4961 21.8682L16.473 19.5958L15.4807 17.8593L11.5039 20.1318L12.4961 21.8682ZM20 13.5181V6.6594H18V13.5181H20ZM18.7878 4.82111L12.3939 2.08085L11.6061 3.91915L18 6.6594L18.7878 4.82111ZM20 6.6594C20 5.85934 19.5232 5.13626 18.7878 4.82111L18 6.6594H20ZM16.473 19.5958C18.654 18.3495 20 16.0301 20 13.5181H18C18 15.3123 17.0386 16.9691 15.4807 17.8593L16.473 19.5958ZM4 13.5181C4 16.0301 5.346 18.3495 7.52703 19.5958L8.51931 17.8593C6.96143 16.9691 6 15.3123 6 13.5181H4ZM5.21216 4.82111C4.47679 5.13626 4 5.85934 4 6.6594H6L6 6.6594L5.21216 4.82111Z" fill="currentColor"/> <path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>`;
+const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24" fill="none"><path d="M12 19L19 12L12 5M19 12L5 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none"><circle class="t" cx="12" cy="11.9999" r="9" /><circle cx="12" cy="11.9999" r="9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none"><path class="t" d="M3 12C5 8 8.2 6 12 6S19 8 21 12C19 16 15.8 18 12 18S5 16 3 12Z"/><path d="M3 12C5 8 8.2 6 12 6S19 8 21 12C19 16 15.8 18 12 18S5 16 3 12Z" stroke="currentColor" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor"/><path class="slash" d="M5 19L19 5" stroke="currentColor" stroke-linecap="round"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 6V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none"><path class="t" d="M7 21C5.89543 21 5 20.1046 5 19V3H13V9H19V19C19 20.1046 18.1046 21 17 21H7Z"/> <path d="M7 21C5.89543 21 5 20.1046 5 19V3H14L19 8V19C19 20.1046 18.1046 21 17 21H7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 3V9H19" stroke="currentColor" stroke-linejoin="round"/> <path d="M9 13H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 17H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none"><path class="t" d="M5.60608 5.74025L12 3L18.3939 5.74025C18.7616 5.89783 19 6.25937 19 6.6594V13.5181C19 15.6712 17.8463 17.6593 15.9768 18.7275L12 21L8.02317 18.7275C6.15372 17.6593 5 15.6712 5 13.5181V6.6594C5 6.25937 5.2384 5.89783 5.60608 5.74025Z"/> <path d="M12 3L12.3939 2.08085C12.1424 1.97305 11.8576 1.97305 11.6061 2.08085L12 3ZM12 21L11.5039 21.8682C11.8113 22.0439 12.1887 22.0439 12.4961 21.8682L12 21ZM18.3939 5.74025L18 6.6594L18.3939 5.74025ZM8.02317 18.7275L7.52703 19.5958L8.02317 18.7275ZM11.6061 2.08085L5.21216 4.82111L6 6.6594L12.3939 3.91915L11.6061 2.08085ZM4 6.6594V13.5181H6V6.6594H4ZM7.52703 19.5958L11.5039 21.8682L12.4961 20.1318L8.51931 17.8593L7.52703 19.5958ZM12.4961 21.8682L16.473 19.5958L15.4807 17.8593L11.5039 20.1318L12.4961 21.8682ZM20 13.5181V6.6594H18V13.5181H20ZM18.7878 4.82111L12.3939 2.08085L11.6061 3.91915L18 6.6594L18.7878 4.82111ZM20 6.6594C20 5.85934 19.5232 5.13626 18.7878 4.82111L18 6.6594H20ZM16.473 19.5958C18.654 18.3495 20 16.0301 20 13.5181H18C18 15.3123 17.0386 16.9691 15.4807 17.8593L16.473 19.5958ZM4 13.5181C4 16.0301 5.346 18.3495 7.52703 19.5958L8.51931 17.8593C6.96143 16.9691 6 15.3123 6 13.5181H4ZM5.21216 4.82111C4.47679 5.13626 4 5.85934 4 6.6594H6L6 6.6594L5.21216 4.82111Z" fill="currentColor"/> <path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>`;
 const base = new URL('.', document.currentScript.src).href;
 const v = (location.pathname + location.search).match(/\bv[1-4]\b/)?.[0] || 'v4'; // which design sent them here
 const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const input = (label, name, attrs, hint = '') => `<label class="f"><span>${label}</span><input name="${name}" ${attrs}>${hint && `<small>${hint}</small>`}</label>`;
 const chips = (label, name, all) => `<fieldset class="chips"><legend>${label}</legend>${all.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('')}</fieldset>`;
-const code = (label, name, n = 4) => `<label class="f"><span>${label}</span><span class="otp"><input name="${name}" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{${n}}" title="${n} digits" required>${'<i></i>'.repeat(n)}</span></label>`;
+const pass = (label, name, hint) => `<div class="f"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Show password" aria-pressed="false">${im('eye')}</button></span><small${name === 'confirm' ? ' role="status"' : ''}>${hint}</small></div>`;
+// a field that proves itself in place: Send code, type the code under it, "Verified"
+const verified = (label, name, attrs, from, tip) => `<div class="f ver"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" ${attrs} required><button type="button" class="send">Send code</button><b class="ok" role="status"></b></span>
+      <div class="codes" hidden><label for="reg-code">${from}</label><span class="otp"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code">${'<i></i>'.repeat(4)}</span><p class="hint">${tip} <button type="button" class="again"></button></p></div></div>`;
 
 // The dashboard is a separate project. On the live site vercel.json shows it under /app; localhost has no such rule.
 const local = /^(localhost|127\.|$)/.test(location.hostname);
@@ -16,17 +19,14 @@ document.querySelectorAll('a[href^="/app/"]').forEach(a => a.href = dash(a.getAt
 const HOME = dash('/app/p6-06?flow=new');
 
 // demo person: the same one the dashboard greets
-const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', phone: '+91 98765 43210', emailCode: '7392', smsCode: '4816' };
+const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', confirm: 'demo-pass-1', phone: '+91 98765 43210' };
 const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Com', pin: '571401', year: '1st year', gender: 'Woman' };
 
 const STEPS = {
-  about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Send email code', next: 'email', skip: ['I don’t have an email', 'phone'],
-    body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + input('Email', 'email', 'type="email" autocomplete="email" required') + input('Password', 'password', 'type="password" autocomplete="new-password" minlength="8" required', '8 or more letters and numbers') },
-  email: { part: 1, title: 'Check your email', sub: 'We sent a 4-digit code to <b data-v="email"></b>.', cta: 'Verify email', next: 'phone', back: 'about',
-    body: code('Code from email', 'emailCode') + '<p class="hint">Not in your inbox? Look in Spam.</p>' },
-  phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit code by SMS.', cta: 'Send code', next: 'sms', back: 'about',
-    body: input('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number" required') },
-  sms: { part: 2, title: 'Enter the code', sub: 'Sent to <b data-v="phone"></b>.', cta: 'Verify', next: 'id', back: 'phone', body: code('Code from SMS', 'smsCode') },
+  about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Continue', next: 'phone', skip: ['I don’t have an email', 'phone'],
+    body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"', 'Code from email', 'Not in your inbox? Look in Spam.') + `<div class="two pw">${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</div>` },
+  phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit code by SMS.', cta: 'Continue', next: 'id', back: 'about',
+    body: verified('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number"', 'Code from SMS', 'It can take a minute.') },
   done: { part: 2, title: 'You’re in, <span data-v="first"></span>!', sub: 'Your account is ready. Tell us a little more and we’ll find what fits you.', cta: 'Finish my profile', skip: ['Go to my dashboard', HOME], go: `${base}index.html?v=${v}#profile`,
     body: `<div class="yay">${im('check')}</div>` },
   id: { part: 3, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'phone', skip: ['I don’t have it now, I’ll type instead', 'details'],
@@ -50,11 +50,11 @@ function signUp(form, popup) {
       ${s.body}
       <button class="btn big">${s.cta}${im('arrow')}</button>
       ${s.skip ? `<button type="button" class="skip">${s.skip[0]}</button>` : ''}
-      <p class="fine">${id === 'about' ? 'By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.<br>' : ''}Design preview: nothing you type is saved.</p>`;
+      <p class="fine">${id === 'about' ? 'By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.<br>' : ''}Design preview: ${s.body.includes('class="codes"') ? 'any 4 digits work and ' : ''}nothing you type is saved.</p>`;
     data.first = data.name.trim().split(/\s+/)[0];
     form.querySelectorAll('[data-v]').forEach(b => b.textContent = data[b.dataset.v]);
     form.querySelectorAll('[name]').forEach(f => f.type === 'radio' ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
-    paint();
+    paint(); check();
     const go = form.querySelector('.btn.big'), drop = form.querySelector('.drop');
     if (drop) {
       go.disabled = true;
@@ -68,11 +68,50 @@ function signUp(form, popup) {
   // code boxes: one real input (so paste and autofill work) over boxes that show each digit
   const paint = () => form.querySelectorAll('.otp').forEach(o => { const c = o.firstChild, all = o.querySelectorAll('i'); c.value = c.value.replace(/\D/g, '').slice(0, all.length);
     all.forEach((b, i) => { b.textContent = c.value[i] ?? ''; b.classList.toggle('at', i === Math.min(c.value.length, all.length - 1)) }) });
-  form.addEventListener('input', paint);
+  // what the current step still needs: the code, and two passwords that match
+  function check() {
+    const f = form.querySelector('.ver'), two = form.querySelector('[name=confirm]');
+    if (f) {
+      const el = f.querySelector('input'), ok = !!el.value && data[el.name + 'Ok'] === el.value;
+      f.classList.toggle('done', ok);
+      const say = f.querySelector('.ok'); if (!!say.firstChild !== ok) say.innerHTML = ok ? im('check') + 'Verified' : '';
+      form.querySelector('.btn.big').disabled = !ok;
+    }
+    if (two) {
+      const same = two.value === form.querySelector('[name=password]').value;
+      two.setCustomValidity(same ? '' : 'Type the same password in both boxes');
+      two.closest('.f').querySelector('small').textContent = !two.value ? '' : same ? 'Passwords match' : 'Not the same yet';
+    }
+  }
+  let timer;
+  function send(f) {
+    const el = f.querySelector('input'), codes = f.querySelector('.codes'), again = f.querySelector('.again');
+    if (!el.reportValidity()) return;
+    codes.hidden = false; codes.querySelector('input').value = ''; paint(); codes.querySelector('input').focus();
+    let left = 30; clearInterval(timer);
+    const tick = () => { again.disabled = left > 0; again.textContent = left > 0 ? `Resend in 0:${String(left).padStart(2, '0')}` : 'Resend code'; if (left-- <= 0) clearInterval(timer) };
+    tick(); timer = setInterval(tick, 1000);
+  }
+  form.addEventListener('input', e => {
+    paint();
+    const f = e.target.closest('.ver'), el = f?.querySelector('input'), codes = f?.querySelector('.codes');
+    if (e.target === el) codes.hidden = true; // a new address needs a new code
+    else if (f && e.target.value.length === 4) {
+      data[el.name + 'Ok'] = el.value; codes.hidden = true; check();
+      (form.querySelector('[name=password]') || form.querySelector('.btn.big')).focus();
+    }
+    check();
+  });
+  form.addEventListener('keydown', e => { // Enter in the field sends the code
+    if (e.key === 'Enter' && e.target.matches('.ver:not(.done) > .in input')) { e.preventDefault(); send(e.target.closest('.ver')) }
+  });
   form.addEventListener('focusin', e => e.target.matches('.otp input') && e.target.select());
   const move = to => STEPS[to] ? show(to) : location.href = to;
   form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; move(s.go || s.next) });
   form.addEventListener('click', e => {
+    if (e.target.closest('.send, .again')) send(e.target.closest('.ver'));
+    const eye = e.target.closest('.eye');
+    if (eye) { const el = eye.previousElementSibling, on = el.type === 'password'; el.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on) }
     if (e.target.closest('.back')) { keep(); move(STEPS[at].back) }
     if (e.target.closest('.skip')) { keep(); move(STEPS[at].skip[1]) }
   });
