@@ -109,8 +109,26 @@ $('#ask3').addEventListener('change', () => { const d = [$('#city').value, $('[n
   const [t, b] = verdict(...d); $('#res').classList.add('show'); swap($('#resT'), t); swap($('#resB'), b) });
 
 /* ---------- motion on scroll ---------- */
+/* ---------- letters from India's scripts light up in slow waves and around the pointer ---------- */
+const GLYPHS = [...'AअআઅఅಅഅਅଅஅاBकকકకಕകਕକகبCमমમమಮമਮମமم123+?'];
+$$('.letters').forEach(c => {
+  const x = c.getContext('2d'), G = 38, m = { x: -999, y: -999 }; let cells = [], on = false, last = 0;
+  const paint = t => { x.clearRect(0, 0, c.width, c.height);
+    for (const [cx, cy, g] of cells) { const w = Math.sin(cx * .006 + t * .5) + Math.sin(cy * .009 - t * .4 + cx * .002), near = Math.max(0, 1 - Math.hypot(cx - m.x, cy - m.y) / 170);
+      x.globalAlpha = Math.min(.8, .07 + Math.max(0, w) * .13 + near * .5); x.fillText(g, cx, cy) } };
+  new ResizeObserver(() => { c.width = c.offsetWidth; c.height = c.offsetHeight; x.font = '500 16px Poppins,"Nirmala UI","Noto Sans",sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'center'; cells = [];
+    for (let j = 0, y = 20; y < c.height; y += G, j++) for (let i = 0, cx = 20; cx < c.width; cx += G, i++) cells.push([cx, y, GLYPHS[(i * 7 + j * 13) % GLYPHS.length]]);
+    paint(0) }).observe(c);
+  if (still) return;
+  c.parentElement.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); m.x = e.clientX - b.left; m.y = e.clientY - b.top });
+  c.parentElement.addEventListener('pointerleave', () => m.x = -999);
+  new IntersectionObserver(e => on = e.at(-1).isIntersecting).observe(c);
+  /* 15 frames a second is plenty for a slow glow and easy on cheap phones */
+  gsap.ticker.add(t => { if (on && t - last > .066) { last = t; paint(t) } });
+});
 gsap.from('.intro > *', { y: 26, opacity: 0, stagger: .09, duration: .9, clearProps: 'all' });
-gsap.from('#player', { y: 60, opacity: 0, duration: 1.100, delay: .15, clearProps: 'all' });
+gsap.from('.stage', { y: 60, opacity: 0, duration: 1.1, delay: .15, clearProps: 'all' });
+gsap.from('.perch', { yPercent: 70, duration: .9, delay: 1, ease: 'back.out(1.6)', clearProps: 'all' });
 const when = (t, start = 'top 82%') => ({ scrollTrigger: { trigger: t, start, once: true } });
 $$('.head, .proof .two > div, .germany .wrap > *, .free .two > *, .who .two > *, .end .wrap > div').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: .9, clearProps: 'all', ...when(el, 'top 88%') }));
 gsap.from('.proof .two > img', { clipPath: 'inset(0 100% 0 0 round 18px)', duration: 1.200, ease: 'power3.inOut', clearProps: 'all', ...when('.proof .two') });
