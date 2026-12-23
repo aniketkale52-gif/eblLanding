@@ -46,6 +46,20 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
   show(0);
 }
 
+/* courses: facts and the small work pictures come from shared/courses.js */
+{
+  // [course id, student photo, work picture]
+  const SETS = { biz: [['banking', 5, 'ledger'], ['tally', 2, 'sheet'], ['customer', 6, 'talk'], ['supply', 3, 'check'], ['research', 4, 'chart'], ['crime', 7, 'check']], tech: [['java', 1, 'code'], ['testing', 4, 'check'], ['desk', 2, 'talk'], ['automation', 6, 'chart'], ['aws', 7, 'code'], ['genai', 3, 'check']], free: [['excel', 3, 'sheet'], ['interview', 6, 'check'], ['marketing', 1, 'chart'], ['cis', 2, 'talk'], ['cyber', 5, 'check'], ['powerpoint', 4, 'chart']] };
+  console.assert(new Set(Object.values(SETS).flat().map(s => s[0])).size === COURSES.length, 'every course is shown once');
+  const cards = $('#cards'), picks = $$('.pick button');
+  const card = ([id, who, work]) => { const c = COURSES.find(x => x.id === id); return `<li><a href="../register/index.html"><span class="pic"><img src="img/s${who}.webp" alt="" width="430" height="711" loading="lazy">${scene(work)}</span><h3>${c.name}</h3><p>${c.line}</p><span class="facts"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register<svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li>` };
+  const fill = g => { cards.innerHTML = SETS[g].map(card).join(''); cards.scrollLeft = 0 };
+  const rise = () => still || gsap.from('.cards li', { y: 28, opacity: 0, duration: .6, stagger: .06, clearProps: 'all' });
+  picks.forEach(b => b.addEventListener('click', () => { picks.forEach(x => x.setAttribute('aria-pressed', x === b)); fill(b.dataset.g); rise() }));
+  fill('biz');
+  if (!still) ScrollTrigger.create({ trigger: cards, start: 'top 85%', once: true, onEnter: rise });
+}
+
 /* entrance */
 if (!still) {
   gsap.from('.msg > *', { y: 28, opacity: 0, stagger: .1, clearProps: 'all' });
