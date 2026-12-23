@@ -25,7 +25,7 @@ const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'dem
 const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Com', pin: '571401', year: '1st year', gender: 'Woman' };
 
 const STEPS = {
-  about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Continue', next: 'phone', skip: ['I don’t have an email', 'phone'],
+  about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Continue', next: 'phone',
     body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"') + `<div class="two pw">${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</div>` + otp('Enter the 4-digit OTP from your email', 'Not in your inbox? Look in Spam.') },
   phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit OTP by SMS.', cta: 'Continue', next: 'consent', back: 'about',
     body: verified('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number"') + otp('Enter the 4-digit OTP from your SMS', 'It can take a minute.') },
