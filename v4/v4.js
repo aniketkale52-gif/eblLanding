@@ -105,37 +105,6 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
   show();
 }
 
-/* centres: pick a state, its cities drop onto the map */
-{
-  // Every centre edubridgeindia.com's own search returned on 24 Dec 2026: 19 of the 95 cities it lists.
-  // shortcut: typed in by hand without addresses, load centres from the API when live
-  const BANK = 'Banking and finance', IT = 'IT, banking and finance', GST = 'Banking, finance, Tally and GST';
-  const TOWNS = [ // state, city, centres, what you can learn, longitude, latitude
-    ['Andhra Pradesh', 'Visakhapatnam', 2, IT, 83.2, 17.7], ['Haryana', 'Gurugram', 2, IT, 77, 28.3], ['Himachal Pradesh', 'Chamba', 1, 'Retail and hospitality', 76.1, 32.6], ['Himachal Pradesh', 'Shimla', 1, 'Retail and hospitality', 77.2, 31.1],
-    ['Karnataka', 'Bengaluru', 2, 'IT, banking, accounting, Tally and service desk', 77.6, 13], ['Karnataka', 'Hubballi', 1, BANK, 75.1, 15.4], ['Karnataka', 'Mysuru', 1, BANK, 76.6, 12.3],
-    ['Maharashtra', 'Mumbai', 1, 'IT', 72.9, 18.9], ['Maharashtra', 'Nashik', 1, GST, 73.8, 20], ['Maharashtra', 'Palghar', 1, GST, 72.8, 19.9], ['Maharashtra', 'Pune', 3, 'IT, banking, finance and service desk', 73.9, 18.4], ['Maharashtra', 'Thane', 2, 'IT, banking, finance, Tally and GST', 73.2, 19.3],
-    ['Odisha', 'Bhubaneswar', 1, BANK, 85.8, 20.3], ['Rajasthan', 'Jaipur', 2, 'Banking, finance and tailoring', 75.8, 26.9], ['Rajasthan', 'Jodhpur', 1, 'Front office', 73, 26.3], ['Tamil Nadu', 'Chennai', 5, 'IT, banking, finance, Tally and GST', 80.2, 13.1],
-    ['Telangana', 'Hyderabad', 3, IT, 78.5, 17.4], ['Uttar Pradesh', 'Noida', 2, IT, 77.6, 28.6], ['West Bengal', 'Kolkata', 1, 'IT and finance', 88.4, 22.6]];
-  const OTHERS = 'Andaman and Nicobar Islands,Arunachal Pradesh,Assam,Bihar,Chandigarh,Chhattisgarh,Dadra and Nagar Haveli and Daman and Diu,Delhi,Goa,Gujarat,Jammu and Kashmir,Jharkhand,Kerala,Ladakh,Lakshadweep,Madhya Pradesh,Manipur,Meghalaya,Mizoram,Nagaland,Puducherry,Punjab,Sikkim,Tripura,Uttarakhand'.split(',');
-  const NEAR = { Delhi: 'Gurugram and Noida are right next door.', Puducherry: 'Chennai is the closest one.' };
-  const states = [...new Set(TOWNS.map(t => t[0]))], pick = $('#state'), pins = $('.india g'), opt = s => `<option>${s}</option>`;
-  console.assert(states.length + OTHERS.length === 36 && !states.some(s => OTHERS.includes(s)), 'every state and union territory is listed once');
-  pick.innerHTML = `<optgroup label="With a centre">${states.map(opt).join('')}</optgroup><optgroup label="Other states">${OTHERS.map(opt).join('')}</optgroup>`;
-  pick.value = 'Maharashtra';
-  // same sums as the dots in the map drawing
-  pins.innerHTML = TOWNS.map(([s, , , , lon, lat]) => `<g data-s="${s}" transform="translate(${((lon - 67.5) * 9.27).toFixed(1)} ${((37.8 - lat) * 10).toFixed(1)})"><circle class="hit" r="11"/><circle class="spot" r="3.4"/><path class="mark" d="M0 0C-2.5-5-7-8-7-13a7 7 0 0 1 14 0c0 5-4.5 8-7 13z"/><circle class="hole" cy="-13" r="2.6"/></g>`).join('');
-  const show = () => { const s = pick.value, here = TOWNS.filter(t => t[0] === s), none = !here.length;
-    $('.towns').innerHTML = here.map(([, city, n, learn]) => `<li><svg class="im" aria-hidden="true"><use href="#i-pin"/></svg><span><b>${city} <i>${n} ${n > 1 ? 'centres' : 'centre'}</i></b>${learn}</span></li>`).join('');
-    $('.none').textContent = none ? `We’re not in ${s} yet. ${NEAR[s] || 'You can still start with a free course, and we’ll help you find the closest centre.'}` : '';
-    $('.none').hidden = $('.near .more').hidden = !none;
-    [...pins.children].forEach(g => g.classList.toggle('on', g.dataset.s === s)) };
-  const pop = () => { show(); still || gsap.from('.towns li, .none', { y: 12, opacity: 0, duration: .45, stagger: .05, clearProps: 'all' }) };
-  pick.addEventListener('change', pop);
-  pins.addEventListener('click', e => { pick.value = e.target.closest('[data-s]').dataset.s; pop() });
-  $('.near .more').addEventListener('click', () => $('[data-g=free]').click());
-  show();
-}
-
 /* entrance */
 if (!still) {
   gsap.from('.msg > *', { y: 28, opacity: 0, stagger: .1, clearProps: 'all' });

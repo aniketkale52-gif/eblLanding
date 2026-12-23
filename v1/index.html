@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../shared/site.css">
 <link rel="stylesheet" href="../shared/flow.css">
+<link rel="stylesheet" href="../shared/centres.css">
 </head>
 <body>
 
@@ -157,6 +158,14 @@
   <div class="rcwrap reveal" aria-hidden="true"><div class="conf"><i style="left:6%;--c:#F6D083;--d:-1s;--t:7s"></i><i style="left:14%;--c:#C9DC53;--d:-4s;--t:8s"></i><i style="left:23%;--c:#fff;--d:-6s;--t:9s"></i><i style="left:33%;--c:#F6DCEC;--d:-2s;--t:7.5s"></i><i style="left:44%;--c:#C9DC53;--d:-5s;--t:8.5s"></i><i style="left:57%;--c:#F6D083;--d:-0.5s;--t:9s"></i><i style="left:68%;--c:#fff;--d:-3s;--t:7s"></i><i style="left:78%;--c:#F6DCEC;--d:-6.5s;--t:8s"></i><i style="left:87%;--c:#F6D083;--d:-4.5s;--t:9.5s"></i><i style="left:94%;--c:#C9DC53;--d:-2.5s;--t:7.5s"></i></div><div class="rcpt"><img class="perch" src="../shared/assets/riya-yay.webp" alt=""><h3>Your course fee</h3><p>Banking and Finance<b>₹1,000</b></p><p>A partner company pays<b class="off1">− ₹1,000</b></p><p class="tot">You pay<b>₹0</b></p></div></div>
 </div></section>
 
+<section class="x-sm" id="centres"><div class="wrap cf one">
+  <div class="cf-h"><span class="label"><i></i>Our centres</span><h2>Is there a centre <span class="grad">near you</span>?</h2><p>Learn in a real classroom, with a trainer beside you. Pick your state and we’ll show you where.</p>
+    <label for="state">Your state</label><select id="state"></select></div>
+  <div class="cf-map" aria-hidden="true"></div>
+  <div class="cf-l"><div aria-live="polite"><ul class="cf-list"></ul><p class="cf-none" hidden></p></div>
+    <div class="cf-go"><a class="btn btn-primary" href="../register/index.html">Register now, it’s free <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="x-code cf-free" href="#courses" hidden>See the free courses</a></div></div>
+</div></section>
+
 <section class="x-sm" id="founder"><div class="wrap x-two">
   <img class="x-pic x-ceo" src="../shared/assets/real/girish-cut.webp" alt="Girish Singhania, Founder and CEO of EduBridge" loading="lazy">
   <div class="reveal"><span class="label"><i></i>Our mission</span><h2>Good people shouldn’t miss out on good jobs.</h2><p class="x-bio">Girish started EduBridge to build a business that’s good for people too. He says he’d have played cricket for India if IIM Bangalore hadn’t come first.</p><p><b>Girish Singhania</b><br>Founder &amp; CEO</p><a class="btn btn-glass" href="about.html">Read our story</a></div>
@@ -180,8 +189,9 @@
 
 <script src="../shared/gsap.js"></script>
 <script src="../shared/courses.js"></script>
+<script src="../shared/centres.js"></script>
 <script>
-const CITIES="Agra,Aurangabad,Bangalore Urban,Bhopal,Bhubaneswar,Chandigarh,Chennai,Coimbatore,Cuttack,Gurgaon,Hubli,Howrah,Hyderabad,Indore,Jaipur,Jabalpur,Jodhpur,Kolhapur,Kolkata,Latur,Lucknow,Mumbai,Mysore,Nashik,New Delhi,Noida,Patna,Pune,Ranchi,Shimla,Thane,Udaipur,Ujjain,Vijayawada,Visakhapatnam".split(","); // shortcut: 35 of the 95 centre cities, load the full list from the API when live
+const CITIES="Agra,Aurangabad,Bengaluru,Bhopal,Bhubaneswar,Chamba,Chandigarh,Chennai,Coimbatore,Cuttack,Gurugram,Hubballi,Howrah,Hyderabad,Indore,Jaipur,Jabalpur,Jodhpur,Kolhapur,Kolkata,Latur,Lucknow,Mumbai,Mysuru,Nashik,New Delhi,Noida,Palghar,Patna,Pune,Ranchi,Shimla,Thane,Udaipur,Ujjain,Vijayawada,Visakhapatnam".split(","); // shortcut: 37 of the 95 cities EduBridge lists, load the full list from the API when live
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 // services: small live demos, nothing is recorded or sent
@@ -223,12 +233,12 @@ new IntersectionObserver(es=>{seen=es[0].isIntersecting;sync()},{threshold:.35})
 
 $('#city').insertAdjacentHTML('beforeend',CITIES.map(c=>`<option>${c}</option>`).join('')+'<option>Other city</option>');
 function verdict(city,inc,goal){
-  const near=CITIES.includes(city)?`There's a Career Academy in ${city}.`:`We'll find the Career Academy nearest to you.`;
+  const near=CENTRES.some(c=>c[1]===city)?`There's a Career Academy in ${city}.`:`We'll find the Career Academy nearest to you.`;
   return {low:['Your course can be free.',`A CSR scholarship can pay for ${goal}. Bring your family income proof when you join. ${near}`],
           unsure:['Your course may be free.',`If your family earns under ₹8 lakh a year, a CSR scholarship can pay for ${goal}. We'll help you check. ${near}`],
           high:['You can start free today.',`Courses for ${goal} are paid, but the test and your first mock interview are free. ${near}`]}[inc];
 }
-console.assert(verdict('Pune','low','x')[1].includes('Career Academy in Pune'),'verdict near');
+console.assert(verdict('Pune','low','x')[1].includes('Career Academy in Pune'),'verdict near');console.assert(!verdict('Lucknow','low','x')[1].includes('in Lucknow'),'no promise without a centre');
 console.assert(verdict('Other city','high','x')[0]==='You can start free today.','verdict high');
 const ans={};
 const update=()=>{ans.city=$('#city').value;if(!ans.city||!ans.inc||!ans.goal)return;const [t,b]=verdict(ans.city,ans.inc,ans.goal);$('#resT').textContent=t;$('#resB').textContent=b;$('#res').classList.add('show');};
