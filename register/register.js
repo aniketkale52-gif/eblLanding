@@ -53,14 +53,17 @@ function signUp(form, start) {
   let at;
   const keep = () => Object.assign(data, at === 'consent' && { record: '', alerts: '' }, Object.fromEntries(new FormData(form)));
   const swap = form.closest('.scroll').querySelector('.swap'); // the link between Register and Log in
-  function show(id, first) {
-    form.classList.toggle('still', !!at && !STEPS[at].part && !STEPS[id].part); // no slide between the two tabs
+  function show(id, first, pop) {
+    const tab = !!at && !STEPS[at].part && !STEPS[id].part;
+    form.classList.toggle('still', tab); // no slide between the two tabs
+    // full page: each step is a browser history entry, so the phone's own back button goes one step back
+    if (page && !pop) { const n = history.state?.n ?? 0; first || tab ? history.replaceState({ step: id, n }, '') : history.pushState({ step: id, n: n + 1 }, '') }
     const s = STEPS[at = id];
     swap.innerHTML = s.part ? '<span>Already have an account?</span> <a href="#login">Log in</a>' : '<span>New here?</span> <a href="#">Register for free</a>';
     swap.style.visibility = id === 'staff' ? 'hidden' : ''; // staff don't register
     if (page) document.title = `${s.part ? 'Register' : 'Log in'} · EduBridge Learning`;
     form.innerHTML = `
-      <button type="button" class="back" aria-label="Back"${s.back || page ? '' : ' hidden'}>${im('arrow')}</button>
+      <button type="button" class="back" aria-label="Back"${s.back ? '' : ' hidden'}>${im('arrow')}</button>
       ${s.part ? `<div class="prog"><span>Step ${s.part} of ${parts}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>` : `<div class="tabs" role="group" aria-label="Who is logging in">${[['login', 'Learner login'], ['staff', 'Staff login']].map(([to, who]) => `<button type="button" data-to="${to}" aria-pressed="${to === id}">${who}</button>`).join('')}</div>`}
       <h2 tabindex="-1" id="reg-title">${s.title}</h2><p class="sub">${s.sub}</p>
       ${s.body}
@@ -117,8 +120,6 @@ function signUp(form, start) {
     check();
   });
   form.addEventListener('focusin', e => e.target.matches('.otp input') && e.target.select());
-  // out of the full page: back to where they were on the site, or its home if they came straight here
-  const leave = () => document.referrer.startsWith(location.origin + '/') && history.length > 1 ? history.back() : location.href = `../${v}/index.html`;
   const move = to => STEPS[to] ? show(to) : location.href = to;
   form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; if (form.querySelector('.ver:not(.done)')) return send(); if (s.soon) return form.querySelector('.sub').innerHTML = `<b role="alert">${s.soon}</b>`; move(s.go || s.next) });
   form.addEventListener('click', e => {
@@ -127,11 +128,12 @@ function signUp(form, start) {
     if (tab) { keep(); show(tab.dataset.to) }
     const eye = e.target.closest('.eye');
     if (eye) { const el = eye.previousElementSibling, on = el.type === 'password'; el.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on) }
-    if (e.target.closest('.back')) { keep(); STEPS[at].back ? show(STEPS[at].back) : leave() }
+    if (e.target.closest('.back')) { keep(); page && history.state.n ? history.back() : show(STEPS[at].back) }
     if (e.target.closest('.skip')) { keep(); move(STEPS[at].skip[1]) }
   });
   swap.addEventListener('click', e => { if (!e.target.closest('a')) return; e.preventDefault(); keep(); show(STEPS[at].part ? 'login' : 'about') });
-  show(start, true);
+  if (page) { history.scrollRestoration = 'manual'; addEventListener('popstate', e => { if (e.state) { keep(); show(e.state.step, false, true) } }) }
+  show(page && history.state?.step || start, true);
   return id => { if (!STEPS[at].part !== (id === 'login')) show(id, true) }; // reopening keeps the step they were on
 }
 
@@ -140,6 +142,8 @@ if (page) {
   document.body.insertAdjacentHTML('afterbegin', SPRITE);
   document.querySelectorAll('[data-home]').forEach(a => a.href = `../${v}/index.html`);
   if (v < 'v3') { document.documentElement.style.setProperty('--sans', '"Source Sans 3",sans-serif'); document.documentElement.style.setProperty('--serif', '"Source Serif 4",serif') }
+  // X quits from any step: back to the page they came from, or (as a plain link) the site's home if they came straight here
+  document.querySelector('.top .x').addEventListener('click', e => { if (document.referrer.startsWith(location.origin + '/')) { e.preventDefault(); history.go(-1 - history.state.n) } });
   signUp(page, location.hash === '#login' ? 'login' : 'about');
 } else {
   // Register and Log in (#login) links open the popup; phones, new tabs and no-JS get the full page
