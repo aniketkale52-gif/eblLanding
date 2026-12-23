@@ -90,4 +90,3 @@ const SCENES = {
 };
 const SCENE_FOR = { card: 'ledger', calc: 'sheet', file: 'sheet', shield: 'check', check: 'check', box: 'check', cloud: 'code', code: 'code', bolt: 'code', head: 'talk', chat: 'talk', heart: 'talk', mic: 'talk', pie: 'chart', trend: 'chart' };
 const scene = k => { const n = SCENE_FOR[k] || k; return `<span class="scn s-${n}" aria-hidden="true">${SCENES[n].replace(/<(\/?)(p|div)\b/g, '<$1span')}</span>` };
-document.querySelectorAll('[data-scene]').forEach(e => e.innerHTML = scene(e.dataset.scene));

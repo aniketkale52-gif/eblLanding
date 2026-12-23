@@ -110,7 +110,13 @@
 </div></div></section>
 <section class="zstories" id="stories"><div class="wrap">
   <div class="zhead"><h2>They were nervous too. Look at them <span class="grad">now</span></h2><p>Real students. Names left out for their privacy.</p></div>
-  <div class="zsts"><article class="sto"><small>Before</small><p>Studying for a Master's. Heard about us at a college seminar.</p><div class="pics" data-scene="chart"></div><small>Now</small><h3>Modelling Analyst</h3><p class="at">After the Data Analysis course</p><span class="tag">₹58,000 a month</span></article><article class="sto"><small>Before</small><p>Wanted to speak better and feel more confident.</p><div class="pics" data-scene="talk"></div><small>Now</small><h3>Software Developer</h3><p class="at">At Capgemini, after the CIS program</p><span class="tag">₹40,000 a month</span></article><article class="sto"><small>Before</small><p>An engineering graduate from a village in Tamil Nadu.</p><div class="pics" data-scene="code"></div><small>Now</small><h3>Associate Software Engineer</h3><p class="at">At Accenture, after Java Full Stack</p><span class="tag">₹37,500 a month</span></article></div>
+  <ul class="zsts">
+    <li><figure><blockquote>“The trainers groomed me well and the interactive activities helped me to become fearless.”</blockquote><figcaption><b>Software Developer at Capgemini</b>Before: wanted to speak better and feel more confident</figcaption></figure><span class="zmark">₹40,000 a month</span></li>
+    <li><figure><blockquote>“Taking this course gave me the skills I needed and, more importantly, the confidence to believe in myself.”</blockquote><figcaption><b>Associate Software Engineer at Tech Mahindra</b>Before: had to leave college, and the CV wasn’t getting shortlisted</figcaption></figure><span class="zmark">₹27,000 a month</span></li>
+    <li><figure><blockquote>“From a Tamil Nadu village to Accenture’s back-end developer, my journey was transformed by Capgemini and EduBridge.”</blockquote><figcaption><b>Associate Software Engineer at Accenture</b>Before: an engineering graduate from a village</figcaption></figure><span class="zmark">₹37,500 a month</span></li>
+    <li><figure><img src="../shared/assets/real/logo-sap.webp" width="302" height="150" alt="SAP" loading="lazy"><blockquote>“What you do every single day goes way beyond teaching skills as you are transforming lives, lighting up futures, and empowering young people to dream bigger and achieve more.”</blockquote><figcaption><b>Sagarika Bose, to our team</b>Regional Head – CSR for APAC, SAP</figcaption></figure></li>
+    <li><figure><blockquote>“The assessments, group activities, and communication sessions groomed me well, and my trainer clarified all my doubts.”</blockquote><figcaption><b>Modelling Analyst</b>Before: studying for a Master’s</figcaption></figure><span class="zmark">₹58,000 a month</span></li>
+  </ul>
 </div></section>
 
 <section class="zfree" id="free"><div class="wrap"><div class="zbox zwarm">
@@ -122,10 +128,10 @@
 </div></div></section>
 
 <section class="x-sm" id="centres"><div class="wrap cf two2">
-  <div class="cf-h"><span class="label"><i></i>Our centres</span><h2>Is there a centre <span class="zmark">near you</span>?</h2><p>Learn in a real classroom, with a trainer beside you. Pick your state and we’ll show you where.</p>
+  <div class="cf-h"><span class="label"><i></i>Our centres</span><h2>Is there a centre <span class="zmark">near you</span>?</h2><p>Learn in a real classroom, with a trainer beside you.</p>
     <label for="state">Your state</label><select id="state"></select></div>
-  <div class="cf-map" aria-hidden="true"></div>
-  <div class="cf-l"><div aria-live="polite"><ul class="cf-list"></ul><p class="cf-none" hidden></p></div>
+  <img class="cf-pic" src="../shared/assets/real/centre.webp" width="1235" height="616" alt="EduBridge students and trainers together in a classroom" loading="lazy">
+  <div class="cf-l"><div aria-live="polite"><p class="cf-sum"></p><ul class="cf-list"></ul><p class="cf-none" hidden></p></div>
     <div class="cf-go"><a class="btn btn-primary" href="../register/index.html">Register now, it’s free <svg class="im arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="x-code cf-free" href="#courses" hidden>See the free courses</a></div></div>
 </div></section>
 
@@ -254,9 +260,8 @@ $$('main h2,.zfoot h2').forEach(h=>{[...h.childNodes].forEach(n=>{
 const up=(t,els,o)=>gsap.fromTo(els,{y:60,opacity:0},{...IN,stagger:.12,...o,scrollTrigger:{trigger:t,start:'top 82%',once:true}});
 up('.zform','.zform');up('.zft','.zft>*');up('.zend','.zend img',{ease:'back.out(1.6)'});
 gsap.fromTo('#row li',{x:90,opacity:0},{...IN,x:0,stagger:.07,scrollTrigger:{trigger:row,start:'top 84%',once:true}});
-gsap.fromTo('.zsts .sto',{y:i=>80+i*50,opacity:0},{...IN,stagger:.12,scrollTrigger:{trigger:'.zsts',start:'top 82%',once:true}});
-$$('.sto').forEach((c,i)=>gsap.timeline({scrollTrigger:{trigger:c,start:'top 75%',once:true},delay:.35+i*.15})
-  .fromTo(c.querySelectorAll('.g'),{scale:0,opacity:0},{scale:1,opacity:1,stagger:.09,duration:.6,ease:'back.out(1.6)'}));
+// each note lands with a little turn, then rests at its own tilt
+gsap.from('.zsts li',{y:70,opacity:0,rotation:8,stagger:.12,duration:.9,ease:'back.out(1.4)',clearProps:'transform,opacity',scrollTrigger:{trigger:'.zsts',start:'top 82%',once:true}});
 
 // hero: words, phone, then the stickers pop on
 gsap.timeline({defaults:{ease:'expo.out',duration:1.3}})

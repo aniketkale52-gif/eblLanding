@@ -132,6 +132,7 @@ $$('.strip dd').forEach(el => { const end = +el.dataset.n, tail = el.textContent
 gsap.from('.logos li', { opacity: 0, y: 14, stagger: .07, clearProps: 'all', ...when('.logos', 'top 92%') });
 gsap.from('.app', { y: 60, opacity: 0, duration: 1, clearProps: 'all', scrollTrigger: { trigger: '.app', start: 'top 85%', once: true, onEnter: () => enter[0]() } });
 $$('.paths article').forEach(a => { const li = a.querySelectorAll('li'); gsap.timeline(when(a, 'top 80%')).from(li, { opacity: .25, stagger: .28, duration: .4 }).fromTo(li, { '--on': 0 }, { '--on': 1, stagger: .28, duration: .45, ease: 'none' }, .15) });
+$$('.log button').forEach((b, i, all) => b.addEventListener('click', () => { all.forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.st-figs figure').forEach((f, n) => f.hidden = n !== i); gsap.fromTo($$('.st-figs figure')[i], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .5, overwrite: true, clearProps: 'all' }) }));
 gsap.from('.log li', { x: -30, opacity: 0, stagger: .14, clearProps: 'all', ...when('.log') });
 gsap.from('.end img', { yPercent: 60, duration: 1, ease: 'back.out(1.400)', clearProps: 'all', ...when('.end', 'top 60%') });
 }
