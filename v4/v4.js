@@ -79,9 +79,12 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
   const card = id => { const c = COURSES.find(x => x.id === id); return `<li><a href="../register/index.html"><span class="pic" aria-hidden="true">${ART[id]}</span><h3>${c.name}</h3><p>${c.line}</p><span class="facts"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register<svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li>` };
   // no hover on touch screens, so there a card plays once it is fully in view
   const touch = !matchMedia('(hover:hover)').matches && new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .85 });
-  const fill = g => { cards.innerHTML = SETS[g].map(card).join(''); cards.scrollLeft = 0; if (touch) { touch.disconnect(); $$('.cards a').forEach(a => touch.observe(a)) } };
+  const all = $('.all .more');
+  // three per tab; 'all' shows every course
+  const fill = g => { const every = g === 'all'; picks.forEach(x => x.setAttribute('aria-pressed', x.dataset.g === g)); all.setAttribute('aria-expanded', every); all.firstChild.textContent = every ? 'Show fewer' : 'View all courses'; cards.innerHTML = (every ? Object.values(SETS).flat() : SETS[g].slice(0, 3)).map(card).join(''); cards.scrollLeft = 0; if (touch) { touch.disconnect(); $$('.cards a').forEach(a => touch.observe(a)) } };
   const rise = () => still || gsap.from('.cards li', { y: 28, opacity: 0, duration: .6, stagger: .06, clearProps: 'all' });
-  picks.forEach(b => b.addEventListener('click', () => { picks.forEach(x => x.setAttribute('aria-pressed', x === b)); fill(b.dataset.g); rise() }));
+  picks.forEach(b => b.addEventListener('click', () => { fill(b.dataset.g); rise() }));
+  all.addEventListener('click', () => { const open = all.getAttribute('aria-expanded') === 'true'; fill(open ? 'biz' : 'all'); rise(); if (open) $('#courses').scrollIntoView() });
   fill('biz');
   if (!still) ScrollTrigger.create({ trigger: cards, start: 'top 85%', once: true, onEnter: rise });
 }
