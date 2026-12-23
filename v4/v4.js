@@ -50,7 +50,7 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
 if (!still) {
   gsap.from('.msg > *', { y: 28, opacity: 0, stagger: .1, clearProps: 'all' });
   gsap.fromTo('.flow', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.8, ease: 'power2.inOut', clearProps: 'clipPath' });
-  gsap.from('.ring', { scale: .9, opacity: 0, duration: 1.6 });
+  gsap.from('.ring', { scale: .9, opacity: 0, duration: 1.6, clearProps: 'all' });
   gsap.from('.crew li', { yPercent: 60, opacity: 0, stagger: { each: .07, from: 'center' }, delay: .35, duration: 1, clearProps: 'all' });
   gsap.from('.trust h2, .belt, .nums', { y: 40, opacity: 0, stagger: .12, clearProps: 'all', scrollTrigger: { trigger: '.trust', start: 'top 78%', once: true } });
   gsap.from('.how h2, .lead, .ctl, .box', { y: 40, opacity: 0, stagger: .1, clearProps: 'all', scrollTrigger: { trigger: '.how', start: 'top 72%', once: true } });
