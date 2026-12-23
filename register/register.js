@@ -56,7 +56,7 @@ function signUp(form) {
       ${s.body}
       <button class="btn big">${s.cta}${im('arrow')}</button>
       ${s.skip ? `<button type="button" class="skip">${s.skip[0]}</button>` : ''}
-      <p class="fine">${id === 'about' ? 'By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.<br>' : ''}Design preview: ${s.body.includes('codes') ? 'any 4 digits work and ' : ''}nothing you type is saved.</p>`;
+      ${id === 'about' ? '<p class="fine">By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>' : ''}`;
     form.querySelectorAll('[name]').forEach(f => /radio|checkbox/.test(f.type) ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
     paint(); check();
     const go = form.querySelector('.btn.big'), drop = form.querySelector('.drop');
