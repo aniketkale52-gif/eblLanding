@@ -29,7 +29,7 @@ $('#q').addEventListener('input', e => { f.q = e.target.value.trim(); draw(false
 $('#clear').addEventListener('click', () => { Object.assign(f, { topic: '', deg: '', free: false, q: '' }); $('#q').value = ''; $('#deg2').value = ''; $('#free').setAttribute('aria-pressed', false); press($$('#topics .c'), $('#topics .c')); draw(); });
 
 /* ---------- detail ---------- */
-const reg = `<a class="btn btn-gold" href="#" data-reg>Register for free ${icon('arrow').replace('"im"', '"im arrow"')}</a>`;
+const reg = `<a class="btn btn-gold" href="../register/index.html">Register for free ${icon('arrow').replace('"im"', '"im arrow"')}</a>`;
 function detail(c) {
   const near = [...COURSES.filter(x => x !== c && x.topic === c.topic), ...COURSES.filter(x => x.topic !== c.topic)].slice(0, 3);
   return `<section class="hv sub det ${c.topic}"><div class="lines" aria-hidden="true"></div><div class="wrap">

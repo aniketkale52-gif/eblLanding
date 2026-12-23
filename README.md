@@ -16,6 +16,10 @@ Before launch, delete `shared/version.js` (the V1 | V2 switch) and its script ta
 
 The more polished design from before the flow review is in commit `644c8ca`.
 
-Register and Log in are not connected yet. Scores, job matches and other figures are examples or still to be approved.
+`register/` is the sign-up for every version: a link to `../register/index.html` opens the popup, and phones get the full page. It is a preview: nothing is sent or saved.
+
+The dashboard is a separate repo and Vercel project (EBLearning). `vercel.json` shows it under `/app`, so both share one address.
+
+Scores, job matches and other figures are examples or still to be approved.
 
 Credits: IconaMoon icons, GSAP, Source Serif 4 and Source Sans 3 (OFL), interview video from Pexels.

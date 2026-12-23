@@ -1,0 +1,107 @@
+// One sign-up for every version: any link to register/index.html opens the popup; that page is the full version.
+// shortcut: design preview, any code works and nothing is sent or saved; connect the real sign-up before launch
+{
+const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24" fill="none"><path d="M12 19L19 12L12 5M19 12L5 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none"><circle class="t" cx="12" cy="11.9999" r="9" /><circle cx="12" cy="11.9999" r="9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 6V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none"><path class="t" d="M7 21C5.89543 21 5 20.1046 5 19V3H13V9H19V19C19 20.1046 18.1046 21 17 21H7Z"/> <path d="M7 21C5.89543 21 5 20.1046 5 19V3H14L19 8V19C19 20.1046 18.1046 21 17 21H7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 3V9H19" stroke="currentColor" stroke-linejoin="round"/> <path d="M9 13H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 17H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none"><path class="t" d="M5.60608 5.74025L12 3L18.3939 5.74025C18.7616 5.89783 19 6.25937 19 6.6594V13.5181C19 15.6712 17.8463 17.6593 15.9768 18.7275L12 21L8.02317 18.7275C6.15372 17.6593 5 15.6712 5 13.5181V6.6594C5 6.25937 5.2384 5.89783 5.60608 5.74025Z"/> <path d="M12 3L12.3939 2.08085C12.1424 1.97305 11.8576 1.97305 11.6061 2.08085L12 3ZM12 21L11.5039 21.8682C11.8113 22.0439 12.1887 22.0439 12.4961 21.8682L12 21ZM18.3939 5.74025L18 6.6594L18.3939 5.74025ZM8.02317 18.7275L7.52703 19.5958L8.02317 18.7275ZM11.6061 2.08085L5.21216 4.82111L6 6.6594L12.3939 3.91915L11.6061 2.08085ZM4 6.6594V13.5181H6V6.6594H4ZM7.52703 19.5958L11.5039 21.8682L12.4961 20.1318L8.51931 17.8593L7.52703 19.5958ZM12.4961 21.8682L16.473 19.5958L15.4807 17.8593L11.5039 20.1318L12.4961 21.8682ZM20 13.5181V6.6594H18V13.5181H20ZM18.7878 4.82111L12.3939 2.08085L11.6061 3.91915L18 6.6594L18.7878 4.82111ZM20 6.6594C20 5.85934 19.5232 5.13626 18.7878 4.82111L18 6.6594H20ZM16.473 19.5958C18.654 18.3495 20 16.0301 20 13.5181H18C18 15.3123 17.0386 16.9691 15.4807 17.8593L16.473 19.5958ZM4 13.5181C4 16.0301 5.346 18.3495 7.52703 19.5958L8.51931 17.8593C6.96143 16.9691 6 15.3123 6 13.5181H4ZM5.21216 4.82111C4.47679 5.13626 4 5.85934 4 6.6594H6L6 6.6594L5.21216 4.82111Z" fill="currentColor"/> <path d="M15 10L11 14L9 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>`;
+const base = new URL('.', document.currentScript.src).href;
+const v = (location.pathname + location.search).match(/\bv[1-4]\b/)?.[0] || 'v4'; // which design sent them here
+const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const input = (label, name, attrs, hint = '') => `<label class="f"><span>${label}</span><input name="${name}" ${attrs}>${hint && `<small>${hint}</small>`}</label>`;
+const chips = (label, name, all) => `<fieldset class="chips"><legend>${label}</legend>${all.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('')}</fieldset>`;
+const code = (label, n) => `<label class="f"><span>${label}</span><input class="otp" style="--n:${n}" name="code${n}" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{${n}}" maxlength="${n}" title="${n} digits" required></label>`;
+
+// The dashboard is a separate project. On the live site vercel.json shows it under /app; localhost has no such rule.
+const local = /^(localhost|127\.|$)/.test(location.hostname);
+const dash = path => local ? path.replace('/app/', 'https://eblearning.vercel.app/') : path;
+document.querySelectorAll('a[href^="/app/"]').forEach(a => a.href = dash(a.getAttribute('href')));
+const HOME = dash('/app/p6-06?flow=new');
+
+// demo person: the same one the dashboard greets
+const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', phone: '+91 98765 43210', code6: '739204', code4: '4816' };
+const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Com', pin: '571401', year: '1st year', gender: 'Woman' };
+
+const STEPS = {
+  about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Send email code', next: 'email', skip: ['I don’t have an email', 'phone'],
+    body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + input('Email', 'email', 'type="email" autocomplete="email" required') + input('Password', 'password', 'type="password" autocomplete="new-password" minlength="8" required', '8 or more letters and numbers') },
+  email: { part: 1, title: 'Check your email', sub: 'We sent a 6-digit code to <b data-v="email"></b>.', cta: 'Verify email', next: 'phone', back: 'about',
+    body: code('Code from email', 6) + '<p class="hint">Not in your inbox? Look in Spam.</p>' },
+  phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit code by SMS.', cta: 'Send code', next: 'sms', back: 'about',
+    body: input('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number" required') },
+  sms: { part: 2, title: 'Enter the code', sub: 'Sent to <b data-v="phone"></b>.', cta: 'Verify', next: 'id', back: 'phone', body: code('Code from SMS', 4) },
+  done: { part: 2, title: 'You’re in, <span data-v="first"></span>!', sub: 'Your account is ready. Tell us a little more and we’ll find what fits you.', cta: 'Finish my profile', skip: ['Go to my dashboard', HOME], go: `${base}index.html?v=${v}#profile`,
+    body: `<div class="yay">${im('check')}</div>` },
+  id: { part: 3, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'phone', skip: ['I don’t have it now, I’ll type instead', 'details'],
+    body: `<div class="drop">${im('file')}<b>Front side</b><span>College ID or marks memo</span><div><button type="button" class="btn">Take a photo</button><button type="button" class="btn line">Choose a file</button></div></div>
+      <ul class="tips"><li>${im('check')}Flat, dark surface, all 4 corners showing</li><li>${im('check')}No shadow or glare on the name</li><li>${im('shield')}Only your trainer and our team can see this</li></ul>` },
+  details: { part: 4, title: 'Check your details', sub: 'Fix anything that looks wrong.', cta: 'Go to my dashboard', go: HOME, back: 'id',
+    body: input('College', 'college', 'required') + `<div class="two">${input('Course or stream', 'course', 'required')}${input('Your pincode', 'pin', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 digits" required')}</div>` + chips('Year', 'year', ['1st year', '2nd year', '3rd year', 'Finished']) + chips('Gender', 'gender', ['Woman', 'Man', 'Other', 'Prefer not to say']) },
+};
+
+function signUp(form, popup) {
+  const parts = popup ? 2 : 4;
+  let at;
+  const keep = () => Object.assign(data, Object.fromEntries(new FormData(form)));
+  function show(id, first) {
+    if (popup && id === 'id') id = 'done'; // the popup stops at the account; the rest is on the full page
+    const s = STEPS[at = id];
+    form.innerHTML = `
+      <button type="button" class="back" aria-label="Back"${s.back ? '' : ' hidden'}>${im('arrow')}</button>
+      <div class="prog"><span>${id === 'done' ? 'All done' : `Step ${s.part} of ${parts}`}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>
+      <h2 tabindex="-1" id="reg-title">${s.title}</h2><p class="sub">${s.sub}</p>
+      ${s.body}
+      <button class="btn big">${s.cta}${im('arrow')}</button>
+      ${s.skip ? `<button type="button" class="skip">${s.skip[0]}</button>` : ''}
+      <p class="fine">${id === 'about' ? 'By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.<br>' : ''}Design preview: nothing you type is saved.</p>`;
+    data.first = data.name.trim().split(/\s+/)[0];
+    form.querySelectorAll('[data-v]').forEach(b => b.textContent = data[b.dataset.v]);
+    form.querySelectorAll('[name]').forEach(f => f.type === 'radio' ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
+    const go = form.querySelector('.btn.big'), drop = form.querySelector('.drop');
+    if (drop) {
+      go.disabled = true;
+      drop.addEventListener('click', e => { if (!e.target.closest('button')) return;
+        Object.assign(data, fromId); go.disabled = false;
+        drop.classList.add('ok'); drop.innerHTML = `${im('check')}<b>College ID added</b><span>We filled in your details from it.</span>`; go.focus() });
+    }
+    if (!first) form.querySelector('.f input, h2').focus({ preventScroll: true });
+  }
+  const move = to => STEPS[to] ? show(to) : location.href = to;
+  form.addEventListener('submit', e => { e.preventDefault(); keep(); const s = STEPS[at]; move(s.go || s.next) });
+  form.addEventListener('click', e => {
+    if (e.target.closest('.back')) { keep(); move(STEPS[at].back) }
+    if (e.target.closest('.skip')) { keep(); move(STEPS[at].skip[1]) }
+  });
+  show(!popup && location.hash === '#profile' ? 'id' : 'about', true);
+}
+
+const page = document.querySelector('form.reg');
+if (page) {
+  document.body.insertAdjacentHTML('afterbegin', SPRITE);
+  document.querySelectorAll('[data-home]').forEach(a => a.href = `../${v}/index.html`);
+  if (v < 'v3') { document.documentElement.style.setProperty('--sans', '"Source Sans 3",sans-serif'); document.documentElement.style.setProperty('--serif', '"Source Serif 4",serif') }
+  signUp(page);
+} else {
+  // Register links open the popup; phones, new tabs and no-JS get the full page
+  let box;
+  const isReg = a => a?.pathname.endsWith('/register/index.html');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!isReg(a)) return;
+    a.search = '?v=' + v;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || innerWidth <= 640) return;
+    e.preventDefault();
+    if (!box) {
+      const root = document.body.appendChild(document.createElement('div')).attachShadow({ mode: 'open' });
+      root.innerHTML = `<link rel="stylesheet" href="${base}register.css">${SPRITE}`;
+      box = root.appendChild(Object.assign(document.createElement('dialog'), { className: 'pop' }));
+      box.addEventListener('close', () => document.documentElement.style.overflow = '');
+      box.setAttribute('aria-labelledby', 'reg-title');
+      box.innerHTML = `<div class="side"><p>One sign-up.<br><em>Everything you need.</em></p><ul><li>${im('check')}Free to join</li><li>${im('check')}Your first test is free</li><li>${im('check')}Help until you’re ready to earn</li></ul></div>
+        <div class="main"><button class="x" aria-label="Close">${im('plus')}</button><form class="reg"></form><p class="have">Already have an account? <a href="${dash('/app/p6-08?flow=day4')}">Log in</a></p></div>`;
+      signUp(box.querySelector('form'), true);
+      box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) box.close() });
+    }
+    const open = () => { document.documentElement.style.overflow = 'hidden'; box.showModal() };
+    const css = box.getRootNode().querySelector('link');
+    if (css.sheet) open(); else css.onload = css.onerror = open; // never flash it unstyled
+  });
+}
+}

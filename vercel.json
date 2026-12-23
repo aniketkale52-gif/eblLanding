@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/app/:path*", "destination": "https://eblearning.vercel.app/:path*" },
+    { "source": "/_blob/:path*", "destination": "https://eblearning.vercel.app/_blob/:path*" }
+  ]
+}
