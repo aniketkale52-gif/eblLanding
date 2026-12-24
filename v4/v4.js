@@ -105,6 +105,22 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
   show();
 }
 
+/* Riya waves hello, then again after a 3 second rest. The still picture stays for reduced motion, or if her parts can't load */
+if (!still) {
+  const box = $('.hey-riya'), cv = box.lastElementChild, ctx = cv.getContext('2d'), riya = new RiyaMachine(), atlas = new Image();
+  let on = false, last = 0, rest = 2.6;
+  const draw = now => {
+    if (!on) return;
+    const dt = Math.min(Math.max(now - last, 0) / 1000, .1); last = now;
+    if (riya.state === 'idle' && (rest += dt) >= 3) { rest = 0; riya.fire('wave') }
+    const { pose, overlay } = riya.advance(dt), px = Math.round(box.clientWidth * Math.min(devicePixelRatio, 2));
+    if (cv.width !== px) cv.width = cv.height = px;
+    drawRiya(ctx, atlas, RIYA_ATLAS, pose, px, overlay); box.classList.add('on'); requestAnimationFrame(draw);
+  };
+  atlas.onload = () => new IntersectionObserver(([e]) => { if (e.isIntersecting === on) return; on = e.isIntersecting; last = performance.now(); if (on) requestAnimationFrame(draw) }).observe(box);
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { atlas.src = '../shared/assets/riya_atlas.webp'; io.disconnect() } }, { rootMargin: '600px' }).observe(box);
+}
+
 /* entrance */
 if (!still) {
   gsap.from('.msg > *', { y: 28, opacity: 0, stagger: .1, clearProps: 'all' });
@@ -114,6 +130,7 @@ if (!still) {
   gsap.from('.trust h2, .belt, .nums', { y: 40, opacity: 0, stagger: .12, clearProps: 'all', scrollTrigger: { trigger: '.trust', start: 'top 78%', once: true } });
   gsap.from('.how h2, .lead, .ctl, .box', { y: 40, opacity: 0, stagger: .1, clearProps: 'all', scrollTrigger: { trigger: '.how', start: 'top 72%', once: true } });
   gsap.from('.sto li', { y: 60, rotation: 10, opacity: 0, stagger: .12, duration: .8, ease: 'back.out(1.4)', clearProps: 'all', scrollTrigger: { trigger: '.sto ul', start: 'top 80%', once: true } });
+  gsap.from('.hey-say', { scale: .6, opacity: 0, duration: .6, ease: 'back.out(1.7)', clearProps: 'all', scrollTrigger: { trigger: '.hey', start: 'top 70%', once: true } });
   $$('.nums dd').forEach(d => { const end = +d.dataset.n, unit = d.textContent.replace(/[\d.]+/, ''), n = { v: 0 }, dec = end % 1 ? 1 : 0;
     gsap.to(n, { v: end, duration: 1.6, scrollTrigger: { trigger: '.nums', start: 'top 88%', once: true }, onUpdate: () => d.textContent = n.v.toFixed(dec) + unit }) });
 }
