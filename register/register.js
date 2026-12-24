@@ -42,7 +42,7 @@ const STEPS = {
       <fieldset class="opts"><legend>Your choice</legend>${opt('record', 'Record my speaking practice', 'So you and your trainer can hear your progress')}${opt('alerts', 'Job alerts on SMS and WhatsApp', 'New jobs that fit you')}</fieldset>
       <p class="hint">Under 18? A parent or guardian needs to agree too. <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Read the full notice</a></p>` },
   id: { part: 4, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'consent', skip: ['I don’t have it now, I’ll type instead', 'details'],
-    body: `<div class="drop">${im('file')}<b>Front side</b><span>College ID or marks memo</span><div><button type="button" class="btn">Take a photo</button><button type="button" class="btn line">Choose a file</button></div></div>
+    body: `<div class="drop">${im('file')}<b>Front side</b><span>College ID or marks memo</span><div><button type="button" class="btn">Choose a file</button></div></div>
       <ul class="tips"><li>${im('check')}Flat, dark surface, all 4 corners showing</li><li>${im('check')}No shadow or glare on the name</li><li>${im('shield')}Only your trainer and our team can see this</li></ul>` },
   details: { part: 5, title: 'Check your details', sub: 'Fix anything that looks wrong.', cta: 'Go to my dashboard', go: HOME, back: 'id',
     body: input('College', 'college', 'required') + `<div class="two">${input('Course or stream', 'course', 'required')}${input('Your pincode', 'pin', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 digits" required')}</div>` + chips('Year', 'year', ['1st year', '2nd year', '3rd year', 'Finished']) + chips('Gender', 'gender', ['Woman', 'Man', 'Other', 'Prefer not to say']) },
@@ -63,8 +63,7 @@ function signUp(form, start) {
     swap.style.visibility = id === 'staff' ? 'hidden' : ''; // staff don't register
     if (page) document.title = `${s.part ? 'Register' : 'Log in'} · EduBridge Learning`;
     form.innerHTML = `
-      <button type="button" class="back" aria-label="Back"${s.back ? '' : ' hidden'}>${im('arrow')}</button>
-      ${s.part ? `<div class="prog"><span>Step ${s.part} of ${parts}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div>` : `<div class="tabs" role="group" aria-label="Who is logging in">${[['login', 'Learner login'], ['staff', 'Staff login']].map(([to, who]) => `<button type="button" data-to="${to}" aria-pressed="${to === id}">${who}</button>`).join('')}</div>`}
+      ${s.part ? `<div class="bar"><button type="button" class="back" aria-label="Back"${s.back ? '' : ' hidden'}>${im('arrow')}</button><div class="prog"><span>Step ${s.part} of ${parts}</span><div>${Array.from({ length: parts }, (_, i) => `<i${i < s.part ? ' class="on"' : ''}></i>`).join('')}</div></div></div>` : `<div class="tabs" role="group" aria-label="Who is logging in">${[['login', 'Learner login'], ['staff', 'Staff login']].map(([to, who]) => `<button type="button" data-to="${to}" aria-pressed="${to === id}">${who}</button>`).join('')}</div>`}
       <h2 tabindex="-1" id="reg-title">${s.title}</h2><p class="sub">${s.sub}</p>
       ${s.body}
       <button class="btn big">${s.cta}${im('arrow')}</button>
@@ -143,7 +142,7 @@ if (page) {
   document.querySelectorAll('[data-home]').forEach(a => a.href = `../${v}/index.html`);
   if (v < 'v3') { document.documentElement.style.setProperty('--sans', '"Source Sans 3",sans-serif'); document.documentElement.style.setProperty('--serif', '"Source Serif 4",serif') }
   // X quits from any step: back to the page they came from, or (as a plain link) the site's home if they came straight here
-  document.querySelector('.top .x').addEventListener('click', e => { if (document.referrer.startsWith(location.origin + '/')) { e.preventDefault(); history.go(-1 - history.state.n) } });
+  document.querySelector('.fill>.x').addEventListener('click', e => { if (document.referrer.startsWith(location.origin + '/')) { e.preventDefault(); history.go(-1 - history.state.n) } });
   signUp(page, location.hash === '#login' ? 'login' : 'about');
 } else {
   // Register and Log in (#login) links open the popup; phones, new tabs and no-JS get the full page
