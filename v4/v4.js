@@ -46,37 +46,34 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
   show(0);
 }
 
-/* courses: facts come from shared/courses.js. Each picture is one object from that job: still at first, it plays on hover */
+/* courses: facts come from shared/courses.js. Each banner: name, a few words, Riya in a pose, then icons (the first is the badge, the rest are faded) */
 {
   const SETS = { biz: ['banking', 'tally', 'customer', 'supply', 'research', 'crime'], tech: ['java', 'testing', 'desk', 'automation', 'aws', 'genai'], free: ['excel', 'interview', 'marketing', 'cis', 'cyber', 'powerpoint'] };
   const ic = n => `<svg class="im"><use href="#i-${n}"/></svg>`;
-  // --i is the turn each part waits for. show: fades in, type: writes itself, turn: a becomes b
-  const show = (i, h, c = '') => `<span class="p-in ${c}" style="--i:${i}">${h}</span>`, ghost = (i, h) => `<span class="gh">${type(i, h)}</span>`, type = (i, h) => `<span class="p-ty" style="--i:${i}">${h}</span>`, turn = (i, a, b, c = '') => `<span class="p-sw ${c}" style="--i:${i}"><span>${a}</span><span>${b}</span></span>`;
-  const row = (a, b, c = '') => `<span class="p-row ${c}"><span>${a}</span>${b}</span>`, bar = (i, a, b, c = '') => `<span class="p-bar ${c}" style="--i:${i};--a:${a};--b:${b}"></span>`;
-  const top = t => `<span class="p-top"><i></i><i></i><i></i>${t}</span>`;
   const ART = {
-    java: `<span class="p dark">${top('Hello.java')}<span>public class Hello {<b class="cur"></b></span>${type(0, '&nbsp; String say = "Hi!";')}${type(3, '}')}${show(5, '▶ Build successful', 'ok')}</span>`,
-    testing: `<span class="p">${row('<b>Test run</b>', turn(5, 'Ready', '3 passed', 'tag'))}${['Log in', 'Search', 'Pay'].map((t, i) => `<span class="p-chk"><i>${show(i + 1, ic('check'))}</i>${t}</span>`).join('')}</span>`,
-    desk: `<span class="p">${row('<b>Ticket 204</b>', turn(5, 'Open', 'Solved', 'tag'))}<span>“My Wi-Fi is not working.”</span>${show(1, 'Let’s restart the router.', 'me')}${show(3, 'It works now!', 'them')}</span>`,
-    automation: `<span class="p"><b>Every morning at 9</b><span class="p-flow"><i class="ball"></i>${['file', 'bolt', 'chat'].map((n, i) => `<span class="node" style="--i:${i * 2}">${ic(n)}</span>`).join('')}</span>${row('Report', turn(5, 'Waiting', 'Sent by itself', 'tag'))}</span>`,
-    aws: `<span class="p sky">${ic('cloud')}<span class="p-up">${[0, 1, 2].map(i => `<i style="--i:${i}">${ic('file')}</i>`).join('')}</span>${row('Your app', turn(5, 'Uploading', 'Online', 'tag'))}</span>`,
-    genai: `<span class="p"><span class="p-ask">Write a thank-you note<i>${ic('bolt')}</i></span>${ghost(1, 'Dear Ma’am, thank you for')}${ghost(3, 'your time today. I enjoyed')}${ghost(5, 'learning about the team.')}</span>`,
-    banking: `<span class="p">${row(`<span class="p-ic">${ic('card')}</span>`, '<span>Savings account</span>')}<span class="p-big">${turn(3, '₹12,400', '₹14,900')}</span>${show(1, row('Money received', '<b>+ ₹2,500</b>'), 'note')}</span>`,
-    tally: `<span class="p"><b>Invoice 27</b>${row('Two chairs', '<span>₹1,000</span>')}${row('GST 18%', turn(1, '…', '₹180'))}${row('<b>Total</b>', turn(3, '…', '<b>₹1,180</b>'), 'sum')}</span>`,
-    customer: `<span class="p"><span class="them">Where is my order?</span>${show(1, 'Let me check for you.', 'me')}${show(3, 'It reaches you today!', 'me')}${show(5, `Thank you ${ic('heart')}`, 'them')}</span>`,
-    supply: `<span class="p"><b>Order 118</b><span class="p-way"><i class="p-go">${ic('box')}</i>${ic('pin')}</span>${row('Mumbai to Pune', turn(5, 'Packed', 'Delivered', 'tag'))}</span>`,
-    research: `<span class="p"><b>Tea or coffee?</b>${row('Tea', turn(2, '?', '64%'))}${bar(0, .12, .64)}${row('Coffee', turn(2, '?', '36%'))}${bar(1, .12, .36, 'g')}</span>`,
-    crime: `<span class="p"><i class="scan"></i>${row('₹800', '<span>Groceries</span>')}${row('₹1,200', '<span>Phone bill</span>')}${row('₹9,00,000', turn(3, 'Unknown', 'Check this', 'tag'), 'odd')}${row('₹450', '<span>Bus pass</span>')}</span>`,
-    excel: `<span class="p"><span class="p-fx"><i>fx</i>${type(0, '=SUM(B1:B3)')}</span><span class="p-grid">${['Rent', '30', 'Food', '33', 'Bus', '47'].map(t => `<span>${t}</span>`).join('')}<span><b>Total</b></span><span class="hit">${turn(3, '&nbsp;', '<b>110</b>')}</span></span></span>`,
-    interview: `<span class="p"><b>“Tell me about yourself.”</b>${['Say who you are', 'Share one thing you did', 'Say why this job'].map((t, i) => `<span class="p-chk"><i>${show(i * 2 + 1, ic('check'))}</i>${t}</span>`).join('')}</span>`,
-    marketing: `<span class="p"><span class="p-ask"><span class="p-ph">Search</span>${type(0, 'cake shop near me')}<i>${ic('trend')}</i></span><span class="p-rank"><span>City Bakes</span><span>Sweet Corner</span><span class="mine">Your shop</span></span></span>`,
-    cis: `<span class="p talk"><span class="p-mic">${ic('mic')}</span><span class="wv">${'<i></i>'.repeat(9)}</span><span class="p-say">${['Hello', 'everyone,', 'I’m', 'happy', 'to', 'be', 'here.'].map((t, i) => `<span class="word" style="--i:${i * .8}">${t}</span>`).join(' ')}</span></span>`,
-    cyber: `<span class="p">${row('<b>New password</b>', `<span class="p-ic">${ic('shield')}</span>`)}<span class="p-ask"><span class="p-pw">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<i class="${i > 3 ? 'p-in' : ''}" style="--i:${(i - 3) * .5}"></i>`).join('')}</span></span>${bar(1, .25, 1)}${row('Strength', turn(4, 'Weak', 'Strong', 'tag'))}</span>`,
-    powerpoint: `<span class="p slide"><b>My first presentation</b><span class="p-sl"><span>${ghost(1, '• Who we are')}${ghost(2, '• What we do')}${ghost(3, '• What comes next')}</span><span class="p-col">${[.45, .7, 1].map((h, i) => `<i style="--h:${h};--i:${i + 3}"></i>`).join('')}</span></span></span>`,
+    banking: ['Banking', 'at the branch', 'point', 'card', 'case', 'check', 'trend'],
+    tally: ['Tally', 'with GST', 'read', 'file', 'card', 'check', 'trend'],
+    customer: ['Customer Operations', 'by phone and chat', 'wave', 'head', 'chat', 'heart', 'mic'],
+    supply: ['Supply Chain', 'order to door', 'point', 'box', 'pin', 'check', 'file'],
+    research: ['Market Research', 'ask and find out', 'think', 'trend', 'chat', 'file', 'pin'],
+    crime: ['Financial Crime', 'spot the fraud', 'read', 'shield', 'card', 'file', 'check'],
+    java: ['Java Full Stack', 'build a web app', 'point', 'file', 'cloud', 'bolt', 'check'],
+    testing: ['Software Testing', 'with Playwright', 'read', 'check', 'file', 'bolt', 'shield'],
+    desk: ['Service Desk', 'fix it for them', 'wave', 'head', 'chat', 'check', 'bolt'],
+    automation: ['Intelligent Automation', 'with bots and AI', 'happy', 'bolt', 'file', 'chat', 'trend'],
+    aws: ['AWS Cloud', 'exam included', 'point', 'cloud', 'shield', 'bolt', 'file'],
+    genai: ['Generative AI', 'for college and work', 'think', 'bolt', 'chat', 'file', 'cloud'],
+    excel: ['Excel', 'with formulas', 'read', 'trend', 'file', 'check', 'card'],
+    interview: ['Interview Skills', 'round by round', 'wave', 'mic', 'chat', 'case', 'check'],
+    marketing: ['Digital Marketing', 'on Google and social', 'happy', 'trend', 'heart', 'chat', 'pin'],
+    cis: ['Capgemini CIS', 'speak with confidence', 'happy', 'mic', 'heart', 'chat', 'case'],
+    cyber: ['Cyber Security', 'stay safe online', 'think', 'shield', 'cloud', 'check', 'card'],
+    powerpoint: ['PowerPoint', 'slides people follow', 'read', 'file', 'trend', 'check', 'bolt'],
   };
-  console.assert(Object.values(SETS).flat().length === COURSES.length && COURSES.every(c => ART[c.id]), 'every course is shown once, with its own picture');
+  const banner = ([name, note, pose, badge, ...faded]) => `${faded.map(ic).join('')}<span class="ban"><b>${name}</b><i>${note}</i></span><img src="img/riya/${pose}.webp" alt="" width="512" height="380" loading="lazy"><span class="bdg">${ic(badge)}</span>`;
+  console.assert(Object.values(SETS).flat().length === COURSES.length && COURSES.every(c => ART[c.id]), 'every course is shown once, with its own banner');
   const cards = $('#cards'), picks = $$('.pick button');
-  const card = id => { const c = COURSES.find(x => x.id === id); return `<li><a href="../register/index.html"><span class="pic" aria-hidden="true">${ART[id]}</span><h3>${c.name}</h3><p>${c.line}</p><span class="facts"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register<svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li>` };
+  const card = id => { const c = COURSES.find(x => x.id === id); return `<li><a href="../register/index.html"><span class="pic" aria-hidden="true">${banner(ART[id])}</span><h3>${c.name}</h3><p>${c.line}</p><span class="facts"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register<svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li>` };
   // no hover on touch screens, so there a card plays once it is fully in view
   const touch = !matchMedia('(hover:hover)').matches && new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .85 });
   const all = $('.all .more');
