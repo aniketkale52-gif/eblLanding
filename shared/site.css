@@ -263,13 +263,10 @@ section[id]{scroll-margin-top:-10px}h2,h3,.cap{text-wrap:balance}#services{scrol
 /* course finder + learner stories */
 #courses{padding-top:0}#courses .two{align-items:start}
 .crs{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.cr1{display:grid;grid-template-columns:76px 1fr auto;gap:22px;align-items:center;min-height:138px;padding:22px 30px 22px 24px;border-radius:44px;background:var(--v1)}
+.cr1{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;align-items:center;padding:12px 24px 12px 12px;border-radius:34px;background:var(--v1)}
 li:nth-child(2)>.cr1{background:var(--g1)}li:nth-child(3)>.cr1{background:#F1F5D9}
-.cr1 .lg{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--v6);color:#fff;--tint:#fff}
-li:nth-child(2)>.cr1 .lg{background:var(--g3);color:var(--navy);--tint:#fff}li:nth-child(3)>.cr1 .lg{background:var(--lime);color:var(--navy);--tint:var(--navy)}
-.cr1 .lg .im{width:34px;height:34px;overflow:visible}
-.cr1 h3{font-size:24px;line-height:1.12}.cr1 p{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--ink6)}
-.cr1 .tag{display:flex;gap:7px;align-items:center;white-space:nowrap}.cr1 .tag .im{width:18px;height:18px;color:var(--v6)}
+.cr1 .cb{height:156px}.cr1 h3{font-size:24px;line-height:1.12}.cr1 p{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--ink6)}
+.cr1 .tag{display:flex;width:max-content;margin-top:12px;gap:7px;align-items:center;white-space:nowrap}.cr1 .tag .im{width:18px;height:18px;color:var(--v6)}
 #deg{margin-bottom:22px}#courses .note{font-size:16px;line-height:1.5;color:var(--ink6);max-width:460px;min-height:3em;margin:0 0 26px}#courses .txt{text-wrap:pretty}
 /* V1 stories: one wide card at a time */
 .st-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:28px}.st-top .head{margin:0}
@@ -279,8 +276,8 @@ li:nth-child(2)>.cr1 .lg{background:var(--g3);color:var(--navy);--tint:#fff}li:n
 .st-side{margin:0;padding:40px;background:var(--v1);display:flex;flex-direction:column;justify-content:center}.st-side b{font:600 46px/1.1 var(--serif);color:var(--v6)}.st-side img{width:170px;height:auto}.st-q .st-side{background:var(--g1)}
 .st-row blockquote{margin:0 0 24px;font:500 30px/1.34 var(--serif);color:var(--navy);text-wrap:pretty}.st-row figcaption{font-size:16px}.st-row figcaption b{display:block;color:var(--navy)}
 #stories{padding-top:0}#stories .note{margin-block:0;color:var(--ink6);font-size:16px}
-@media (max-width:1060px){.cr1{grid-template-columns:60px 1fr;column-gap:18px;border-radius:36px}.cr1 .lg{width:60px;height:60px}.cr1 .lg .im{width:28px;height:28px}.cr1 .lg{grid-row:1/3}.cr1 .tag{grid-column:2;justify-self:start}.st-row>li{grid-template-columns:220px minmax(0,1fr)}.st-row li>:last-child{padding:36px}.st-side{padding:28px}.st-side b{font-size:38px}.st-row blockquote{font-size:23px}}
-@media (max-width:640px){.cr1{padding:20px 22px 20px 18px;border-radius:32px}.cr1 h3{font-size:22px}.st-nav{display:none}.st-row{--in:16px;gap:14px}.st-row>li{flex-basis:88%;grid-template-columns:1fr;grid-template-rows:auto 1fr;border-radius:32px;font-size:17px}.st-side{padding:24px;min-height:118px}.st-side b{font-size:34px}.st-side img{width:128px}.st-row li>:last-child{padding:24px;align-self:start}.st-row blockquote{font-size:20px}}
+@media (max-width:1060px){.cr1{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px}.st-row>li{grid-template-columns:220px minmax(0,1fr)}.st-row li>:last-child{padding:36px}.st-side{padding:28px}.st-side b{font-size:38px}.st-row blockquote{font-size:23px}}
+@media (max-width:640px){.cr1{grid-template-columns:1fr;gap:16px;padding:10px 10px 20px;border-radius:32px}.cr1>div{padding:0 12px}.cr1 .cb{height:180px}.cr1 h3{font-size:22px}.st-nav{display:none}.st-row{--in:16px;gap:14px}.st-row>li{flex-basis:88%;grid-template-columns:1fr;grid-template-rows:auto 1fr;border-radius:32px;font-size:17px}.st-side{padding:24px;min-height:118px}.st-side b{font-size:34px}.st-side img{width:128px}.st-row li>:last-child{padding:24px;align-self:start}.st-row blockquote{font-size:20px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }

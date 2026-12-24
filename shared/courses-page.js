@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger); gsap.defaults({ ease: 'power3.out', duration
 if (still) gsap.globalTimeline.timeScale(1000);
 const rise = (els, o = {}) => gsap.fromTo(els, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .06, clearProps: 'transform', overwrite: true, ...o });
 const place = c => c.online ? 'Online, on your own time' : 'At an academy and online';
-const card = c => `<li><a class="cc ${c.topic}" href="#${c.id}"><span class="art">${scene(c.icon)}<span class="lg">${icon(c.icon)}</span><span class="tag">${TOPICS[c.topic]}</span></span>
+const card = (c, i) => `<li><a class="cc" href="#${c.id}">${banner(c, i)}
   <h3>${c.name}</h3><p>${c.line}</p><span class="meta"><span>${icon('clock')}${c.hours} hours</span><b>${feeText(c)}</b></span></a></li>`;
 
 /* ---------- list ---------- */

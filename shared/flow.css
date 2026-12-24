@@ -153,7 +153,6 @@ main:has(#numbers)>section:not(.hv,.zh,.foot,.zfoot){padding:0 0 104px}main>#num
 .scn .dots{display:flex;gap:.5em}.scn .dots i{width:.8em;height:.8em;border-radius:50%;background:var(--v2)}.scn .in{padding-left:1.6em}.scn.s-code{gap:.75em}
 .scn .bb{align-self:flex-start;padding:.7em 1.1em;border-radius:1.3em 1.3em 1.3em .4em;background:var(--v1);white-space:nowrap}.scn .me{align-self:flex-end;border-radius:1.3em 1.3em .4em;background:var(--v6);color:#fff}
 .scn .ch{display:flex;align-items:flex-end;gap:.9em;height:100%;min-height:7em}.scn .ch i{flex:1;height:var(--h);border-radius:.6em .6em .2em .2em;background:var(--v2)}.scn .ch i:last-child{background:var(--v6)}.scn .ch i:nth-child(4){background:var(--v3)}
-.art .scn{position:absolute;right:18px;bottom:-12px;width:min(196px,56%);height:112px;rotate:-4deg;transition:translate .42s var(--spring),rotate .42s var(--spring)}.cc:hover .scn{translate:0 -10px;rotate:0deg}
 .big{display:flex;align-items:center;justify-content:center;gap:28px}.big .scn{width:230px;height:150px;font-size:13px;rotate:-3deg}
 
 /* scholarship: Riya celebrates */

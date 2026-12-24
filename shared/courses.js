@@ -90,3 +90,28 @@ const SCENES = {
 };
 const SCENE_FOR = { card: 'ledger', calc: 'sheet', file: 'sheet', shield: 'check', check: 'check', box: 'check', cloud: 'code', code: 'code', bolt: 'code', head: 'talk', chat: 'talk', heart: 'talk', mic: 'talk', pie: 'chart', trend: 'chart' };
 const scene = k => { const n = SCENE_FOR[k] || k; return `<span class="scn s-${n}" aria-hidden="true">${SCENES[n].replace(/<(\/?)(p|div)\b/g, '<$1span')}</span>` };
+
+// The course banner every version shares (styles in banner.css): name, a few words, Riya in a pose, then three faded icons
+const ART = {
+  banking: ['Banking', 'at the branch', 'point', 'case', 'check', 'trend'],
+  tally: ['Tally', 'with GST', 'read', 'card', 'check', 'trend'],
+  customer: ['Customer Operations', 'by phone and chat', 'wave', 'chat', 'heart', 'mic'],
+  supply: ['Supply Chain', 'order to door', 'point', 'pin', 'check', 'file'],
+  research: ['Market Research', 'ask and find out', 'think', 'chat', 'file', 'pin'],
+  crime: ['Financial Crime', 'spot the fraud', 'read', 'card', 'file', 'check'],
+  java: ['Java Full Stack', 'build a web app', 'point', 'cloud', 'bolt', 'check'],
+  testing: ['Software Testing', 'with Playwright', 'read', 'file', 'bolt', 'shield'],
+  desk: ['Service Desk', 'fix it for them', 'wave', 'chat', 'check', 'bolt'],
+  automation: ['Intelligent Automation', 'with bots and AI', 'happy', 'file', 'chat', 'trend'],
+  aws: ['AWS Cloud', 'exam included', 'point', 'shield', 'bolt', 'file'],
+  genai: ['Generative AI', 'for college and work', 'think', 'chat', 'file', 'cloud'],
+  excel: ['Excel', 'with formulas', 'read', 'file', 'check', 'card'],
+  interview: ['Interview Skills', 'round by round', 'wave', 'chat', 'case', 'check'],
+  marketing: ['Digital Marketing', 'on Google and social', 'happy', 'heart', 'chat', 'pin'],
+  cis: ['Capgemini CIS', 'speak with confidence', 'happy', 'heart', 'chat', 'case'],
+  cyber: ['Cyber Security', 'stay safe online', 'think', 'cloud', 'check', 'card'],
+  powerpoint: ['PowerPoint', 'slides people follow', 'read', 'trend', 'check', 'bolt'],
+};
+const banner = (c, i = 0) => { const [name, note, pose, ...faded] = ART[c.id]; // i = place in the list, so neighbours differ in colour
+  return `<span class="cb ${['', 'gold', 'lime', 'lime', '', 'gold'][i % 6]}" aria-hidden="true">${faded.map(n => `<svg class="im"><use href="#i-${n}"/></svg>`).join('')}<span class="cb-t"><b>${name}</b><i>${note}</i></span><img src="../shared/assets/riya/${pose}.webp" alt="" width="512" height="380" loading="lazy"></span>` };
+console.assert(COURSES.every(c => ART[c.id]), 'every course has a banner');

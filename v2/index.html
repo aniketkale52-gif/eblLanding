@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="../shared/courses.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="../shared/flow.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@600&display=swap">
+<link rel="stylesheet" href="../shared/banner.css">
 <link rel="stylesheet" href="../shared/centres.css">
 </head>
 <body>
@@ -244,7 +246,7 @@ $('#tabs').innerHTML=[['','All'],...Object.entries(TOPICS)].map(([k,t])=>`<butto
 // "All" takes one course from each topic in turn, so the row starts with a mix
 const nth=c=>COURSES.filter(x=>x.topic===c.topic).indexOf(c),MIX=[...COURSES].sort((a,b)=>nth(a)-nth(b));
 const ends=()=>{$('#prev').disabled=row.scrollLeft<8;$('#next').disabled=row.scrollLeft+row.clientWidth>row.scrollWidth-8};
-function draw(k,move=true){row.innerHTML=(k?COURSES.filter(c=>c.topic===k):MIX).map(c=>`<li><a class="cc ${c.topic}" href="courses.html#${c.id}"><span class="art">${scene(c.icon)}<span class="lg">${icon(c.icon)}</span><span class="tag">${TOPICS[c.topic]}</span></span><h3>${c.name}</h3><p>${c.line}</p><span class="meta"><span>${icon('clock')}${c.hours} hours</span><b>${feeText(c)}</b></span></a></li>`).join('');
+function draw(k,move=true){row.innerHTML=(k?COURSES.filter(c=>c.topic===k):MIX).map((c,i)=>`<li><a class="cc" href="courses.html#${c.id}">${banner(c,i)}<h3>${c.name}</h3><p>${c.line}</p><span class="meta"><span>${icon('clock')}${c.hours} hours</span><b>${feeText(c)}</b></span></a></li>`).join('');
   row.scrollLeft=0;ends();if(move)gsap.fromTo('#row li',{x:70,opacity:0},{x:0,opacity:1,stagger:.06,clearProps:'transform'})}
 draw('',false);
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.c');if(!b)return;press($$('#tabs .c'),b);draw(b.dataset.k)});

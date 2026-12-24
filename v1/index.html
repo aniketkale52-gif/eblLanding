@@ -8,6 +8,8 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../shared/site.css">
 <link rel="stylesheet" href="../shared/flow.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@600&display=swap">
+<link rel="stylesheet" href="../shared/banner.css">
 <link rel="stylesheet" href="../shared/centres.css">
 </head>
 <body>
@@ -259,7 +261,7 @@ const PICKS={com:[GRAD,'banking','tally','crime'],eng:[GRAD,'java','testing','aw
   non:['These are free and online. Anyone can start today.','excel','interview','powerpoint']};
 const icon=n=>`<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function courses(d,first){const [note,...ids]=PICKS[d];$('#degn').textContent=note;
-  $('#crs').innerHTML=ids.map(id=>COURSES.find(c=>c.id===id)).map(c=>`<li><a class="cr1" href="courses.html#${c.id}"><span class="lg">${icon(c.icon)}</span><div><h3>${c.name}</h3><p>${c.jobs?c.jobs.join(', '):c.line}</p></div><span class="tag">${icon('clock')}${c.hours} hours</span></a></li>`).join('');
+  $('#crs').innerHTML=ids.map(id=>COURSES.find(c=>c.id===id)).map((c,i)=>`<li><a class="cr1" href="courses.html#${c.id}">${banner(c,i)}<div><h3>${c.name}</h3><p>${c.jobs?c.jobs.join(', '):c.line}</p><span class="tag">${icon('clock')}${c.hours} hours</span></div></a></li>`).join('');
   if(!first)gsap.fromTo('.cr1',{x:44,opacity:0},{x:0,opacity:1,duration:.75,stagger:.08,clearProps:'transform'})}
 courses('com',true);
 $('#deg').addEventListener('click',e=>{const b=e.target.closest('.c');if(!b||b.getAttribute('aria-pressed')==='true')return;press($$('#deg .c'),b);courses(b.dataset.d)});

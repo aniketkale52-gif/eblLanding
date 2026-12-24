@@ -1,0 +1,10 @@
+/* Course banner, the same in every version (built by banner() in courses.js). --o is 0 at rest and 1 while the card is hovered or in view on a phone */
+.cb{--o:0;--n:#F0C46A;--e:cubic-bezier(.2,0,0,1);--s:var(--spring,var(--e));display:block;flex:none;position:relative;container-type:inline-size;height:212px;border-radius:22px;overflow:hidden;background:linear-gradient(115deg,#4A3599,#7860CF);color:#fff;text-align:left}
+.cb.gold{--n:#4E38A3;background:linear-gradient(115deg,#EDBB58,#F5D083);color:#293353}.cb.lime{--n:#4E38A3;background:linear-gradient(115deg,#BDD13F,#D3E36C);color:#293353}
+:is(a,button):is(:hover,:focus-visible,.play)>.cb{--o:1}
+.cb::before{content:"";position:absolute;right:-44px;bottom:-64px;width:min(218px,63cqw);height:min(212px,61cqw);border-radius:58% 42% 38% 62%/52% 60% 40% 48%;background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 80%);rotate:calc(var(--o)*14deg);transition:rotate .8s var(--e)}
+.cb>img{position:absolute;right:-34px;bottom:0;width:min(214px,61cqw);max-width:none;height:auto;transform-origin:50% 100%;translate:calc(var(--o)*-12px) calc(8px - var(--o)*8px);scale:calc(1 + var(--o)*.14);transition:translate .5s var(--s),scale .5s var(--s)}
+.cb-t{position:absolute;z-index:1;left:min(20px,5.6cqw);top:50%;width:min-content;translate:0 -50%}.cb-t b{display:block;font:600 clamp(16px,6.6cqw,23px)/1.15 Poppins,sans-serif;letter-spacing:-.02em;color:inherit}.cb-t i{display:block;width:max-content;max-width:min(118px,34cqw);margin-top:8px;font:600 clamp(17px,6.3cqw,22px)/1 Caveat,cursive;color:var(--n);rotate:-3deg}
+.cb>.im{position:absolute;width:26px;height:26px;opacity:.32;color:inherit}.cb>.im:nth-child(1){left:20px;top:18px;rotate:-10deg}.cb>.im:nth-child(2){left:112px;bottom:16px;rotate:12deg}.cb>.im:nth-child(3){left:128px;top:20px;rotate:8deg}
+@container (max-width:250px){.cb>.im{display:none}.cb>img{right:-22px}.cb::before{right:-26px;bottom:-34px}}
+@media (prefers-reduced-motion:reduce){.cb::before,.cb>img{transition:none}}
