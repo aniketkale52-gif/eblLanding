@@ -7,8 +7,7 @@
 .x-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
 .x-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.x-cards.x4{grid-template-columns:repeat(4,1fr)}
 .x-card{padding:28px;border-radius:36px;background:#fff;box-shadow:var(--sh)}.x-card h3{font-size:26px;line-height:1.12;margin-bottom:8px}.x-card p{margin:0;color:var(--ink6);font-size:18px;line-height:1.45}
-.x-mods{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none;counter-reset:m}.x-mods li{counter-increment:m;padding:6px 14px;border-radius:999px;background:var(--v1);color:var(--v6);font-weight:700;font-size:15px}.x-mods li::before{content:counter(m) ". "}
-#programmes{padding-top:0;scroll-margin-top:110px}#programmes h2{font-size:clamp(30px,3.4vw,48px);line-height:1.1;margin:0 0 8px}#programmes h2+p{margin:0 0 32px;font-size:20px;color:var(--ink6)}
+
 .x-band{padding:56px;border-radius:56px;background:linear-gradient(110deg,var(--g2),#F6DCEC 60%,var(--v2));display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
 .x-band h2{font-size:clamp(34px,4vw,56px);line-height:1.05;margin:18px 0 14px}.x-band p{font-size:20px;margin:0 0 26px}
 .x-two{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center}
@@ -27,7 +26,7 @@
 .x-logo{display:grid;place-items:center;height:104px;padding:0 20px;border-radius:24px;background:#fff;box-shadow:var(--sh)}.x-logo img{max-height:44px;max-width:100%;width:auto}
 .x-faces figure,.x-aw figure{margin:0}.x-row>.x-faces{grid-template-columns:repeat(6,1fr)}.x-face img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px}.x-face figcaption{margin-top:12px;font-size:16px;line-height:1.35}.x-face b{display:block;color:var(--navy);font-size:18px}
 .x-row>.x-inv,.x-row>.x-aw{display:flex;flex-wrap:wrap;gap:20px}.x-inv img{height:104px;width:auto;padding:12px;background:#fff;border-radius:20px;box-shadow:var(--sh)}.x-aw img{height:160px;width:auto;border-radius:20px;margin-bottom:10px}.x-aw figcaption{font-weight:600;font-size:16px;line-height:1.35}
-ul.x-mods li::before{content:none}
+
 @media (max-width:940px){.x-cards.x4,.x-tl{grid-template-columns:1fr 1fr}.x-cards,.x-band,.x-two{grid-template-columns:1fr}.x-two,.x-band{gap:32px}.x-logos{grid-template-columns:repeat(3,1fr)}.x-nums{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.x-sm{padding:52px 0}.x-logos{grid-template-columns:1fr 1fr}.x-band{padding:32px 22px;border-radius:40px}.x-card{padding:22px;border-radius:30px}.x-cards.x4{grid-template-columns:1fr}.x-toast{bottom:150px;border-radius:24px}}
 @media (max-width:940px){.x-ceo{height:340px}.x-row>.x-faces{grid-template-columns:repeat(3,1fr)}}
@@ -36,20 +35,20 @@ ul.x-mods li::before{content:none}
 /* Calm type scale for every page. This file loads last, so these sizes win over site.css, courses.css and v2.css. */
 .hv h1,.zh h1{font-size:clamp(38px,4.4vw,60px);line-height:1.08;letter-spacing:-.022em}.hv h1{margin:20px 0 26px}.zh h1{max-width:760px}
 .hv.sub h1{font-size:clamp(34px,3.7vw,50px);line-height:1.1;margin:18px 0 22px}
-h2,.head h2,.x-sm h2,#programmes h2,.x-band h2,.x-two h2,.x-h h2,.zbox h2{font-size:clamp(27px,2.8vw,38px);line-height:1.16;letter-spacing:-.018em}
+h2,.head h2,.x-sm h2,.x-band h2,.x-two h2,.x-h h2,.zbox h2{font-size:clamp(27px,2.8vw,38px);line-height:1.16;letter-spacing:-.018em}
 .foot h2,.zend h2{font-size:clamp(33px,3.7vw,50px);line-height:1.1;margin-bottom:26px}
 .zlist h3{font-size:clamp(23px,2.1vw,28px);line-height:1.2}
 .bx h3,.x-card h3,.cr1 h3,.cc h3,.zft h3,.zc{font-family:var(--sans);font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .zft .say{font-size:24px;line-height:1.2}.x-nums b{font-size:clamp(28px,2.9vw,40px);line-height:1.2}.x-tl b{font-size:22px}.foot .x-talk b{font-size:22px}
-.head p,.two .txt,.hv .lead,.zh .lead,.zhead p,.zlist p,.zbox .txt,.x-h p,.x-band p,#programmes h2+p,.x-bio,.foot .x-end-p,.zend .x-end-p{font-size:18px}
+.head p,.two .txt,.hv .lead,.zh .lead,.zhead p,.zlist p,.zbox .txt,.x-h p,.x-band p,.x-bio,.foot .x-end-p,.zend .x-end-p{font-size:18px}
 .foot .x-end-p,.zend .x-end-p{margin-top:0}.bx p,.x-card p,.x-nums div{font-size:16.5px}.cap-0 b{font-size:60px}
-.btn{height:50px;padding:0 24px;font-weight:600}.nav .btn{height:44px}.label{font-size:12px;font-weight:600}.c,.x-code,.nav .r .ghost,.x-mods li{font-weight:600}
+.btn{height:50px;padding:0 24px;font-weight:600}.nav .btn{height:44px}.label{font-size:12px;font-weight:600}.c,.x-code,.nav .r .ghost{font-weight:600}
 section{padding:92px 0}.x-sm{padding:52px 0}.x-band{padding:44px;border-radius:44px}.zst{scale:.82}
 /* one left edge for every section title, and cards in one straight row */
 .head{max-width:760px;margin:0 0 40px;text-align:left}
 .zhead{margin-bottom:36px}.zhead:has(>p){grid-template-columns:1fr;gap:12px}.zhead p{max-width:620px;justify-self:start}
 /* a menu link must stop with the title below the bar */
-#founder,#free,#services,#courses,#programmes,#stories,#partners,#numbers,#germany{scroll-margin-top:112px}
+#founder,#free,#services,#courses,#stories,#partners,#numbers,#germany{scroll-margin-top:112px}
 @media (max-width:640px){section{padding:64px 0}.x-sm{padding:40px 0}.x-band{padding:28px 20px;border-radius:32px}}
 
 /* ===== Elements: each one shows something the student gets, or is Riya reacting to it. No loose shapes. ===== */
@@ -78,12 +77,6 @@ section{padding:92px 0}.x-sm{padding:52px 0}.x-band{padding:44px;border-radius:4
 .x-nums b{font-size:clamp(25px,2.3vw,32px);line-height:1.15;align-self:end}.x-nums em{font-style:normal;font-size:15.5px;font-weight:500;align-self:start}
 .x-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--c,var(--v1));color:var(--navy)}.x-ic .im{width:30px;height:30px}.x-nums .x-ic{grid-row:1/3}
 .x-card>.x-ic{margin-bottom:18px}
-
-/* programmes: a path you follow, not a pile of tags */
-.x-mods{display:grid;gap:0;margin-top:22px}.x-mods li,.x-mods li:nth-child(n){position:relative;display:flex;align-items:center;gap:14px;min-height:42px;padding:0;background:none;border-radius:0;color:var(--navy);font-size:16px;font-weight:600}
-.x-mods li::before,ul.x-mods li::before{flex:none;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--v1);color:var(--v6);font-size:14px;font-weight:700}.x-mods li::before{content:counter(m)}
-ol.x-mods li+li::after{content:"";position:absolute;left:13px;top:-7px;width:2px;height:14px;background:var(--v3)}ol.x-mods li:last-child::before{background:var(--v6);color:#fff}
-ul.x-mods li::before{content:"";background:radial-gradient(circle,var(--v6) 0 4px,var(--v1) 4.6px)}
 
 /* scholarship: the receipt */
 .rcwrap{position:relative;display:grid;place-items:center;min-height:430px;border-radius:44px;background:linear-gradient(155deg,#8F86E8,#5B43B5 58%,#4a37a3)}
