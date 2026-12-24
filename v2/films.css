@@ -35,9 +35,8 @@
 .f1 .rv{left:8px;top:92px;width:330px;height:330px}.f1 .rv canvas,.f1 .rv img{position:absolute;inset:0;width:100%;height:100%}.f1 .rv.on img{display:none}
 .f1 .lang{left:195px;top:22px;width:230px;height:52px;border-radius:99px;background:rgba(255,255,255,.28);display:grid;grid-template-columns:1fr 1fr;place-items:center;color:#fff}.f1 .lang b{position:relative;font-weight:700}.f1 .lang i{position:absolute;left:5px;top:5px;width:108px;height:42px;border-radius:99px;background:#fff}
 .f1 .say{left:318px;top:120px;padding:18px 24px;border-radius:28px 28px 28px 8px;font-size:25px;font-weight:700;white-space:nowrap}.f1 .say small{display:block;font-size:16px;font-weight:600;color:var(--v6)}
-.f1 .me{right:18px;top:250px;padding:18px 24px;border-radius:28px 28px 8px 28px;background:var(--navy);color:#fff;font-size:24px;white-space:nowrap;box-shadow:0 26px 50px -18px rgba(29,36,59,.7)}
-.f1 .dock{left:150px;top:418px;width:320px;height:76px;border-radius:99px;display:flex;align-items:center;gap:18px;padding:0 24px 0 10px;color:var(--v6)}.f1 .dock span{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--v6);color:#fff}.f1 .dock .im{width:28px;height:28px}.f1 .dock .wv{flex:1;justify-content:space-between}
-.f1 .pl{left:190px;top:456px;width:0;height:0}.f1 .pl i{position:absolute;inset:-34px;border-radius:50%;border:3px solid #fff;opacity:0}
+.f1 .me{right:44px;top:250px;padding:18px 24px;border-radius:28px 28px 8px 28px;background:var(--navy);color:#fff;font-size:24px;white-space:nowrap;box-shadow:0 26px 50px -18px rgba(29,36,59,.7)}
+.f1 .dock{left:150px;top:418px;width:320px;height:76px;border-radius:99px;display:flex;align-items:center;gap:18px;padding:0 24px 0 10px;color:var(--v6)}.f1 .dock span{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--v6);color:#fff;box-shadow:0 0 0 calc(var(--h,0)*8px) rgba(127,119,221,.26)}.f1 .dock .im{width:28px;height:28px}.f1 .dock .wv{flex:1;justify-content:space-between}
 .st{width:26px;height:26px;left:170px;top:210px;color:#F6D083}.st svg{width:100%;display:block}
 
 /* 2: the test */

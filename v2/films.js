@@ -23,7 +23,10 @@ gsap.matchMedia().add('(min-width:1100px) and (min-height:620px) and (prefers-re
 const fit = new ResizeObserver(es => es.forEach(({ target: f, contentRect: r }) => f.style.setProperty('--s', Math.min(r.width / 620, r.height / 520, 1.3))));
 films.forEach(f => fit.observe(f));
 
-const wave = (tl, els, at, secs) => tl.fromTo(els, { scaleY: .14 }, { scaleY: i => .35 + .65 * Math.abs(Math.sin(i * 1.9)), duration: .28, ease: 'sine.inOut', stagger: { each: .035, repeat: Math.round(secs / .28 / 2) * 2 - 1, yoyo: true } }, at);
+// a voice wave: one smooth ripple runs along the bars, tall in the middle, and it swells in and fades out
+const wave = (tl, els, at, secs) => { const o = { t: 0 }, n = els.length - 1;
+  tl.fromTo(o, { t: 0 }, { t: secs, duration: secs, ease: 'none', onUpdate: () => { const loud = Math.min(1, o.t / .35, (secs - o.t) / .45);
+    els.forEach((b, i) => { b.style.transform = `scaleY(${.14 + .86 * loud * Math.sin(Math.PI * (i + 1) / (n + 2)) * (.64 + .36 * Math.sin(o.t * 7 - i * .62)) * (.72 + .28 * Math.sin(o.t * 3.1 + i * 1.7))})` }) } }, at) };
 // cursor glides to x,y on the board, then presses
 const tap = (tl, q, x, y, at) => tl.to(q('.cur'), { x, y, duration: .9, ease: E }, at).to(q('.cur'), { scale: .8, duration: .12, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at + .95)
   .set(q('.rip'), { x: x - 32, y: y - 32 }, at + 1).fromTo(q('.rip'), { scale: .2, opacity: .9 }, { scale: 1.5, opacity: 0, duration: .7, ease: 'power2.out', immediateRender: false }, at + 1);
@@ -56,7 +59,8 @@ function filmRiya(q, tl) {
   fire(2.6, 'wave'); pop('.say.a', 2.5); at(2.6, { isTalking: true }); at(3.8, { isTalking: false });
   tl.fromTo(q('.dock'), { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: .8 }, 3.4);
   cam(tl, q, { scale: 1.06, x: 0, y: 0 }, 3.8);
-  const pulse = t => tl.fromTo(q('.pl i'), { scale: .8, opacity: .9 }, { scale: 2.5, opacity: 0, duration: 1.3, stagger: .35, ease: 'power1.out', immediateRender: false }, t);
+  // the mic breathes with a soft glow while Riya listens
+  const pulse = t => tl.fromTo(q('.dock span'), { scale: 1, '--h': 0 }, { scale: 1.06, '--h': 1, duration: .5, repeat: 3, yoyo: true, ease: 'sine.inOut' }, t);
   pulse(4.4); wave(tl, q('.wv i'), 4.5, 2); pop('.me.a', 4.6, '100% 100%'); words('.me.a', 4.8);
   cam(tl, q, { scale: 1, x: 0, y: 0 }, 6.6, 1.2); fire(6.9, 'celebrate'); stars(7);
   out('.say.a', 8.3); out('.me.a', 8.4);
