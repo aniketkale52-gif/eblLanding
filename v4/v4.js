@@ -113,6 +113,7 @@ if (!still) {
   gsap.from('.crew li', { yPercent: 60, opacity: 0, stagger: { each: .07, from: 'center' }, delay: .35, duration: 1, clearProps: 'all' });
   gsap.from('.trust h2, .belt, .nums', { y: 40, opacity: 0, stagger: .12, clearProps: 'all', scrollTrigger: { trigger: '.trust', start: 'top 78%', once: true } });
   gsap.from('.how h2, .lead, .ctl, .box', { y: 40, opacity: 0, stagger: .1, clearProps: 'all', scrollTrigger: { trigger: '.how', start: 'top 72%', once: true } });
+  gsap.from('.sto li', { y: 60, rotation: 10, opacity: 0, stagger: .12, duration: .8, ease: 'back.out(1.4)', clearProps: 'all', scrollTrigger: { trigger: '.sto ul', start: 'top 80%', once: true } });
   $$('.nums dd').forEach(d => { const end = +d.dataset.n, unit = d.textContent.replace(/[\d.]+/, ''), n = { v: 0 }, dec = end % 1 ? 1 : 0;
     gsap.to(n, { v: end, duration: 1.6, scrollTrigger: { trigger: '.nums', start: 'top 88%', once: true }, onUpdate: () => d.textContent = n.v.toFixed(dec) + unit }) });
 }
