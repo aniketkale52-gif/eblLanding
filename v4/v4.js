@@ -46,31 +46,31 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.st')) sa
   show(0);
 }
 
-/* courses: facts come from shared/courses.js. Each banner: name, a few words, Riya in a pose, then icons (the first is the badge, the rest are faded) */
+/* courses: facts come from shared/courses.js. Each banner: name, a few words, Riya in a pose, then three faded icons */
 {
   const SETS = { biz: ['banking', 'tally', 'customer', 'supply', 'research', 'crime'], tech: ['java', 'testing', 'desk', 'automation', 'aws', 'genai'], free: ['excel', 'interview', 'marketing', 'cis', 'cyber', 'powerpoint'] };
   const ic = n => `<svg class="im"><use href="#i-${n}"/></svg>`;
   const ART = {
-    banking: ['Banking', 'at the branch', 'point', 'card', 'case', 'check', 'trend'],
-    tally: ['Tally', 'with GST', 'read', 'file', 'card', 'check', 'trend'],
-    customer: ['Customer Operations', 'by phone and chat', 'wave', 'head', 'chat', 'heart', 'mic'],
-    supply: ['Supply Chain', 'order to door', 'point', 'box', 'pin', 'check', 'file'],
-    research: ['Market Research', 'ask and find out', 'think', 'trend', 'chat', 'file', 'pin'],
-    crime: ['Financial Crime', 'spot the fraud', 'read', 'shield', 'card', 'file', 'check'],
-    java: ['Java Full Stack', 'build a web app', 'point', 'file', 'cloud', 'bolt', 'check'],
-    testing: ['Software Testing', 'with Playwright', 'read', 'check', 'file', 'bolt', 'shield'],
-    desk: ['Service Desk', 'fix it for them', 'wave', 'head', 'chat', 'check', 'bolt'],
-    automation: ['Intelligent Automation', 'with bots and AI', 'happy', 'bolt', 'file', 'chat', 'trend'],
-    aws: ['AWS Cloud', 'exam included', 'point', 'cloud', 'shield', 'bolt', 'file'],
-    genai: ['Generative AI', 'for college and work', 'think', 'bolt', 'chat', 'file', 'cloud'],
-    excel: ['Excel', 'with formulas', 'read', 'trend', 'file', 'check', 'card'],
-    interview: ['Interview Skills', 'round by round', 'wave', 'mic', 'chat', 'case', 'check'],
-    marketing: ['Digital Marketing', 'on Google and social', 'happy', 'trend', 'heart', 'chat', 'pin'],
-    cis: ['Capgemini CIS', 'speak with confidence', 'happy', 'mic', 'heart', 'chat', 'case'],
-    cyber: ['Cyber Security', 'stay safe online', 'think', 'shield', 'cloud', 'check', 'card'],
-    powerpoint: ['PowerPoint', 'slides people follow', 'read', 'file', 'trend', 'check', 'bolt'],
+    banking: ['Banking', 'at the branch', 'point', 'case', 'check', 'trend'],
+    tally: ['Tally', 'with GST', 'read', 'card', 'check', 'trend'],
+    customer: ['Customer Operations', 'by phone and chat', 'wave', 'chat', 'heart', 'mic'],
+    supply: ['Supply Chain', 'order to door', 'point', 'pin', 'check', 'file'],
+    research: ['Market Research', 'ask and find out', 'think', 'chat', 'file', 'pin'],
+    crime: ['Financial Crime', 'spot the fraud', 'read', 'card', 'file', 'check'],
+    java: ['Java Full Stack', 'build a web app', 'point', 'cloud', 'bolt', 'check'],
+    testing: ['Software Testing', 'with Playwright', 'read', 'file', 'bolt', 'shield'],
+    desk: ['Service Desk', 'fix it for them', 'wave', 'chat', 'check', 'bolt'],
+    automation: ['Intelligent Automation', 'with bots and AI', 'happy', 'file', 'chat', 'trend'],
+    aws: ['AWS Cloud', 'exam included', 'point', 'shield', 'bolt', 'file'],
+    genai: ['Generative AI', 'for college and work', 'think', 'chat', 'file', 'cloud'],
+    excel: ['Excel', 'with formulas', 'read', 'file', 'check', 'card'],
+    interview: ['Interview Skills', 'round by round', 'wave', 'chat', 'case', 'check'],
+    marketing: ['Digital Marketing', 'on Google and social', 'happy', 'heart', 'chat', 'pin'],
+    cis: ['Capgemini CIS', 'speak with confidence', 'happy', 'heart', 'chat', 'case'],
+    cyber: ['Cyber Security', 'stay safe online', 'think', 'cloud', 'check', 'card'],
+    powerpoint: ['PowerPoint', 'slides people follow', 'read', 'trend', 'check', 'bolt'],
   };
-  const banner = ([name, note, pose, badge, ...faded]) => `${faded.map(ic).join('')}<span class="ban"><b>${name}</b><i>${note}</i></span><img src="img/riya/${pose}.webp" alt="" width="512" height="380" loading="lazy"><span class="bdg">${ic(badge)}</span>`;
+  const banner = ([name, note, pose, ...faded]) => `${faded.map(ic).join('')}<span class="ban"><b>${name}</b><i>${note}</i></span><img src="img/riya/${pose}.webp" alt="" width="512" height="380" loading="lazy">`;
   console.assert(Object.values(SETS).flat().length === COURSES.length && COURSES.every(c => ART[c.id]), 'every course is shown once, with its own banner');
   const cards = $('#cards'), picks = $$('.pick button');
   const card = id => { const c = COURSES.find(x => x.id === id); return `<li><a href="../register/index.html"><span class="pic" aria-hidden="true">${banner(ART[id])}</span><h3>${c.name}</h3><p>${c.line}</p><span class="facts"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register<svg class="im" aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li>` };
