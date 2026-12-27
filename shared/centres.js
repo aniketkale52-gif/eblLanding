@@ -21,9 +21,9 @@ const CENTRES = [ // state, city, centres, what you can learn
   ['Telangana', 'Hyderabad', 3, 'IT, banking and finance'],
   ['Uttar Pradesh', 'Noida', 2, 'IT, banking and finance'],
   ['West Bengal', 'Kolkata', 1, 'IT and finance']];
-{
-  const OTHERS = 'Andaman and Nicobar Islands,Arunachal Pradesh,Assam,Bihar,Chandigarh,Chhattisgarh,Dadra and Nagar Haveli and Daman and Diu,Delhi,Goa,Gujarat,Jammu and Kashmir,Jharkhand,Kerala,Ladakh,Lakshadweep,Madhya Pradesh,Manipur,Meghalaya,Mizoram,Nagaland,Puducherry,Punjab,Sikkim,Tripura,Uttarakhand'.split(',');
-  const NEAR = { Delhi: 'Gurugram and Noida are right next door.', Puducherry: 'Chennai is the closest one.' };
+const OTHERS = 'Andaman and Nicobar Islands,Arunachal Pradesh,Assam,Bihar,Chandigarh,Chhattisgarh,Dadra and Nagar Haveli and Daman and Diu,Delhi,Goa,Gujarat,Jammu and Kashmir,Jharkhand,Kerala,Ladakh,Lakshadweep,Madhya Pradesh,Manipur,Meghalaya,Mizoram,Nagaland,Puducherry,Punjab,Sikkim,Tripura,Uttarakhand'.split(',');
+const NEAR = { Delhi: 'Gurugram and Noida are right next door.', Puducherry: 'Chennai is the closest one.' };
+if (document.querySelector('#state')) {
   const $ = s => document.querySelector(s), pick = $('#state'), states = [...new Set(CENTRES.map(c => c[0]))].sort();
   console.assert(states.length + OTHERS.length === 36 && !states.some(s => OTHERS.includes(s)), 'every state and union territory is listed once');
   const opts = list => list.map(s => `<option>${s}</option>`).join('');

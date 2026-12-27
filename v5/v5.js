@@ -48,3 +48,36 @@ $('.tlist').addEventListener('keydown', e => {
 /* links elsewhere on the page that open a tab */
 $$('[data-tab]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(+a.dataset.tab); stop(true); deck.scrollIntoView({ block: 'start' }) }));
 }
+
+/* courses: pick a state, then a city, and see what our centres there teach.
+   shortcut: subjects per city come from edubridgeindia.com's centre search, which doesn't name the exact IT course; use the course API when live */
+{
+const $ = s => document.querySelector(s), state = $('#st5'), cities = $('.cty5'), list = $('.cds5');
+const TEACH = { banking: /banking|finance/i, tally: /tally/i, desk: /service desk/i, java: /\bIT\b/, testing: /\bIT\b/, aws: /\bIT\b/ };
+const FREE = ['excel', 'interview', 'marketing'], byId = id => COURSES.find(c => c.id === id);
+const POSE = { banking: 'point', tally: 'book', desk: 'wave', java: 'laptop', testing: 'idea', aws: 'fly', excel: 'laptop', interview: 'wave', marketing: 'cheer' };
+const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const card = ({ c, where }, i) => { const [name, note, , ...faded] = ART[c.id];
+  return `<li><a href="../register/index.html" data-c="${i % 4}"><span class="cb" aria-hidden="true">${faded.map(im).join('')}<span class="cb-t"><b>${name}</b><i>${note}</i></span><img src="img/pose/${POSE[c.id]}.webp" alt="" loading="lazy"></span>
+    <h3>${c.name}</h3><p>${c.line}</p><small>${im('pin')}${where}</small><span class="ft5"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register${im('arrow')}</b></span></a></li>` };
+const show = city => {
+  const s = state.value, all = CENTRES.filter(x => x[0] === s), here = city ? all.filter(x => x[1] === city) : all, n = here.reduce((t, x) => t + x[2], 0);
+  const near = Object.keys(TEACH).map(id => ({ c: byId(id), at: here.filter(x => TEACH[id].test(x[3])).map(x => x[1]) })).filter(x => x.at.length)
+    .map(({ c, at }) => ({ c, where: at.slice(0, 2).join(', ') + (at.length > 2 ? ` and ${at.length - 2} more` : '') }));
+  const free = FREE.slice(0, near.length ? (3 - near.length % 3) % 3 : 3).map(id => ({ c: byId(id), where: 'Online, from anywhere' })); // fills the last row
+  const names = here.map(x => x[1]).join(' and '), count = `${n} ${n > 1 ? 'centres' : 'centre'}`;
+  $('.sum5').textContent = !s ? 'Not sure yet? Start with these. They’re free and online.'
+    : !all.length ? `We’re not in ${s} yet. ${NEAR[s] || ''} You can start with these free online courses.`.replace('  ', ' ')
+    : !near.length ? `In ${names} we teach ${[...new Set(here.map(x => x[3].toLowerCase()))].join(' and ')}. Register to hear about the next batch, or start with these free online courses.`
+    : `We have ${count} in ${city || (all.length > 1 ? all.length + ' cities in ' + s : names + ', ' + s)}.`;
+  cities.hidden = all.length < 2;
+  cities.innerHTML = ['', ...all.map(x => x[1])].map(x => `<button aria-pressed="${x === (city || '')}" data-city="${x}">${x || 'All cities'}</button>`).join('');
+  list.innerHTML = [...near, ...free].map(card).join(''); list.scrollLeft = 0; $('.bat5').hidden = !near.length;
+};
+const states = [...new Set(CENTRES.map(x => x[0]))].sort(), opts = l => l.map(s => `<option>${s}</option>`).join('');
+state.innerHTML = `<option value="">Choose your state</option><optgroup label="With a centre">${opts(states)}</optgroup><optgroup label="Other states">${opts(OTHERS)}</optgroup>`;
+state.addEventListener('change', () => show());
+cities.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(b.dataset.city); cities.querySelector('[aria-pressed=true]').focus() });
+console.assert(Object.keys(TEACH).concat(FREE).every(id => byId(id) && POSE[id]), 'every course shown exists and has a Riya');
+show();
+}
