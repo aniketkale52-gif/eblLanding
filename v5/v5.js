@@ -133,3 +133,14 @@ new IntersectionObserver(async ([e], o) => {
 const wall = sec.querySelector('.nur5');
 new IntersectionObserver(([e]) => { wall.classList.toggle('on5', e.isIntersecting); if (e.isIntersecting) for (const i of wall.querySelectorAll('img')) i.loading = 'eager' }).observe(wall);
 }
+/* where you learn: the card you point at, tab to or swipe to is in colour, all others are grey; the fee banner is the fourth card */
+{
+const sec = document.querySelector('.plc5'), row = sec.querySelector('ul'), cards = [...sec.querySelectorAll('a')];
+const on = c => cards.forEach(a => a.classList.toggle('on', a === c));
+sec.addEventListener('pointerover', e => e.pointerType === 'mouse' && on(e.target.closest('a')));
+sec.addEventListener('pointerleave', e => e.pointerType === 'mouse' && on());
+sec.addEventListener('focusin', e => on(e.target.closest('a')));
+sec.addEventListener('focusout', () => row.scrollWidth > row.clientWidth || on());
+const mid = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && row.scrollWidth > row.clientWidth && on(e.target)), { root: row, rootMargin: '0px -50% 0px -50%' });
+row.querySelectorAll('a').forEach(a => mid.observe(a));
+}
