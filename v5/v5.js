@@ -123,3 +123,11 @@ vid.addEventListener('click', e => (e.target === vid || e.target.closest('button
 vid.addEventListener('close', () => { box.innerHTML = ''; watch() });
 watch();
 }
+/* work abroad: once the headline is on screen and the picture is ready, the plane flies in once and stays */
+{
+const sec = document.querySelector('.ger5');
+new IntersectionObserver(async ([e], o) => {
+  if (!e.isIntersecting) return;
+  o.disconnect(); const im = new Image(); im.src = 'img/plane.webp'; await im.decode(); sec.classList.add('fly5');
+}, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(sec.querySelector('h2'));
+}
