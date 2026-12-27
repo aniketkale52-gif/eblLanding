@@ -6,16 +6,30 @@ const hero = $('.hero'), deck = $('.deck'), tabs = $$('.tlist button'), panels =
 const pill = () => $('#nav').classList.toggle('pill', scrollY > 24);
 addEventListener('scroll', pill, { passive: true }); pill();
 
-/* the tab's own fill is the timer: css pauses it on hover and keyboard focus, and its end opens the next tab */
-let at = 0;
+/* each tab plays its scenes; the fill lasts as long as they do, and its end opens the next tab.
+   css pauses the fill on hover and keyboard focus, while the scenes play on for whoever is watching */
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const scenes = panels.map(p => [...p.querySelectorAll('.sc')]);
+let at = 0, step = 0, clock;
+const scene = n => {
+  clearTimeout(clock); const all = scenes[at]; step = n;
+  all.forEach((s, k) => { s.classList.toggle('now', k === n); s.classList.toggle('was', k < n) });
+  if (calm || all.length < 2 || deck.matches('.wait,.still')) return;
+  // the last one waits a moment longer, so it never restarts just before the tab moves on
+  clock = setTimeout(() => scene((n + 1) % all.length), +all[n].dataset.ms + (n === all.length - 1 ? 400 : 0));
+};
 const show = i => {
   at = (i + tabs.length) % tabs.length; hero.dataset.tone = at;
+  deck.style.setProperty('--t', scenes[at].reduce((ms, s) => ms + +s.dataset.ms, 0) + 'ms');
   tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === at); t.tabIndex = k === at ? 0 : -1; panels[k].classList.toggle('on', k === at) });
+  scenes.flat().forEach(s => s.classList.remove('now', 'was')); void deck.offsetWidth;
+  scene(calm ? scenes[at].length - 1 : 0);
 };
 const stop = on => { deck.classList.toggle('held', on); hold.setAttribute('aria-pressed', on) };
 deck.addEventListener('animationend', e => { if (e.animationName === 'fill') show(at + 1) });
-new IntersectionObserver(([e]) => deck.classList.toggle('wait', !e.isIntersecting), { threshold: .1 }).observe(deck);
-hold.addEventListener('click', () => stop(!deck.classList.contains('held')));
+new IntersectionObserver(([e]) => { deck.classList.toggle('wait', !e.isIntersecting); scene(step) }, { threshold: .1 }).observe(deck);
+hold.addEventListener('click', () => { const on = !deck.classList.contains('held'); stop(on); deck.classList.toggle('still', on); scene(step) });
+show(0);
 
 tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
 /* a finger can't hover, so touching the deck stops the timer */
