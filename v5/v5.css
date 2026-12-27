@@ -158,8 +158,6 @@ img.lg5{display:block;width:auto;height:28px}b.lg5{display:block;font-size:18px;
 /* the fee banner: the same card, lying down */
 .plc5 .aid5{height:auto;min-height:304px;justify-content:center;margin-top:20px;padding:28px 50% 28px 48px}.plc5 .aid5 h3{font-size:clamp(24px,2.3vw,30px);line-height:1.25;letter-spacing:-.018em;text-wrap:balance}.plc5 .aid5 p{max-width:380px;margin-top:10px;font-size:16px;line-height:1.6}.plc5 .aid5 b{margin-top:20px}
 .aid5 .pic5{inset:0 40px 0 auto;width:334px;mask:linear-gradient(transparent,#000 9%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-/* the logo moves over: Riya lands on the left of the heading */
-.gtx5>img{margin-left:auto}
 @media (max-width:900px){.plc5 ul{gap:14px}.plc5 a{height:440px;padding:20px 16px 16px;border-radius:24px}.plc5 h3{font-size:18px}.plc5 a p{font-size:14px}.pic5{inset:110px 0 0}.plc5 a b{padding:0 14px;font-size:14px}}
 @media (max-width:700px){.plc5{padding:0 20px 64px}.plc5 ul{display:flex;margin:22px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.plc5 ul::-webkit-scrollbar{display:none}.plc5 li{flex:none;width:min(300px,82vw);scroll-snap-align:center}.pic5{inset:84px 0 0}.plc5 a p{font-size:15px}}
 @media (max-width:900px){.plc5 .aid5{height:auto;min-height:280px;margin-top:14px;padding:24px 49% 24px 28px}.aid5 .pic5{right:12px;width:min(44%,320px)}.plc5 .aid5 p{font-size:15px}}

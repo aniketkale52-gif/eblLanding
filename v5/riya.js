@@ -216,10 +216,11 @@
     while (w.nextNode()) for (const m of w.currentNode.data.matchAll(/\S+/g)) {
       r.setStart(w.currentNode, m.index); r.setEnd(w.currentNode, m.index + m[0].length);
       const b = r.getBoundingClientRect(), t = pic.measureText(m[0]);
-      all.push({ line: b.top, l: b.left, r: b.right, y: b.top + t.fontBoundingBoxAscent - t.actualBoundingBoxAscent });
+      all.push({ line: b.top, l: b.left, r: b.right, y: b.top + t.fontBoundingBoxAscent - t.actualBoundingBoxAscent, base: b.top + t.fontBoundingBoxAscent });
     }
-    const line = all.filter(o => o.line < all[0].line + 8);
-    return { x: scrollX + (css.textAlign === 'center' ? (line[0].l + line.at(-1).r) / 2 : line[0].l + hop.offsetWidth * .4), y: scrollY + Math.min(...line.map(o => o.y)) - 10 };
+    const line = all.filter(o => o.line < all[0].line + 8), end = line.at(-1);
+    if (h.dataset.riya) return { x: scrollX + end.r + hop.offsetWidth * .55, y: scrollY + end.base + parseFloat(css.fontSize) * .34 };   // beside the first line, where a logo sits above it
+    return { x: scrollX + (css.textAlign === 'center' ? (line[0].l + end.r) / 2 : line[0].l + hop.offsetWidth * .4), y: scrollY + Math.min(...line.map(o => o.y)) - 10 };
   }
   const sit = () => { if (home && !go) { pos = seat(home); put(0, 0); if (calm) { show([]); draw(pose(0, [], [0, 0])); } } };
   function put(lift, lean) {
