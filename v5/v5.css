@@ -1,15 +1,12 @@
-/* V5: V4's look, plus a hero whose colour follows the open tab */
-.hero{--bg:#E3DBFA;--mid:#D3C5F8;--deep:#C3B1F5;--a:#5B43B5;min-height:0;padding-bottom:72px;justify-content:flex-start;background:linear-gradient(rgba(255,255,255,.62),transparent 78%) var(--bg);transition:background-color .8s var(--ease)}
+/* V5: V4's look and hero colours; the tones below only colour the open tab and its panel */
+.hero{--bg:#E3DBFA;--mid:#D3C5F8;--deep:#C3B1F5;--a:#5B43B5;min-height:0;padding-bottom:72px;justify-content:flex-start}
 .hero[data-tone="1"]{--bg:#FBE9BC;--mid:#F8DA8C;--deep:#F3CC6B;--a:#7F5200}
 .hero[data-tone="2"]{--bg:#E3EFB6;--mid:#D0E488;--deep:#BDD660;--a:#4A6100}
 .hero[data-tone="3"]{--bg:#D3E6FC;--mid:#B9D8FA;--deep:#9CC5F4;--a:#1C599E}
-.hero .tail{background:var(--deep);opacity:.6;transition:background-color .8s var(--ease)}
-/* V4's dots around the mouse, in the open tab's colour; registered lengths let css do the glide */
+/* V4's dots around the mouse; registered lengths let css do the glide */
 @property --x{syntax:"<length>";inherits:false;initial-value:0px}@property --y{syntax:"<length>";inherits:false;initial-value:0px}
-.hero .dots{background:var(--a)}.dots.on{transition:opacity .6s,--x .5s var(--ease),--y .5s var(--ease)}
-.hero .ring{border-color:rgba(255,255,255,.7)}
-.msg::before{background:radial-gradient(closest-side,rgba(255,255,255,.5) 30%,transparent)}
-.msg{max-width:860px;padding-top:126px}.msg em{color:var(--a);transition:color .8s}.msg p{max-width:720px;text-wrap:balance;margin:16px auto 24px;font-size:17px}
+.dots.on{transition:opacity .6s,--x .5s var(--ease),--y .5s var(--ease)}
+.msg{max-width:860px;padding-top:126px}.msg p{max-width:720px;text-wrap:balance;margin:16px auto 24px;font-size:17px}
 /* the deck */
 .deck{width:min(1160px,100% - 48px);margin:38px auto 0;padding:14px;border-radius:36px;position:relative;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.46) 42%,rgba(255,255,255,.7));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 2px 1px #fff,inset 0 -16px 30px -20px var(--deep),0 34px 70px -34px rgba(41,51,83,.5)}
 /* gloss: a band of light across the glass, and on the coloured box */
