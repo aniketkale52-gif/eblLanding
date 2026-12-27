@@ -90,3 +90,36 @@ cities.addEventListener('click', e => { const b = e.target.closest('button'); if
 console.assert(Object.keys(TEACH).concat(FREE).every(id => byId(id) && POSE[id]), 'every course shown exists and has a Riya');
 show();
 }
+/* stories: silent snippets while on screen, the full clip with sound on click; without this script the links open YouTube */
+{
+const YT = 'https://www.youtube-nocookie.com', SNIP = 5, sto = document.querySelector('.sto5'), clips = [...sto.querySelectorAll('.clip5')];
+const vid = sto.querySelector('.vid5'), box = vid.querySelector('div');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData;
+const tell = (f, m) => f.contentWindow.postMessage(JSON.stringify(m), YT);
+const stop = a => { a.classList.remove('on5'); a.querySelector('.fr5').replaceChildren() };
+const snip = a => {
+  const f = document.createElement('iframe'), { id, start } = a.dataset;
+  f.src = `${YT}/embed/${id}?start=${start}&autoplay=1&mute=1&controls=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&origin=${location.origin}`;
+  f.allow = 'autoplay'; f.tabIndex = -1; f.title = 'Silent preview'; f.onload = () => { const ask = setInterval(() => f.isConnected && !a.matches('.on5') ? tell(f, { event: 'listening' }) : clearInterval(ask), 400) };
+  a.querySelector('.fr5').replaceChildren(f);
+};
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.querySelector('iframe') || snip(e.target) : stop(e.target)), { threshold: .5 });
+const watch = () => still || clips.forEach(a => seen.observe(a));
+addEventListener('message', e => {
+  if (e.origin !== YT) return;
+  const a = clips.find(a => a.querySelector('iframe')?.contentWindow === e.source); if (!a) return;
+  const i = JSON.parse(e.data).info, f = a.querySelector('iframe'), from = +a.dataset.start; if (!i) return;
+  if (i.currentTime > from + .4) a.classList.add('on5');
+  if (i.currentTime > from + SNIP) tell(f, { event: 'command', func: 'seekTo', args: [from, true] });
+});
+sto.addEventListener('click', e => {
+  const a = e.target.closest('.clip5'); if (!a || !vid.showModal || e.ctrlKey || e.metaKey) return;
+  e.preventDefault(); seen.disconnect(); clips.forEach(stop);
+  const { id, start, end, who } = a.dataset; vid.querySelector('p').textContent = who;
+  box.innerHTML = `<iframe src="${YT}/embed/${id}?start=${start}&end=${end}&autoplay=1&rel=0&playsinline=1" title="Video: ${who}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  vid.showModal();
+});
+vid.addEventListener('click', e => (e.target === vid || e.target.closest('button')) && vid.close());
+vid.addEventListener('close', () => { box.innerHTML = ''; watch() });
+watch();
+}
