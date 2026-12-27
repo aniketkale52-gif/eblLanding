@@ -2,9 +2,9 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const hero = $('.hero'), deck = $('.deck'), tabs = $$('.tlist button'), panels = $$('.pan5'), hold = $('.hold');
 
-/* nav: flat at the top, glass pill after a little scroll (same as V4) */
-const pill = () => $('#nav').classList.toggle('pill', scrollY > 24);
-addEventListener('scroll', pill, { passive: true }); pill();
+/* nav: see-through over the hero, a solid bar at the top after a little scroll */
+const stuck = () => $('#nav').classList.toggle('stuck', scrollY > 24);
+addEventListener('scroll', stuck, { passive: true }); stuck();
 
 /* dots follow the mouse; placed first and then shown, so they never slide in from the last spot */
 const dots = $('.dots');
