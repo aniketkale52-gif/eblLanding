@@ -60,23 +60,32 @@ const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`
 const card = ({ c, where }, i) => { const [name, note, , ...faded] = ART[c.id];
   return `<li><a href="../register/index.html" data-c="${i % 4}"><span class="cb" aria-hidden="true">${faded.map(im).join('')}<span class="cb-t"><b>${name}</b><i>${note}</i></span><img src="img/pose/${POSE[c.id]}.webp" alt="" loading="lazy"></span>
     <h3>${c.name}</h3><p>${c.line}</p><small>${im('pin')}${where}</small><span class="ft5"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register${im('arrow')}</b></span></a></li>` };
+let picked = '';
 const show = city => {
-  const s = state.value, all = CENTRES.filter(x => x[0] === s), here = city ? all.filter(x => x[1] === city) : all, n = here.reduce((t, x) => t + x[2], 0);
+  const s = picked, all = CENTRES.filter(x => x[0] === s), here = city ? all.filter(x => x[1] === city) : all, n = here.reduce((t, x) => t + x[2], 0);
   const near = Object.keys(TEACH).map(id => ({ c: byId(id), at: here.filter(x => TEACH[id].test(x[3])).map(x => x[1]) })).filter(x => x.at.length)
     .map(({ c, at }) => ({ c, where: at.slice(0, 2).join(', ') + (at.length > 2 ? ` and ${at.length - 2} more` : '') }));
   const free = FREE.slice(0, near.length ? (3 - near.length % 3) % 3 : 3).map(id => ({ c: byId(id), where: 'Online, from anywhere' })); // fills the last row
   const names = here.map(x => x[1]).join(' and '), count = `${n} ${n > 1 ? 'centres' : 'centre'}`;
-  $('.sum5').textContent = !s ? 'Not sure yet? Start with these. They’re free and online.'
-    : !all.length ? `We’re not in ${s} yet. ${NEAR[s] || ''} You can start with these free online courses.`.replace('  ', ' ')
+  $('.sum5').textContent = !s ? 'These courses are free and online, so you can start from anywhere.'
     : !near.length ? `In ${names} we teach ${[...new Set(here.map(x => x[3].toLowerCase()))].join(' and ')}. Register to hear about the next batch, or start with these free online courses.`
     : `We have ${count} in ${city || (all.length > 1 ? all.length + ' cities in ' + s : names + ', ' + s)}.`;
   cities.hidden = all.length < 2;
   cities.innerHTML = ['', ...all.map(x => x[1])].map(x => `<button aria-pressed="${x === (city || '')}" data-city="${x}">${x || 'All cities'}</button>`).join('');
   list.innerHTML = [...near, ...free].map(card).join(''); list.scrollLeft = 0; $('.bat5').hidden = !near.length;
 };
-const states = [...new Set(CENTRES.map(x => x[0]))].sort(), opts = l => l.map(s => `<option>${s}</option>`).join('');
-state.innerHTML = `<option value="">Choose your state</option><optgroup label="With a centre">${opts(states)}</optgroup><optgroup label="Other states">${opts(OTHERS)}</optgroup>`;
-state.addEventListener('change', () => show());
+/* only the states where we have a centre, plus one way out for everyone else */
+const panel = $('.sts5'), total = s => CENTRES.reduce((t, x) => t + (x[0] === s ? x[2] : 0), 0);
+panel.innerHTML = [...new Set(CENTRES.map(x => x[0]))].sort().map(s => `<button data-state="${s}">${s}<small>${total(s)} ${total(s) > 1 ? 'centres' : 'centre'}</small></button>`).join('') + '<button data-state="">Somewhere else<small>Free online courses</small></button>';
+const open = on => { panel.hidden = !on; state.setAttribute('aria-expanded', on) };
+state.addEventListener('click', () => open(panel.hidden));
+panel.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  picked = b.dataset.state; $('#sv5').textContent = picked || 'Somewhere else';
+  panel.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); open(false); state.focus(); show() });
+const box = state.parentElement;
+document.addEventListener('click', e => box.contains(e.target) || open(false));
+box.addEventListener('focusout', e => e.relatedTarget && !box.contains(e.relatedTarget) && open(false));
+box.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); state.focus() } });
 cities.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(b.dataset.city); cities.querySelector('[aria-pressed=true]').focus() });
 console.assert(Object.keys(TEACH).concat(FREE).every(id => byId(id) && POSE[id]), 'every course shown exists and has a Riya');
 show();
