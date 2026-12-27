@@ -46,7 +46,7 @@ $('.tlist').addEventListener('keydown', e => {
   if (to !== undefined) { e.preventDefault(); show(to); tabs[at].focus() }
 });
 /* links elsewhere on the page that open a tab */
-$$('[data-tab]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(+a.dataset.tab); stop(true); deck.scrollIntoView({ block: 'start' }) }));
+document.addEventListener('click', e => { const a = e.target.closest('[data-tab]'); if (!a) return; e.preventDefault(); show(+a.dataset.tab); if (a.dataset.sc) scene(+a.dataset.sc); stop(true); deck.scrollIntoView({ block: 'start' }) });
 }
 
 /* courses: pick a state, then a city, and see what our centres there teach.
