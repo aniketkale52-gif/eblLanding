@@ -130,4 +130,6 @@ new IntersectionObserver(async ([e], o) => {
   if (!e.isIntersecting) return;
   o.disconnect(); const im = new Image(); im.src = 'img/plane.webp'; await im.decode(); sec.classList.add('fly5');
 }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(sec.querySelector('h2'));
+const wall = sec.querySelector('.nur5');
+new IntersectionObserver(([e]) => wall.classList.toggle('on5', e.isIntersecting)).observe(wall);
 }
