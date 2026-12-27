@@ -17,6 +17,7 @@ h1,h2{font-weight:500}.btn.big{min-height:48px;padding:10px 24px;font-size:15px;
 /* Riya behind the top edge: the clip hides what is below it, room above and beside is for her wave */
 .riya-up{--s:210px;position:absolute;right:28px;bottom:100%;width:var(--s);height:calc(var(--s)*.7);clip-path:inset(-40px -40px 0);pointer-events:none}
 .riya-up canvas{position:absolute;left:0;bottom:0;width:var(--s);height:var(--s);transform:translateY(90%);transition:transform .8s var(--ease)}.riya-up.r-in canvas{transform:translateY(22%)}.riya-up.r-low canvas{transform:translateY(40.5%)}
+.riya-hop{position:absolute;z-index:2;left:0;top:0;width:92px;height:92px;opacity:0;pointer-events:none;transition:opacity .2s}.riya-hop.on{opacity:1}.riya-hop canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 87.5%}.riya-hop i{position:absolute;left:26%;right:26%;bottom:-2px;height:7px;border-radius:50%;background:radial-gradient(closest-side,rgba(41,51,83,.42),rgba(41,51,83,.26) 55%,transparent)}@media (max-width:700px){.riya-hop{width:74px;height:74px}.riya-hop i{height:6px}}
 .trow{display:flex;align-items:center;gap:8px}.tlist{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tlist button{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px 14px;border:1.5px solid var(--line);border-radius:23px;background:rgba(255,255,255,.62);font-size:14.5px;font-weight:500;transition:border-color .3s}
 .tlist button:hover{border-color:var(--a)}.tlist [aria-selected=true]{border-color:transparent}
@@ -157,9 +158,14 @@ img.lg5{display:block;width:auto;height:28px}b.lg5{display:block;font-size:18px;
 /* the fee banner: the same card, lying down */
 .plc5 .aid5{height:auto;min-height:304px;justify-content:center;margin-top:20px;padding:28px 50% 28px 48px}.plc5 .aid5 h3{font-size:clamp(24px,2.3vw,30px);line-height:1.25;letter-spacing:-.018em;text-wrap:balance}.plc5 .aid5 p{max-width:380px;margin-top:10px;font-size:16px;line-height:1.6}.plc5 .aid5 b{margin-top:20px}
 .aid5 .pic5{inset:0 40px 0 auto;width:334px;mask:linear-gradient(transparent,#000 9%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+/* the logo moves over: Riya lands on the left of the heading */
+.gtx5>img{margin-left:auto}
 @media (max-width:900px){.plc5 ul{gap:14px}.plc5 a{height:440px;padding:20px 16px 16px;border-radius:24px}.plc5 h3{font-size:18px}.plc5 a p{font-size:14px}.pic5{inset:110px 0 0}.plc5 a b{padding:0 14px;font-size:14px}}
 @media (max-width:700px){.plc5{padding:0 20px 64px}.plc5 ul{display:flex;margin:22px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.plc5 ul::-webkit-scrollbar{display:none}.plc5 li{flex:none;width:min(300px,82vw);scroll-snap-align:center}.pic5{inset:84px 0 0}.plc5 a p{font-size:15px}}
 @media (max-width:900px){.plc5 .aid5{height:auto;min-height:280px;margin-top:14px;padding:24px 49% 24px 28px}.aid5 .pic5{right:12px;width:min(44%,320px)}.plc5 .aid5 p{font-size:15px}}
 @media (max-width:700px){.plc5 .aid5{justify-content:flex-start;min-height:0;padding:24px 20px 20px}.aid5 .pic5{position:relative;inset:auto;order:1;width:auto;height:290px;margin:6px -20px -56px}.plc5 .aid5 b{order:2;margin-top:0}}
 /* no mouse to point with: the banner stays in colour, and so do the cards when they are not a swipe row */
 @media (max-width:700px),(hover:none){.aid5 .pic5 img+img{opacity:1}}@media (min-width:701px) and (hover:none){.pic5 img+img{opacity:1}}
+/* room above the headings for Riya's head, also when a link jumps there */
+.sto5,.plc5{padding-top:32px;scroll-margin-top:28px}
+@media (max-width:700px){.sto5,.plc5{padding-top:36px}.crs5{padding-top:52px}}

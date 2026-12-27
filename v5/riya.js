@@ -1,4 +1,4 @@
-/* Riya peeks over the deck: comes up, waves, then looks around and follows the mouse.
+/* Riya peeks over the deck: comes up, waves, then looks around and follows the mouse. Below the hero her head hops onto each section heading.
    The rig (down to pose) is copied from riya-v3-fluffy/riya.js; sizes are pixels of its source/front.webp (1312 x 1199). */
 (() => {
   const NAMES = ['body', 'wingL', 'cheekL', 'wingR', 'cheekR', 'eyes'];
@@ -140,6 +140,11 @@
     wave: { d: () => 3.2, f: t => {
       const up = wingUp(t, .22, 2.35), s = Math.sin((t - .72) * 11) * .3 * hold(t, .72, 2.2, .18), j = hold(t, .35, 2.4, .16);
       return { raiseR: .13 * hold(t, 0, .2, .18) - 2.05 * up + s * .6, swayR: s * .9, smile: j, tilt: -.035 * j, ears: .12 * j, bounce: .035 * arc((t - .2) / .5) - .03 * hold(t, .02, .18, .14) };
+    } },
+    land: { d: () => 1.6, f: t => { const j = hold(t, 0, 1.25, .12); return { smile: j, blush: .5 * j, ears: .08 * j, bounce: .03 * arc((t - .12) / .4) }; } },
+    go: { d: () => .98, f: (t, p) => {                                // one hop, ending in a squash
+      const a = arc((t - .14) / .66), j = hold(t, 0, .7, .1);
+      return { x: p.dx * j, y: p.dy * j, lean: p.dx * .24 * a, ears: -.22 * a, bounce: .06 * a - .07 * hold(t, 0, .08, .06) - .09 * hold(t, .78, .82, .08) };
     } }
   };
   const ADD = ['x', 'y', 'mouth', 'round', 'blush', 'pupil', 'ears', 'bounce', 'tilt', 'raiseL', 'raiseR', 'swayL', 'swayR', 'smile', 'lids', 'lidR', 'happyR', 'blink', 'breath', 'side', 'up', 'lean'];
@@ -154,41 +159,106 @@
   }
 
   const T = [], all = [0, 0, 1312, 1199];
-  function draw(s) {
+  function draw(s, head) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     for (const k of F1) gl.uniform1f(loc[k], s[k]);
     for (const k of F2) gl.uniform2f(loc[k], ...s[k]);
-    gl.uniform1i(loc.eyes, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T[5]); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1f(loc.onlyHead, head ? 1 : 0); gl.uniform1i(loc.eyes, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T[5]); gl.activeTexture(gl.TEXTURE0);
     const layer = (tex, rect, plain = 1, wing = 0, left = 0) => {
       gl.bindTexture(gl.TEXTURE_2D, T[tex]); gl.uniform4f(loc.rect, ...rect); gl.uniform1f(loc.plain, plain); gl.uniform1f(loc.wing, wing); gl.uniform1f(loc.mirror, left);
       gl.uniform1f(loc.raise, s.raise[left ? 0 : 1]); gl.uniform1f(loc.sway, s.sway[left ? 0 : 1]); gl.drawArrays(gl.TRIANGLES, 0, N * N * 6);
     };
+    if (head) return layer(6, all, 0);
     layer(0, all, 0); layer(1, [980, 680, 250, 360], 1, 1, 1); layer(2, [900, 560, 260, 290], 1, 0, 1); layer(3, [980, 680, 250, 360], 1, 1); layer(4, [900, 560, 260, 290]);
   }
 
   // ---- seen = seconds since she came into view: up at .9, wave at 1.5 (3.2s long), then she sinks to a peek
   let clock = 0, last = 0, seen = 0, soft = [0, 0], mouse, raf = 0;
-  function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; seen += dt;
-    const t = seen - 1.5, waving = t < MOVES.wave.d(), l = clock % 9;
-    peek.classList.toggle('r-in', seen > .9); peek.classList.toggle('r-low', !waving);
-    let want = waving ? [0, 0] : [-.8 * hold(l, 1.1, 2.4, .3) + .8 * hold(l, 5, 6.4, .3), -.3 * hold(l, 5, 6.4, .3)];
-    if (!waving && mouse && now - mouse.t < 2500) {
-      const b = cv.getBoundingClientRect(), c = x => Math.max(-1, Math.min(1, x)), reach = Math.max(210, b.width * .6);
+  const idle = () => { const l = clock % 9; return [-.8 * hold(l, 1.1, 2.4, .3) + .8 * hold(l, 5, 6.4, .3), -.3 * hold(l, 5, 6.4, .3)]; };
+  function tick(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; return dt; }
+  function aim(el, want, busy, now, dt) {                            // she looks at the mouse, unless she is busy
+    if (!busy && mouse && now - mouse.t < 2500) {
+      const b = el.getBoundingClientRect(), c = x => Math.max(-1, Math.min(1, x)), reach = Math.max(210, b.width * .6);
       want = [c((mouse.x - b.left - b.width / 2) / reach), c((mouse.y - b.top - b.height * .47) / reach)];
     }
     const far = Math.max(1, Math.hypot(...want));                      // corners would fold the picture
     soft = soft.map((v, i) => v + (want[i] / far - v) * (1 - Math.exp(-dt * 10)));
+  }
+  function frame(now) {
+    const dt = tick(now); seen += dt;
+    const t = seen - 1.5, waving = t < MOVES.wave.d();
+    peek.classList.toggle('r-in', seen > .9); peek.classList.toggle('r-low', !waving);
+    aim(cv, waving ? [0, 0] : idle(), waving, now, dt);
     draw(pose(clock, t > 0 && waving ? [{ name: 'wave', t, w: 1 }] : [], soft)); raf = requestAnimationFrame(frame);
   }
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
   Promise.all(NAMES.map(n => load(`img/riya/${n}.webp`))).then(t => {
     T.push(...t);
-    if (calm) { draw(pose(0, [], [0, 0])); peek.classList.add('r-in', 'r-low'); return; }
+    if (calm) { draw(pose(0, [], [0, 0])); peek.classList.add('r-in', 'r-low'); }
     // off screen she rests; back in view she says hello again
     new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(raf);
-      if (e.isIntersecting) { seen = 0; peek.classList.remove('r-in', 'r-low'); last = performance.now(); raf = requestAnimationFrame(frame); }
+      cancelAnimationFrame(raf); hero = e.isIntersecting;
+      if (hero && !calm) { seen = 0; peek.classList.remove('r-in', 'r-low'); last = performance.now(); raf = requestAnimationFrame(frame); }
+      headings();
     }).observe(peek);
+    load('img/riya/head.webp').then(t => { T[6] = t; headings(); });
   });
+
+  // ---- past the hero only her head goes on: one hop onto each heading, then she stays. Left heading: at its left edge. Centred heading: in the middle.
+  // Drawn with the hero's canvas (never both on screen) and copied over, so there is one WebGL context.
+  const heads = [...document.querySelectorAll('main > section:not(.hero) h2')], hop = document.createElement('div'), pic = document.createElement('canvas').getContext('2d'), shade = document.createElement('i');
+  pic.canvas.width = pic.canvas.height = 240; pic.imageSmoothingQuality = 'high';
+  hop.className = 'riya-hop'; hop.ariaHidden = 'true'; hop.append(shade, pic.canvas); document.body.append(hop);
+  let hero = true, near, home, pos, go, landed = 9, run = 0, wait;
+  function seat(h) {                                                  // the ground under her: 10px above the letters of the heading's first line
+    const css = getComputedStyle(h), r = document.createRange(), w = document.createTreeWalker(h, 4), all = [];
+    pic.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+    while (w.nextNode()) for (const m of w.currentNode.data.matchAll(/\S+/g)) {
+      r.setStart(w.currentNode, m.index); r.setEnd(w.currentNode, m.index + m[0].length);
+      const b = r.getBoundingClientRect(), t = pic.measureText(m[0]);
+      all.push({ line: b.top, l: b.left, r: b.right, y: b.top + t.fontBoundingBoxAscent - t.actualBoundingBoxAscent });
+    }
+    const line = all.filter(o => o.line < all[0].line + 8);
+    return { x: scrollX + (css.textAlign === 'center' ? (line[0].l + line.at(-1).r) / 2 : line[0].l + hop.offsetWidth * .4), y: scrollY + Math.min(...line.map(o => o.y)) - 10 };
+  }
+  const sit = () => { if (home && !go) { pos = seat(home); put(0, 0); if (calm) { show([]); draw(pose(0, [], [0, 0])); } } };
+  function put(lift, lean) {
+    const s = hop.offsetWidth, high = lift / s;
+    hop.style.transform = `translate(${pos.x - s / 2}px,${pos.y - s}px)`;
+    pic.canvas.style.transform = `translateY(${s * .125 - 6 - lift}px) rotate(${lean}rad)`;
+    shade.style.transform = `scale(${1 - .5 * high})`; shade.style.opacity = 1 - .8 * high;
+  }
+  function show(plays) { const p = pose(clock, plays, soft); draw(p, true); pic.clearRect(0, 0, 240, 240); pic.drawImage(cv, 0, 0, 240, 240); return p; }
+  function headings() {
+    hop.classList.toggle('on', !hero && !!home);
+    if (hero) { home = near = go = null; return; }
+    if (!T[6]) return;
+    if (home && !run && !calm) { last = performance.now(); run = requestAnimationFrame(hopping); }
+    const h = heads.filter(x => { const y = x.getBoundingClientRect().top; return y > 90 && y < innerHeight * .72; }).pop();
+    if (!h || h === near) return;
+    near = h; clearTimeout(wait);
+    wait = setTimeout(() => {                                          // wait until they stop flicking past
+      if (hero || near !== h || home === h) return;
+      const to = seat(h), y = pos && pos.y - scrollY;
+      const from = home && y > 0 && y < innerHeight ? pos : { x: -hop.offsetWidth, y: to.y }, dx = to.x - from.x, dy = to.y - from.y, far = Math.hypot(dx, dy) || 1;
+      home = h; pos = from; go = calm ? null : { t: 0, from, to, far, dx: dx / far, dy: dy / far * .8 };
+      if (calm) sit();
+      headings();
+    }, 120);
+  }
+  function hopping(now) {
+    const dt = tick(now), y = pos.y - scrollY;
+    if (hero || !go && (y < -20 || y > innerHeight + 200)) { run = 0; return; }   // rests while off screen
+    let lift = 0; landed += dt;
+    if (go) {
+      go.t += dt * 1.6; const k = clamp((go.t - .14) / .66), e = k * (.6 + .4 * ease(k));
+      pos = { x: go.from.x + (go.to.x - go.from.x) * e, y: go.from.y + (go.to.y - go.from.y) * e }; lift = arc(k) * Math.min(64, 24 + go.far * .12);
+    }
+    aim(hop, go ? [0, 0] : idle(), go, now, dt);
+    put(lift, show(go ? [{ name: 'go', w: 1, ...go }] : landed < 1.6 ? [{ name: 'land', t: landed, w: 1 }] : []).lean);
+    if (go && go.t > .98) { go = null; landed = 0; }
+    run = requestAnimationFrame(hopping);
+  }
+  addEventListener('scroll', headings, { passive: true });
+  new ResizeObserver(sit).observe(document.body);
 })();
