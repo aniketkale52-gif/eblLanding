@@ -6,6 +6,13 @@ const hero = $('.hero'), deck = $('.deck'), tabs = $$('.tlist button'), panels =
 const pill = () => $('#nav').classList.toggle('pill', scrollY > 24);
 addEventListener('scroll', pill, { passive: true }); pill();
 
+/* dots follow the mouse; placed first and then shown, so they never slide in from the last spot */
+const dots = $('.dots');
+if (matchMedia('(hover:hover)').matches) {
+  hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); dots.style.setProperty('--x', e.clientX - b.left + 'px'); dots.style.setProperty('--y', e.clientY - b.top + 'px'); void dots.offsetWidth; dots.classList.add('on') });
+  hero.addEventListener('pointerleave', () => dots.classList.remove('on'));
+}
+
 /* each tab plays its scenes; the fill lasts as long as they do, and its end opens the next tab.
    css pauses the fill on hover and keyboard focus, while the scenes play on for whoever is watching */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

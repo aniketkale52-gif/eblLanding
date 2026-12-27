@@ -4,6 +4,9 @@
 .hero[data-tone="2"]{--bg:#E3EFB6;--mid:#D0E488;--deep:#BDD660;--a:#4A6100}
 .hero[data-tone="3"]{--bg:#D3E6FC;--mid:#B9D8FA;--deep:#9CC5F4;--a:#1C599E}
 .hero .tail{background:var(--deep);opacity:.6;transition:background-color .8s var(--ease)}
+/* V4's dots around the mouse, in the open tab's colour; registered lengths let css do the glide */
+@property --x{syntax:"<length>";inherits:false;initial-value:0px}@property --y{syntax:"<length>";inherits:false;initial-value:0px}
+.hero .dots{background:var(--a)}.dots.on{transition:opacity .6s,--x .5s var(--ease),--y .5s var(--ease)}
 .hero .ring{border-color:rgba(255,255,255,.7)}
 .msg::before{background:radial-gradient(closest-side,rgba(255,255,255,.5) 30%,transparent)}
 .msg{max-width:860px;padding-top:126px}.msg em{color:var(--a);transition:color .8s}.msg p{max-width:640px;margin:16px auto 24px;font-size:17px}
