@@ -13,8 +13,8 @@ if (matchMedia('(hover:hover)').matches) {
   hero.addEventListener('pointerleave', () => dots.classList.remove('on'));
 }
 
-/* each tab plays its scenes; the fill lasts as long as they do, and its end opens the next tab.
-   css pauses the fill on hover and keyboard focus, while the scenes play on for whoever is watching */
+/* each tab plays its scenes; the line round the tab takes as long as they do, and its end opens the next tab.
+   css pauses the line on hover and keyboard focus, while the scenes play on for whoever is watching */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scenes = panels.map(p => [...p.querySelectorAll('.sc')]);
 let at = 0, step = 0, clock;
@@ -33,12 +33,12 @@ const show = i => {
   scene(calm ? scenes[at].length - 1 : 0);
 };
 const stop = on => { deck.classList.toggle('held', on); hold.setAttribute('aria-pressed', on) };
-deck.addEventListener('animationend', e => { if (e.animationName === 'fill') show(at + 1) });
+deck.addEventListener('animationend', e => { if (e.animationName === 'edge') show(at + 1) });
 new IntersectionObserver(([e]) => { deck.classList.toggle('wait', !e.isIntersecting); scene(step) }, { threshold: .1 }).observe(deck);
 hold.addEventListener('click', () => { const on = !deck.classList.contains('held'); stop(on); deck.classList.toggle('still', on); scene(step) });
 show(0);
 
-tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+tabs.forEach((t, k) => t.addEventListener('click', () => { if (k !== at) show(k) }));
 /* a finger can't hover, so touching the deck stops the timer */
 deck.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('.hold')) stop(true) });
 $('.tlist').addEventListener('keydown', e => {
