@@ -169,7 +169,7 @@ img.lg5{display:block;width:auto;height:28px}
 /* no mouse to point with: the banner stays in colour, and so do the cards when they are not a swipe row */
 @media (min-width:701px) and (hover:none){.pic5 img+img{opacity:1}}
 /* one rhythm: every section sets only the space above itself */
-main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin-top:calc(96px - var(--up))}main>section:last-child{margin-bottom:104px}main>section:not(.hero,.num5):has(h2 .hi){--up:88px}
+main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin-top:calc(96px - var(--up))}main>section:last-child{margin-bottom:104px}main>section:not(.hero,.num5):has(.hi){--up:88px}
 @media (max-width:700px){main>section:not(.hero,.num5){--up:76px;scroll-margin-top:calc(84px - var(--up))}main>section:last-child{margin-bottom:64px}}
 /* hover menu (menu.js): one panel per word, all in the same spot under the bar, so moving along fades one into the next */
 .bar nav{align-items:center}.mw5{display:flex;align-items:center}.mw5>a{padding-right:2px}.mw5>button{display:grid;place-items:center;width:20px;height:44px;margin-right:6px;padding:0;border:0;border-radius:12px;background:none;color:inherit}.mw5>button .im{width:14px;height:14px;rotate:90deg;transition:rotate .25s var(--ease)}.mw5.on>button .im{rotate:-90deg}.bar nav .mw5.on>a,.mw5.on>button,.mw5>button:hover{color:var(--violet)}
@@ -206,15 +206,14 @@ main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.gov5 img{animation:gov5 linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}}@keyframes gov5{from{transform:translateY(48px) scale(.92)}}
 @media (max-width:900px){.gov5 ul{gap:16px;padding:32px 18px 28px}.gov5 img{height:160px}.gov5 li:last-child img{height:134px;margin-top:26px}.gov5 b{font-size:16px}.gov5 span{font-size:14px}}
 @media (max-width:700px){.gov5{padding:0 20px}.gov5 ul{grid-template-columns:1fr;gap:22px;margin-inline:-8px;padding:24px 16px;border-radius:24px}.gov5 li{display:grid;grid-template-columns:116px 1fr;column-gap:16px;text-align:left}.gov5 li img{grid-row:1/3;place-self:center;height:110px;margin:0}.gov5 li:last-child img{height:92px;margin:0}.gov5 b{align-self:end;font-size:17px;text-wrap:balance}.gov5 span{align-self:start;font-size:15px}}
-/* questions. V4's .qs opens and closes them; .tk5 is the way to a person */
-.faq5{display:grid;grid-template:auto 1fr/360px minmax(0,1fr);gap:0 64px;max-width:1128px;margin:auto;padding:0 24px}.faq5 h2{font-size:clamp(26px,2.5vw,34px);line-height:1.2;letter-spacing:-.018em}
-.faq5 .qs{grid-area:1/2/3/3}.tk5{max-width:310px;margin-top:22px}.tk5 p{font-size:16px;color:var(--soft)}.tk5 a,.tk5 button{display:flex;align-items:center;gap:8px;width:100%;margin-top:18px;padding:0;border:0;background:none;color:var(--soft);font:inherit;font-size:14.5px;line-height:1.45;text-align:left;text-decoration:none;cursor:pointer}.tk5 b{display:block;font-size:17px;font-weight:500;color:var(--navy);transition:color .25s}.tk5 :is(a,button):hover b{color:var(--violet)}
+/* questions. V4's .qs opens and closes them */
+.faq5{display:grid;grid-template-columns:360px minmax(0,1fr);gap:0 64px;max-width:1128px;margin:auto;padding:0 24px}.faq5 h2{font-size:clamp(26px,2.5vw,34px);line-height:1.2;letter-spacing:-.018em}
 .faq5 .qs{display:block;counter-reset:q}.faq5 .qs details,.faq5 .qs details:hover{border-radius:0;background:none;border-bottom:1.5px solid var(--line)}.faq5 details:first-child{margin-top:-20px}
 .faq5 .qs summary{counter-increment:q;justify-content:flex-start;gap:0;min-height:72px;padding:14px 0;border-radius:10px;font-size:18px;transition:color .25s}.faq5 .qs summary:hover{color:var(--violet)}.faq5 summary::before{content:counter(q,decimal-leading-zero);flex:0 0 48px;font-size:14px;font-weight:400;color:var(--soft)}
 .faq5 summary::after{content:"";flex:none;width:16px;height:16px;margin:0 4px 0 auto;background:linear-gradient(currentColor,currentColor) 50%/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.6px 100% no-repeat;transition:rotate .3s var(--ease)}.faq5 [open] summary::after{rotate:45deg}
 .faq5 details p{max-width:none;padding:0 48px 26px;font-size:16px;line-height:1.65;color:var(--soft)}.faq5 .qs a{color:var(--violet);font-weight:500;text-underline-offset:4px;white-space:nowrap}
 @media (max-width:900px){.faq5{grid-template-columns:250px minmax(0,1fr);column-gap:36px}}
-@media (max-width:700px){.faq5{display:block;padding:0 20px}.tk5{max-width:none;margin-top:28px}.faq5 details:first-child{margin-top:8px}.faq5 .qs summary{min-height:64px;font-size:16.5px}.faq5 summary::before{flex-basis:36px}.faq5 details p{padding:0 8px 22px 36px}}
+@media (max-width:700px){.faq5{display:block;padding:0 20px}.faq5 details:first-child{margin-top:8px}.faq5 .qs summary{min-height:64px;font-size:16.5px}.faq5 summary::before{flex-basis:36px}.faq5 details p{padding:0 8px 22px 36px}}
 /* last button. One piece with the footer: the footer's own top is a gentle hill, edged with the logo's two lines, and Riya (drawn by riya.js) stands on it */
 main>section.end5:last-child{--up:112px;position:relative;margin-bottom:0;background:linear-gradient(rgba(207,193,246,0),#CFC1F6)}
 .in5{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,56px);width:min(1200px,100% - 48px);margin:auto}.in5>div{padding-bottom:84px}
@@ -262,12 +261,6 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 .team :is(.a,.b,.c){transform-origin:50% 100%;animation-name:hihop;animation-duration:4s}.team .c{animation-delay:.2s}.team .b{animation-delay:.4s}
 
 }
-/* the two big glass ones beside the questions: the phone rings, the chat bubble types */
-.hi.gl5{flex:none;width:72px;height:72px;margin:0 0 0 -8px}.phone .a{animation-name:hiring;animation-duration:4s}.phone .b{animation-name:hipop;animation-duration:4s}
-.riya .b{animation-name:hipop;animation-duration:4s;animation-delay:.9s}.riya .c{animation-name:hidot;animation-duration:4s}.riya .c+.c{animation-delay:.18s}.riya .c+.c+.c{animation-delay:.36s}
-@keyframes hiring{0%,30%,100%{transform:none}4%,12%,20%{transform:rotate(-8deg)}8%,16%,24%{transform:rotate(8deg)}}
-@keyframes hipop{0%,30%,100%{transform:none}12%{transform:translate(1px,-1.5px) scale(1.12)}22%{transform:scale(.97)}}
-@keyframes hidot{0%,24%,100%{transform:none}6%{transform:translateY(-2.6px)}12%{transform:none}18%{transform:translateY(-1.6px)}}
 @keyframes hipin{0%,34%,100%{transform:none}8%{transform:translateY(-7px) scale(.96,1.05)}15%{transform:scale(1.08,.9)}21%{transform:translateY(-3px)}27%{transform:scale(1.03,.97)}}
 @keyframes hishade{0%,34%,100%{transform:none}8%{transform:scale(.55)}15%{transform:scale(1.15)}21%{transform:scale(.8)}}
 @keyframes histeps{0%{transform:translate(9.500px,23.500px) scale(0)}6%{transform:translate(9.500px,23.500px)}12%{transform:translate(9.500px,23.500px)}18%{transform:translate(17px,8px) rotate(36deg)}24%{transform:translate(24px,16.500px) rotate(72deg)}29%{transform:translate(24px,16.500px) rotate(72deg)}35%{transform:translate(31.500px,0) rotate(108deg)}41%{transform:translate(38.500px,8.500px) rotate(144deg)}45%{transform:translate(38.500px,8.500px) rotate(144deg) scale(1.25)}50%,96%{transform:translate(38.500px,8.500px) rotate(144deg)}100%{transform:translate(38.500px,8.500px) rotate(144deg) scale(0)}}
@@ -298,4 +291,4 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 .ul5{position:relative;white-space:nowrap}.ul5::after{content:"";position:absolute;z-index:-1;left:-2px;right:-2px;bottom:-.14em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C25 2 68 1.500 98 5' fill='none' stroke='%23EDB140' stroke-width='3.500' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%}
 h2:has(.ul5){position:relative;z-index:0}
 @media (prefers-reduced-motion:no-preference){.ul5::after{clip-path:inset(-4px 100% -4px 0)}.ul5.on5::after{clip-path:inset(-4px 0);transition:clip-path .8s .25s cubic-bezier(.6,0,.2,1)}}
-@media (max-width:700px){main>section:not(.hero,.num5):has(h2 .hi){--up:60px}}
+@media (max-width:700px){main>section:not(.hero,.num5):has(.hi){--up:60px}}
