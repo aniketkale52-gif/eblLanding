@@ -10,8 +10,8 @@ const chips = (label, name, all) => `<fieldset class="chips"><legend>${label}</l
 const need = (icon, title, why) => `<li>${im(icon)}<span><b>${title}</b><small>${why}</small></span></li>`;
 const tick = (name, title, why = '') => `<label><input type="checkbox" name="${name}" value="yes"><span>${title}${why && `<small>${why}</small>`}</span></label>`;
 const pass = (label, name, hint, auto = 'new-password') => `<div class="f"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" type="password" autocomplete="${auto}"${auto === 'new-password' ? ' minlength="8"' : ''} required><button type="button" class="eye" aria-label="Show password" aria-pressed="false">${im('eye')}</button></span>${hint === null ? '' : `<small${name === 'confirm' ? ' role="status"' : ''}>${hint}</small>`}</div>`;
-// the field an OTP proves, and the OTP boxes the main button opens above itself
-const verified = (label, name, attrs) => `<div class="f ver"><label for="reg-${name}">${label}</label><span class="in"><input id="reg-${name}" name="${name}" ${attrs} required><b class="ok" role="status"></b></span></div>`;
+// the field an OTP proves (locked once the OTP is sent, with a link to change it), and the OTP boxes that open under it
+const verified = (label, name, attrs) => `<div class="f ver"><div class="lab"><label for="reg-${name}">${label}</label><button type="button" class="change" hidden>Change ${label.toLowerCase()}</button></div><span class="in"><input id="reg-${name}" name="${name}" ${attrs} required><b class="ok" role="status"></b></span></div>`;
 const otp = (label, tip) => `<div class="f codes" hidden><label for="reg-code">${label}</label><span class="otp"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code">${'<i></i>'.repeat(4)}</span><p class="hint">${tip} <button type="button" class="again"></button></p></div>`;
 
 // The dashboard is a separate project. On the live site vercel.json shows it under /app; localhost has no such rule.
@@ -28,7 +28,6 @@ const CONSENT = `<section class="agree" aria-labelledby="reg-agree"><div class="
     ${tick('agree', '<b>I agree to what’s needed to join</b>', 'Run my classes and tests, share my progress with my college and programme sponsor, and check it’s me by face and voice')}
     ${tick('record', 'Record my speaking practice <i>Optional</i>')}
     ${tick('alerts', 'Job alerts on SMS and WhatsApp <i>Optional</i>')}</section>
-  <p class="hint">Under 18? A parent or guardian needs to agree too.</p>
   <dialog class="sheet" aria-labelledby="reg-full"><div class="sheet-top"><h2 id="reg-full" tabindex="-1" autofocus>Your data, your choice</h2><button type="button" class="x" aria-label="Close">${im('plus')}</button></div>
     <div class="sheet-body"><p>This is what we may use, and why. You can change it any time in Profile.</p>
       <h3>Needed to join</h3><ul>
@@ -49,14 +48,15 @@ const STEPS = {
   staff: { title: 'Welcome back', sub: 'For EduBridge admins and content managers.', cta: 'Log in', soon: 'Staff pages aren’t ready yet.',
     body: input('Work email', 'work', 'type="email" autocomplete="username" required') + pass('Password', 'workpass', null, 'current-password') },
   about: { part: 1, title: 'About you', sub: 'Register once for courses, your free test and jobs.', cta: 'Continue', next: 'phone',
-    body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"') + `<div class="two pw">${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</div>` + otp('Enter the 4-digit OTP from your email', 'Not in your inbox? Look in Spam.') },
+    body: input('Full name', 'name', 'autocomplete="name" required', 'As on your ID') + verified('Email', 'email', 'type="email" autocomplete="email"') + otp('Enter the 4-digit OTP from your email', 'Not in your inbox? Look in Spam.') + `<fieldset class="two pw" aria-label="Password" hidden disabled>${pass('Password', 'password', 'At least 8 characters')}${pass('Confirm password', 'confirm', '')}</fieldset>` },
   phone: { part: 2, title: 'Your mobile number', sub: 'We’ll send a 4-digit OTP by SMS.', cta: 'Continue', next: 'id', back: 'about',
     body: verified('Mobile number', 'phone', 'type="tel" autocomplete="tel" pattern="[+0-9 ]{10,16}" title="Your 10-digit mobile number"') + otp('Enter the 4-digit OTP from your SMS', 'It can take a minute.') },
-  id: { part: 3, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'phone', skip: ['I don’t have it now, I’ll type instead', 'details'],
-    body: `<div class="drop">${im('file')}<b>Front side</b><span>College ID or marks memo</span><div><button type="button" class="btn">Choose a file</button></div></div>
+  id: { part: 3, title: 'Add your college ID or marks memo', sub: 'We read your details from it, so you don’t have to type.', cta: 'Continue', next: 'details', back: 'phone',
+    body: `<div class="drop" role="status">${im('file')}<b>Front side</b><span>College ID or marks memo</span><div><button type="button" class="btn">Choose a file</button></div></div>
       <ul class="tips"><li>${im('check')}Flat, dark surface, all 4 corners showing</li><li>${im('check')}No shadow or glare on the name</li><li>${im('shield')}Only your trainer and our team can see this</li></ul>` },
   details: { part: 4, title: 'Check your details', sub: 'Fix anything that looks wrong.', cta: 'Go to my dashboard', go: HOME, back: 'id',
-    body: input('College', 'college', 'required') + `<div class="two">${input('Course or stream', 'course', 'required')}${input('Your pincode', 'pin', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 digits" required')}</div>` + chips('Year', 'year', ['1st year', '2nd year', '3rd year', 'Finished']) + chips('Gender', 'gender', ['Woman', 'Man', 'Other', 'Prefer not to say']) + CONSENT },
+    body: input('College', 'college', 'required') + `<div class="two">${input('Course or stream', 'course', 'required')}${input('Your pincode', 'pin', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 digits" required')}</div>` + chips('Year', 'year', ['1st year', '2nd year', '3rd year', 'Finished']) + chips('Gender', 'gender', ['Woman', 'Man', 'Other', 'Prefer not to say']) + chips('How old are you?', 'age', ['Under 18', '18 or older'])
+      + `<fieldset class="kid" aria-label="Parent or guardian" hidden disabled>${input('Parent or guardian’s email', 'parent', 'type="email" autocomplete="off" required', 'You’re under 18, so we’ll email them to ask if you can join.')}</fieldset>` + CONSENT },
 };
 
 function signUp(form, start) {
@@ -78,16 +78,16 @@ function signUp(form, start) {
       <h2 tabindex="-1" id="reg-title">${s.title}</h2><p class="sub">${s.sub}</p>
       ${s.body}
       <button class="btn big">${s.cta}${im('arrow')}</button>
-      ${s.skip ? `<button type="button" class="skip">${s.skip[0]}</button>` : ''}
       ${id === 'about' ? '<p class="fine">By registering, you agree to our <a href="https://www.edubridgeindia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a> and <a href="https://www.edubridgeindia.com/privacy-and-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>' : ''}`;
     form.querySelectorAll('[name]').forEach(f => /radio|checkbox/.test(f.type) ? f.checked = data[f.name] === f.value : f.value = data[f.name] ?? '');
     paint(); check();
     const go = form.querySelector('.btn.big'), drop = form.querySelector('.drop');
     if (drop) {
-      go.disabled = true;
+      const verify = () => { drop.classList.add('ok'); drop.innerHTML = `${im('check')}<b>College ID or marks memo verified</b><span>We filled in your details from it.</span>` };
+      go.disabled = !data.idOk;
+      if (data.idOk) verify(); // coming back to this step keeps it
       drop.addEventListener('click', e => { if (!e.target.closest('button')) return;
-        Object.assign(data, fromId); go.disabled = false;
-        drop.classList.add('ok'); drop.innerHTML = `${im('check')}<b>College ID added</b><span>We filled in your details from it.</span>`; go.focus() });
+        Object.assign(data, fromId, { idOk: true }); go.disabled = false; verify(); go.focus() });
     }
     form.closest('.scroll').scrollTop = 0;
     if (page && !first) scrollTo(0, 0); // on phones the whole page scrolls, not .scroll
@@ -96,15 +96,22 @@ function signUp(form, start) {
   // code boxes: one real input (so paste and autofill work) over boxes that show each digit
   const paint = () => form.querySelectorAll('.otp').forEach(o => { const c = o.firstChild, all = o.querySelectorAll('i'); c.value = c.value.replace(/\D/g, '').slice(0, all.length);
     all.forEach((b, i) => { b.textContent = c.value[i] ?? ''; b.classList.toggle('at', i === Math.min(c.value.length, all.length - 1)) }) });
-  // what the current step still needs: the code, and two passwords that match
+  // what the current step still needs: the code, then two passwords that match
   function check() {
-    const f = form.querySelector('.ver'), codes = form.querySelector('.codes'), big = form.querySelector('.btn.big'), two = form.querySelector('[name=confirm]');
+    const f = form.querySelector('.ver'), codes = form.querySelector('.codes'), big = form.querySelector('.btn.big'), two = form.querySelector('[name=confirm]'), pw = form.querySelector('.pw');
     if (f) {
       const el = f.querySelector('input'), ok = !!el.value && data[el.name + 'Ok'] === el.value;
       f.classList.toggle('done', ok);
       const say = f.querySelector('.ok'); if (!!say.firstChild !== ok) say.innerHTML = ok ? im('check') + 'Verified' : '';
       big.firstChild.data = ok || !codes.hidden ? 'Continue' : 'Send OTP';
       big.disabled = !ok && !codes.hidden;
+      el.readOnly = ok || !codes.hidden; f.querySelector('.change').hidden = !el.readOnly;
+      if (pw) pw.hidden = pw.disabled = !ok; // disabled too, or the hidden required boxes would block Send OTP
+    }
+    const kid = form.querySelector('.kid');
+    if (kid) {
+      kid.hidden = kid.disabled = form.elements.age.value !== 'Under 18';
+      const el = kid.querySelector('input'); el.setCustomValidity(el.value && el.value.toLowerCase() === data.email.toLowerCase() ? 'This is your email. Add your parent or guardian’s' : '');
     }
     const agree = form.querySelector('[name=agree]');
     agree?.setCustomValidity(agree.checked ? '' : 'Tick this box to join');
@@ -125,9 +132,8 @@ function signUp(form, start) {
   form.addEventListener('input', e => {
     paint();
     const el = form.querySelector('.ver input'), codes = form.querySelector('.codes');
-    if (e.target === el) codes.hidden = true; // a new address needs a new OTP
-    else if (e.target.id === 'reg-code' && e.target.value.length === 4) {
-      data[el.name + 'Ok'] = el.value; codes.hidden = true; check(); form.querySelector('.btn.big').focus();
+    if (e.target.id === 'reg-code' && e.target.value.length === 4) {
+      data[el.name + 'Ok'] = el.value; codes.hidden = true; check(); (form.querySelector('.pw input') || form.querySelector('.btn.big')).focus();
     }
     check();
   });
@@ -143,12 +149,15 @@ function signUp(form, start) {
       sheet.close();
     }
     if (e.target.closest('.again')) send();
+    if (e.target.closest('.change')) { // a new address needs a new OTP
+      const el = form.querySelector('.ver input');
+      delete data[el.name + 'Ok']; form.querySelector('.codes').hidden = true; clearInterval(timer); check(); el.focus(); el.select();
+    }
     const tab = e.target.closest('[data-to]');
     if (tab) { keep(); show(tab.dataset.to) }
     const eye = e.target.closest('.eye');
     if (eye) { const el = eye.previousElementSibling, on = el.type === 'password'; el.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on) }
     if (e.target.closest('.back')) { keep(); page && history.state.n ? history.back() : show(STEPS[at].back) }
-    if (e.target.closest('.skip')) { keep(); move(STEPS[at].skip[1]) }
   });
   swap.addEventListener('click', e => { if (!e.target.closest('a')) return; e.preventDefault(); keep(); show(STEPS[at].part ? 'login' : 'about') });
   if (page) { history.scrollRestoration = 'manual'; addEventListener('popstate', e => { if (e.state) { keep(); show(e.state.step, false, true) } }) }
