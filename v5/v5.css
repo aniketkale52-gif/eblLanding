@@ -29,8 +29,6 @@ h1,h2{font-weight:500}.btn.big{min-height:48px;padding:10px 24px;font-size:15px;
 .deck:is(:hover,:has(:focus-visible),.wait) .edge rect{animation-play-state:paused}
 .deck.held [aria-selected=true] .edge rect{animation:none;stroke-dashoffset:0}
 @keyframes edge{to{stroke-dashoffset:0}}
-.hold{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none}.hold:hover{background:var(--v1)}
-.hold i{width:12px;height:14px;border:solid var(--navy);border-width:0 4px}.held .hold i{width:0;height:0;border-width:7.5px 0 7.5px 13px;border-color:transparent transparent transparent var(--navy);margin-left:3px}
 /* every panel shares one cell, so the page below never jumps */
 .pans{display:grid;margin-top:10px}.pan5{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}.pan5.on{visibility:visible;opacity:1;transition:opacity .5s .1s}
 .say5{padding:26px 10px 26px 30px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
@@ -86,10 +84,15 @@ h1,h2{font-weight:500}.btn.big{min-height:48px;padding:10px 24px;font-size:15px;
 .now .prog{animation:rise .6s .2s var(--ease) both}.now .prog:nth-child(2){animation-delay:.6s}.now .prog:nth-child(3){animation-delay:1s}
 }
 @keyframes drift5{to{transform:translateY(-120px)}}@keyframes drift6{to{transform:translateY(120px)}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes word{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.5)}}@keyframes pick{from{border-color:var(--line);background:#fff;font-weight:400}}@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(24deg)}}@keyframes step{from{border-color:#ECEDF3;color:var(--soft)}}
-@media (prefers-reduced-motion:reduce){.edge rect,.owl,.cam img,.art .wv i,.tail::after{animation:none!important}.sc{transition:none}.tlist [aria-selected=true] .edge rect{stroke-dashoffset:0}.hold{display:none}}
+@media (prefers-reduced-motion:reduce){.edge rect,.owl,.cam img,.art .wv i,.tail::after{animation:none!important}.sc{transition:none}.tlist [aria-selected=true] .edge rect{stroke-dashoffset:0}}
 @media (max-width:900px){.msg{padding-top:112px}.tlist button{flex-direction:column;gap:3px;min-height:66px;border-radius:20px;--r:19px;font-size:14px;line-height:1.2}.pan5{grid-template-columns:minmax(0,1fr);gap:0;grid-template-rows:auto 1fr}.say5{padding:20px 14px 24px;justify-content:flex-start}.art{min-height:390px;padding:22px}}
-@media (max-width:600px){.hero{padding-bottom:32px}.deck{width:calc(100% - 24px);padding:10px;border-radius:28px;margin-top:28px}.tlist{grid-template-columns:repeat(2,minmax(0,1fr))}.tlist button{flex-direction:row;min-height:48px;padding:6px 8px;gap:7px}.tlist .im{width:19px;height:19px}.trow{align-items:stretch;gap:4px}.hold{width:36px;height:auto}.msg p{font-size:16px}.art{border-radius:20px;padding:18px 16px}#tp3 .sc:first-child{margin:-18px -16px;border-radius:20px}.tlist button{--r:23px}.seal{right:-6px}}
-@media (max-width:380px){.tlist .im{display:none}.tlist button{font-size:13.5px;padding-inline:4px}.lis>span{padding-inline:14px}.jb{padding-inline:16px}.jb ol{font-size:12.5px}.rpt li{grid-template-columns:92px 1fr}}
+@media (max-width:600px){.hero{padding-bottom:32px}.deck{width:calc(100% - 24px);padding:10px;border-radius:28px;margin-top:28px}.msg p{font-size:16px}.art{border-radius:20px;padding:18px 16px}#tp3 .sc:first-child{margin:-18px -16px;border-radius:20px}.seal{right:-6px}}
+/* phones: the demo comes first, the tabs slide in one line under it (v5.js keeps the open one in the middle), then a few words. The panels step aside so their two halves can sit on either side of the tabs */
+@media (max-width:600px){.deck{display:grid;grid-template-columns:minmax(0,1fr)}.pans,.pan5{display:contents}.art,.say5{grid-column:1;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s,background-color .8s var(--ease)}.on>:is(.art,.say5){visibility:visible;opacity:1;transition:opacity .5s .1s,background-color .8s var(--ease)}
+.art{grid-row:1;min-height:372px}.sc:not(:has(>.talk))>:not(.mont5){zoom:.88}.trow{grid-row:2;margin:10px -10px 0}.say5{grid-row:3;align-items:center;padding:14px 10px 12px;text-align:center}.say5 :is(h2,p){text-wrap:balance}.say5 .icn,.fx{display:none}.nx{margin-top:auto}
+.tlist{display:flex;gap:8px;padding:4px 26px;overflow-x:auto;scrollbar-width:none;mask:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}.tlist::-webkit-scrollbar{display:none}.tlist button{flex:none;flex-direction:row;gap:8px;min-height:46px;padding:6px 18px;font-size:14.5px;border-radius:23px;--r:22px}
+}
+@media (max-width:380px){.lis>span{padding-inline:14px}.jb{padding-inline:16px}.jb ol{font-size:12.5px}.rpt li{grid-template-columns:92px 1fr}}
 /* smaller where the buttons come near her corner; below 1024 she gets her own strip above the deck */
 @media (max-width:1200px){.riya-up{--s:190px}}
 @media (max-width:1023px){.riya-up{--s:164px;right:18px}.deck{margin-top:112px}}
