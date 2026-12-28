@@ -13,9 +13,9 @@ if (matchMedia('(hover:hover)').matches) {
   hero.addEventListener('pointerleave', () => dots.classList.remove('on'));
 }
 
-/* the heading icons, underlines and question bubbles only move while on screen */
+/* the heading icons and underlines only move while on screen */
 const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on5', e.isIntersecting)), { threshold: .6 });
-for (const i of document.querySelectorAll('.hi, .ul5, .qa5')) seen.observe(i);
+for (const i of document.querySelectorAll('.hi, .ul5')) seen.observe(i);
 
 /* photo walls and strips only move while on screen */
 for (const wall of document.querySelectorAll('.nur5, .wal5, .snap5')) new IntersectionObserver(([e]) => { wall.classList.toggle('on5', e.isIntersecting); if (e.isIntersecting) for (const i of wall.querySelectorAll('img')) if (i.offsetParent) i.loading = 'eager' }).observe(wall);

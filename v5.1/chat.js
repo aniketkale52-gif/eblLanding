@@ -65,6 +65,7 @@ function open() {
 }
 function shut() { chat.hidden = true; cor.classList.remove('off'); ask.ariaExpanded = 'false'; ask.focus({ preventScroll: true }) }
 ask.onclick = cor.querySelector('.hey5 button').onclick = open;
+const talk = document.querySelector('.tk5 button'); if (talk) talk.onclick = open; // the line beside the questions
 chat.querySelector('header button').onclick = shut;
 chat.addEventListener('keydown', e => e.key === 'Escape' && shut());
 log.addEventListener('click', e => {
