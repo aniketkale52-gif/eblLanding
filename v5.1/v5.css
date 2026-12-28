@@ -169,7 +169,7 @@ img.lg5{display:block;width:auto;height:28px}
 /* no mouse to point with: the banner stays in colour, and so do the cards when they are not a swipe row */
 @media (min-width:701px) and (hover:none){.pic5 img+img{opacity:1}}
 /* one rhythm: every section sets only the space above itself */
-main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin-top:calc(96px - var(--up))}main>section:last-child{margin-bottom:104px}
+main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin-top:calc(96px - var(--up))}main>section:last-child{margin-bottom:104px}main>section:not(.hero,.num5):has(.hi){--up:88px}
 @media (max-width:700px){main>section:not(.hero,.num5){--up:76px;scroll-margin-top:calc(84px - var(--up))}main>section:last-child{margin-bottom:64px}}
 /* hover menu (menu.js): one panel per word, all in the same spot under the bar, so moving along fades one into the next */
 .bar nav{align-items:center}.mw5{display:flex;align-items:center}.mw5>a{padding-right:2px}.mw5>button{display:grid;place-items:center;width:20px;height:44px;margin-right:6px;padding:0;border:0;border-radius:12px;background:none;color:inherit}.mw5>button .im{width:14px;height:14px;rotate:90deg;transition:rotate .25s var(--ease)}.mw5.on>button .im{rotate:-90deg}.bar nav .mw5.on>a,.mw5.on>button,.mw5>button:hover{color:var(--violet)}
@@ -245,34 +245,28 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 .dot5{display:flex;gap:5px;padding-block:17px!important}.dot5 i{width:7px;height:7px;border-radius:50%;background:var(--v3);animation:dot5 1s infinite}.dot5 i+i{animation-delay:.15s}.dot5 i+i+i{animation-delay:.3s}@keyframes dot5{30%{transform:translateY(-5px)}60%{transform:none}}
 .chat5 form{display:flex;flex:none;gap:6px;margin:0 12px 12px;padding:5px 5px 5px 18px;border-radius:28px;background:#fff;box-shadow:0 0 0 1.5px #D6D3E8}.chat5 form:focus-within{box-shadow:0 0 0 2px var(--violet)}.chat5 input{flex:1;border:0;background:none;font-size:16px;outline:0}.chat5 input::placeholder{color:var(--soft);font-size:15px}.chat5 form button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--navy);color:#fff}.chat5 form button:hover{background:var(--violet)}
 @media (max-width:640px){.hey5{display:none}.cor5{right:14px;bottom:14px;gap:16px}.chat5{right:10px;left:10px;bottom:10px;width:auto;height:min(560px,100dvh - 90px)}}
-/* the icon in front of a heading. Each plays its small move, rests, and plays again while it is on screen (page.js adds .on5) */
-.hi{display:inline-block;width:1.36em;height:1.36em;margin:-.3em .36em -.02em 0;vertical-align:-.32em;overflow:visible;filter:drop-shadow(0 .16em .16em rgba(91,67,181,.22))}.hi *{transform-box:fill-box;transform-origin:50% 50%}
-.steps .a{transform:translate(38.500px,8.500px)}.medal .a{transform:translate(24px,18.500px)}.compass .a{transform:rotate(38deg)}
+/* the icon above a heading. Each plays its small move, rests, and plays again while it is on screen (page.js adds .on5) */
+.hi{display:inline-block;width:max(1.06em,32px);height:max(1.06em,32px);margin:0 -2px 10px;vertical-align:bottom;overflow:visible;filter:drop-shadow(0 .16em .16em rgba(91,67,181,.22))}.hi *{transform-box:fill-box;transform-origin:50% 50%}
+.steps .a{transform:translate(38.500px,8.500px)}.medal .a{transform:translate(24px,18.500px)}
 @media (prefers-reduced-motion:no-preference){
 .hi :is(.a,.b,.c){animation:0s ease-in-out infinite paused}.hi.on5 :is(.a,.b,.c){animation-play-state:running}
 .pin .a{transform-origin:50% 100%;animation-name:hipin;animation-duration:4s}.pin .b{animation-name:hishade;animation-duration:4s}
 .steps .a{animation-name:histeps;animation-duration:5s}
 .grad .a{transform-origin:100% 0;animation-name:hiswing;animation-duration:4.500s}.grad .b{animation-name:hiflip;animation-duration:4.500s}
 .sign .a{transform-origin:45% 50%;animation-name:hiswing;animation-duration:4.500s}.sign .b{transform-origin:55% 50%;animation-name:hiswing;animation-duration:4.500s;animation-delay:.35s}
-.compass .a{animation-name:hineedle;animation-duration:5s}
 .medal .a{animation-name:histar;animation-duration:4.500s}
-.flag .a{transform-origin:0 50%;animation-name:hiwave;animation-duration:2.400s}
 .mail .a{animation-name:himail;animation-duration:4.500s}
 .sprout .a{transform-origin:100% 100%;animation-name:higrow;animation-duration:5s}.sprout .b{transform-origin:0 100%;animation-name:higrow;animation-duration:5s;animation-delay:.25s}
 .target .a{animation-name:hidart;animation-duration:4.500s}
 .team :is(.a,.b,.c){transform-origin:50% 100%;animation-name:hihop;animation-duration:4s}.team .c{animation-delay:.2s}.team .b{animation-delay:.4s}
 
-.bulb .a{animation-name:hiblink;animation-duration:4.500s}.bulb .b{animation-name:hirays;animation-duration:4.500s}
 }
-@keyframes hiblink{0%,12%,18%,100%{opacity:1}6%,15%{opacity:.45}}@keyframes hirays{0%,6%,15%{transform:scale(.7);opacity:0}12%{transform:scale(.9);opacity:.6}24%{transform:scale(1.12);opacity:1}32%,100%{transform:none;opacity:1}}
 @keyframes hipin{0%,34%,100%{transform:none}8%{transform:translateY(-7px) scale(.96,1.05)}15%{transform:scale(1.08,.9)}21%{transform:translateY(-3px)}27%{transform:scale(1.03,.97)}}
 @keyframes hishade{0%,34%,100%{transform:none}8%{transform:scale(.55)}15%{transform:scale(1.15)}21%{transform:scale(.8)}}
 @keyframes histeps{0%{transform:translate(9.500px,23.500px) scale(0)}6%{transform:translate(9.500px,23.500px)}12%{transform:translate(9.500px,23.500px)}18%{transform:translate(17px,8px) rotate(36deg)}24%{transform:translate(24px,16.500px) rotate(72deg)}29%{transform:translate(24px,16.500px) rotate(72deg)}35%{transform:translate(31.500px,0) rotate(108deg)}41%{transform:translate(38.500px,8.500px) rotate(144deg)}45%{transform:translate(38.500px,8.500px) rotate(144deg) scale(1.25)}50%,96%{transform:translate(38.500px,8.500px) rotate(144deg)}100%{transform:translate(38.500px,8.500px) rotate(144deg) scale(0)}}
 @keyframes hiswing{0%,40%,100%{transform:none}8%{transform:rotate(9deg)}17%{transform:rotate(-7deg)}25%{transform:rotate(4deg)}33%{transform:rotate(-2deg)}}
 @keyframes hiflip{0%,8%,40%,100%{transform:none}16%{transform:translateY(-5px) scaleX(.1)}24%{transform:translateY(-6px) scaleX(-1)}32%{transform:translateY(-2px) scaleX(.1)}}
-@keyframes hineedle{0%,46%,100%{transform:rotate(38deg)}10%{transform:rotate(-40deg)}22%{transform:rotate(66deg)}31%{transform:rotate(24deg)}39%{transform:rotate(43deg)}}
 @keyframes histar{0%,34%,100%{transform:translate(24px,18.500px)}14%{transform:translate(24px,18.500px) scale(1.3) rotate(72deg)}26%{transform:translate(24px,18.500px) rotate(144deg)}34.010%{transform:translate(24px,18.500px)}26.010%{transform:translate(24px,18.500px)}}
-@keyframes hiwave{0%,100%{transform:none}30%{transform:skewY(6deg) scaleX(.95)}70%{transform:skewY(-5deg) scaleX(.98)}}
 @keyframes himail{0%,100%{transform:translateY(6px)}14%{transform:translateY(-3px)}20%,88%{transform:none}}
 @keyframes higrow{0%,100%{transform:scale(.2)}14%{transform:scale(1.12)}20%,92%{transform:none}28%{transform:rotate(-5deg)}36%{transform:rotate(3deg)}44%{transform:none}}
 @keyframes hidart{0%{transform:translate(16px,-16px);opacity:0}8%{opacity:1}12%{transform:none}15%{transform:rotate(-4deg)}18%{transform:rotate(3deg)}21%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
@@ -291,3 +285,8 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 @media (max-width:700px){.ft{padding-bottom:42px}.ftg{grid-template-columns:auto 1fr;gap:18px 16px}.ftg .ct{grid-column:auto}.ft .ct>a{white-space:normal;display:block;padding-block:9px;line-height:22px}.ft .ct>a[href^=mailto]{font-size:14px}.ft nav a,.ft .ct>a{min-height:40px}.soc{gap:4px;margin:4px 0 0 -4px}.cr{margin-top:22px;padding:18px 84px 0 0;text-align:left;font-size:13.5px}}
 @media (max-width:339px){.ftg .ct{grid-column:1/-1}}
 @media (min-width:701px) and (max-width:1040px){.ftg{grid-template-columns:repeat(3,auto) 1fr}.ftg .ct{grid-column:auto}}
+/* headings with a picture beside them get no icon: one word is underlined instead, and the line draws itself each time it comes on screen */
+.ul5{position:relative;white-space:nowrap}.ul5::after{content:"";position:absolute;z-index:-1;left:-2px;right:-2px;bottom:-.14em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C25 2 68 1.500 98 5' fill='none' stroke='%23EDB140' stroke-width='3.500' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%}
+h2:has(.ul5){position:relative;z-index:0}
+@media (prefers-reduced-motion:no-preference){.ul5::after{clip-path:inset(-4px 100% -4px 0)}.ul5.on5::after{clip-path:inset(-4px 0);transition:clip-path .8s .25s cubic-bezier(.6,0,.2,1)}}
+@media (max-width:700px){main>section:not(.hero,.num5):has(.hi){--up:60px}}
