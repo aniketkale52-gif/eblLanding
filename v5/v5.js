@@ -130,8 +130,7 @@ new IntersectionObserver(async ([e], o) => {
   if (!e.isIntersecting) return;
   o.disconnect(); const im = new Image(); im.src = 'img/plane.webp'; await im.decode(); sec.classList.add('fly5');
 }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(sec.querySelector('h2'));
-const wall = sec.querySelector('.nur5');
-new IntersectionObserver(([e]) => { wall.classList.toggle('on5', e.isIntersecting); if (e.isIntersecting) for (const i of wall.querySelectorAll('img')) i.loading = 'eager' }).observe(wall);
+for (const wall of document.querySelectorAll('.nur5, .wal5')) new IntersectionObserver(([e]) => { wall.classList.toggle('on5', e.isIntersecting); if (e.isIntersecting) for (const i of wall.querySelectorAll('img')) if (i.offsetParent) i.loading = 'eager' }).observe(wall);
 }
 /* where you learn: the card you point at, tab to or swipe to is in colour, all others are grey; the fee banner is the fourth card */
 {
