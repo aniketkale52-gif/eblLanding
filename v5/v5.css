@@ -219,3 +219,15 @@ main>section:not(.hero,.num5){--up:160px;padding-block:var(--up) 0;scroll-margin
 .faq5 details p{max-width:none;padding:0 48px 26px;font-size:16px;line-height:1.65;color:var(--soft)}.faq5 .qs a{color:var(--violet);font-weight:500;text-underline-offset:4px;white-space:nowrap}.faq5 .qs>p{max-width:none;padding:24px 0 0;font-size:15px;color:var(--soft)}.faq5 .qs>p a{display:inline-block;padding:10px 0}
 @media (max-width:900px){.faq5{grid-template-columns:250px minmax(0,1fr);column-gap:36px}.faq5 canvas{--s:200px}}
 @media (max-width:700px){.faq5{display:block;padding:0 20px}.faq5 canvas{--s:170px;margin-block:-8px 0}.faq5 details:first-child{margin-top:0}.faq5 .qs summary{min-height:64px;font-size:16.5px}.faq5 summary::before{flex-basis:36px}.faq5 details p{padding:0 8px 22px 36px}}
+/* last button. One piece with the footer: the footer's own top is a gentle hill, edged with the logo's two lines, and Riya (drawn by riya.js) stands on it */
+main>section.end5:last-child{--up:112px;position:relative;margin-bottom:0;background:linear-gradient(rgba(207,193,246,0),#CFC1F6)}
+.in5{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,56px);width:min(1200px,100% - 48px);margin:auto}.in5>div{padding-bottom:84px}
+.end5 h2{font-size:clamp(26px,2.5vw,34px);line-height:1.2;letter-spacing:-.018em}.end5 p{margin:8px 0 22px;font-size:17px;color:var(--soft)}
+.end5 canvas{--s:330px;position:relative;z-index:2;flex:none;width:var(--s);height:var(--s);margin:-70px 0 calc(var(--s)*-.1 + 42px);pointer-events:none;background:radial-gradient(closest-side,rgba(8,12,28,.75),transparent) 50% 94%/56% 7% no-repeat}
+.ft{position:relative;z-index:1;margin-top:-72px;padding-top:108px;border-radius:50% 50% 0 0/72px 72px 0 0;box-shadow:0 -7px 0 rgba(255,255,255,.6),0 -16px 0 rgba(255,255,255,.28)}
+@media (max-width:700px){main>section.end5:last-child{--up:76px}.in5{display:flow-root;width:calc(100% - 40px)}.in5>div{padding-bottom:0}.end5 .btn{width:100%}.end5 p{font-size:16px}.end5 canvas{--s:250px;display:block;margin:-10px auto calc(var(--s)*-.1 + 24px)}.ft{margin-top:-44px;padding-top:80px;border-radius:50% 50% 0 0/44px 44px 0 0}}
+/* the page behind the sections: the dashboard's own backdrop (apex-vercel/ds4-page.css, .p6-ground). Fixed, so the glows stay in the corners while the page scrolls */
+body{background:#F5F6FB}
+body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(640px 520px at 6% 4%,rgba(127,119,221,.38),transparent 70%),radial-gradient(560px 460px at 97% 3%,rgba(236,179,82,.34),transparent 70%),radial-gradient(760px 480px at 50% 104%,rgba(229,156,192,.32),transparent 70%),radial-gradient(560px 440px at 32% 42%,rgba(183,174,240,.26),transparent 70%)}
+/* the pale lilac cards would melt into it, so they get the dashboard's white card */
+.big5,.ger5>div{background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.62));box-shadow:inset 0 0 0 1.5px #fff,0 24px 50px -38px rgba(41,51,83,.5)}.faq5 .qs details,.faq5 .qs details:hover{border-color:#D6D3E8}

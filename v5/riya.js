@@ -1,4 +1,4 @@
-/* Riya peeks over the deck: comes up, waves, then looks around and follows the mouse. Below the hero her head hops onto each section heading; beside the questions all of her sits and looks around.
+/* Riya peeks over the deck: comes up, waves, then looks around and follows the mouse. Below the hero her head hops onto each section heading; beside the questions and on the footer's edge all of her sits and looks around.
    The rig (down to pose) is copied from riya-v3-fluffy/riya.js; sizes are pixels of its source/front.webp (1312 x 1199). */
 (() => {
   const NAMES = ['body', 'wingL', 'cheekL', 'wingR', 'cheekR', 'eyes'];
@@ -201,13 +201,13 @@
       if (hero && !calm) { seen = 0; peek.classList.remove('r-in', 'r-low'); last = performance.now(); raf = requestAnimationFrame(frame); }
       headings();
     }).observe(peek);
-    beside();
+    document.querySelectorAll('.faq5 canvas, .sub5 canvas, .end5 canvas').forEach(beside);
     load('img/riya/head.webp').then(t => { T[6] = t; headings(); });
   });
 
-  // ---- all of her beside the questions: waves when she comes into view, then looks around and follows the mouse. Same canvas trick as the head below, with her own clock.
-  function beside() {
-    const el = document.querySelector('.faq5 canvas'), c = el.getContext('2d');
+  // ---- all of her, beside the questions and again on the footer's edge: waves when she comes into view, then looks around and follows the mouse. Same canvas trick as the head below, with her own clock.
+  function beside(el) {
+    const c = el.getContext('2d');
     let on = 0, start, then, look = [0, 0];
     const paint = p => { draw(p); c.clearRect(0, 0, 500, 500); c.drawImage(cv, 0, 0); };
     if (calm) return paint(pose(0, [], look));
@@ -221,7 +221,7 @@
 
   // ---- past the hero only her head goes on: one hop onto each heading, then she stays. Left heading: at its left edge. Centred heading: in the middle.
   // Drawn with the hero's canvas (never both on screen) and copied over, so there is one WebGL context.
-  const heads = [...document.querySelectorAll('main > section:not(.hero, .faq5) h2')], hop = document.createElement('div'), pic = document.createElement('canvas').getContext('2d'), shade = document.createElement('i');
+  const heads = [...document.querySelectorAll('main > section:not(.hero, .faq5, .let5, .aim5, .end5) h2')], hop = document.createElement('div'), pic = document.createElement('canvas').getContext('2d'), shade = document.createElement('i');
   pic.canvas.width = pic.canvas.height = 240; pic.imageSmoothingQuality = 'high';
   hop.className = 'riya-hop'; hop.ariaHidden = 'true'; hop.append(shade, pic.canvas); document.body.append(hop);
   let hero = true, near, home, pos, go, landed = 9, run = 0, wait;
