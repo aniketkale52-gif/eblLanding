@@ -25,10 +25,10 @@ const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`
 document.body.insertAdjacentHTML('beforeend', `<div class="cor5">
   <button type="button" class="top5" aria-label="Back to top">${im('arrow')}</button>
   <p class="hey5"><button type="button">Not sure where to start? Ask me</button></p>
-  <button type="button" class="ask5" aria-label="Chat with Riya" aria-expanded="false"><img src="img/riya-chat.webp" width="238" height="200" alt=""></button>
+  <button type="button" class="ask5" aria-label="Chat with Riya" aria-expanded="false"><img src="img/riya-chat.webp" width="200" height="189" alt=""></button>
 </div>
 <section class="chat5" role="dialog" aria-label="Chat with Riya" tabindex="-1" hidden>
-  <header><img src="img/riya-chat.webp" width="238" height="200" alt=""><p><b>Riya</b>Your guide at EduBridge</p><button type="button" aria-label="Close chat">${X}</button></header>
+  <header><img src="img/riya-chat.webp" width="200" height="189" alt=""><p><b>Riya</b>Your guide at EduBridge</p><button type="button" aria-label="Close chat">${X}</button></header>
   <div class="log5" role="log"></div>
   <form><input name="q" aria-label="Your question" placeholder="Type your question" autocomplete="off" maxlength="200" enterkeyhint="send"><button aria-label="Send">${im('arrow')}</button></form>
 </section>`);
