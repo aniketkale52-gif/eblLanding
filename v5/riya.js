@@ -1,4 +1,4 @@
-/* Riya peeks over the deck: comes up, waves, then looks around and follows the mouse. Below the hero her head hops onto each section heading.
+/* Riya peeks over the deck: comes up, waves, then looks around and follows the mouse. Below the hero her head hops onto each section heading; beside the questions all of her sits and looks around.
    The rig (down to pose) is copied from riya-v3-fluffy/riya.js; sizes are pixels of its source/front.webp (1312 x 1199). */
 (() => {
   const NAMES = ['body', 'wingL', 'cheekL', 'wingR', 'cheekR', 'eyes'];
@@ -174,21 +174,21 @@
 
   // ---- seen = seconds since she came into view: up at .9, wave at 1.5 (3.2s long), then she sinks to a peek
   let clock = 0, last = 0, seen = 0, soft = [0, 0], mouse, raf = 0;
-  const idle = () => { const l = clock % 9; return [-.8 * hold(l, 1.1, 2.4, .3) + .8 * hold(l, 5, 6.4, .3), -.3 * hold(l, 5, 6.4, .3)]; };
+  const idle = (t = clock) => { const l = t % 9; return [-.8 * hold(l, 1.1, 2.4, .3) + .8 * hold(l, 5, 6.4, .3), -.3 * hold(l, 5, 6.4, .3)]; };
   function tick(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; return dt; }
-  function aim(el, want, busy, now, dt) {                            // she looks at the mouse, unless she is busy
+  function aim(el, want, busy, now, dt, soft) {                       // she looks at the mouse, unless she is busy
     if (!busy && mouse && now - mouse.t < 2500) {
       const b = el.getBoundingClientRect(), c = x => Math.max(-1, Math.min(1, x)), reach = Math.max(210, b.width * .6);
       want = [c((mouse.x - b.left - b.width / 2) / reach), c((mouse.y - b.top - b.height * .47) / reach)];
     }
     const far = Math.max(1, Math.hypot(...want));                      // corners would fold the picture
-    soft = soft.map((v, i) => v + (want[i] / far - v) * (1 - Math.exp(-dt * 10)));
+    return soft.map((v, i) => v + (want[i] / far - v) * (1 - Math.exp(-dt * 10)));
   }
   function frame(now) {
     const dt = tick(now); seen += dt;
     const t = seen - 1.5, waving = t < MOVES.wave.d();
     peek.classList.toggle('r-in', seen > .9); peek.classList.toggle('r-low', !waving);
-    aim(cv, waving ? [0, 0] : idle(), waving, now, dt);
+    soft = aim(cv, waving ? [0, 0] : idle(), waving, now, dt, soft);
     draw(pose(clock, t > 0 && waving ? [{ name: 'wave', t, w: 1 }] : [], soft)); raf = requestAnimationFrame(frame);
   }
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
@@ -201,12 +201,27 @@
       if (hero && !calm) { seen = 0; peek.classList.remove('r-in', 'r-low'); last = performance.now(); raf = requestAnimationFrame(frame); }
       headings();
     }).observe(peek);
+    beside();
     load('img/riya/head.webp').then(t => { T[6] = t; headings(); });
   });
 
+  // ---- all of her beside the questions: waves when she comes into view, then looks around and follows the mouse. Same canvas trick as the head below, with her own clock.
+  function beside() {
+    const el = document.querySelector('.faq5 canvas'), c = el.getContext('2d');
+    let on = 0, start, then, look = [0, 0];
+    const paint = p => { draw(p); c.clearRect(0, 0, 500, 500); c.drawImage(cv, 0, 0); };
+    if (calm) return paint(pose(0, [], look));
+    const step = now => {
+      const dt = Math.min(.05, (now - then) / 1000), t = (now - start) / 1000 - .5, waving = t < MOVES.wave.d(); then = now;
+      look = aim(el, waving ? [0, 0] : idle(now / 1000), waving, now, dt, look);
+      paint(pose(now / 1000, t > 0 && waving ? [{ name: 'wave', t, w: 1 }] : [], look)); on = requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([e]) => { cancelAnimationFrame(on); if (e.isIntersecting) { start = then = performance.now(); on = requestAnimationFrame(step); } }, { threshold: .4 }).observe(el);
+  }
+
   // ---- past the hero only her head goes on: one hop onto each heading, then she stays. Left heading: at its left edge. Centred heading: in the middle.
   // Drawn with the hero's canvas (never both on screen) and copied over, so there is one WebGL context.
-  const heads = [...document.querySelectorAll('main > section:not(.hero) h2')], hop = document.createElement('div'), pic = document.createElement('canvas').getContext('2d'), shade = document.createElement('i');
+  const heads = [...document.querySelectorAll('main > section:not(.hero, .faq5) h2')], hop = document.createElement('div'), pic = document.createElement('canvas').getContext('2d'), shade = document.createElement('i');
   pic.canvas.width = pic.canvas.height = 240; pic.imageSmoothingQuality = 'high';
   hop.className = 'riya-hop'; hop.ariaHidden = 'true'; hop.append(shade, pic.canvas); document.body.append(hop);
   let hero = true, near, home, pos, go, landed = 9, run = 0, wait;
@@ -255,7 +270,7 @@
       go.t += dt * 1.6; const k = clamp((go.t - .14) / .66), e = k * (.6 + .4 * ease(k));
       pos = { x: go.from.x + (go.to.x - go.from.x) * e, y: go.from.y + (go.to.y - go.from.y) * e }; lift = arc(k) * Math.min(64, 24 + go.far * .12);
     }
-    aim(hop, go ? [0, 0] : idle(), go, now, dt);
+    soft = aim(hop, go ? [0, 0] : idle(), go, now, dt, soft);
     put(lift, show(go ? [{ name: 'go', w: 1, ...go }] : landed < 1.6 ? [{ name: 'land', t: landed, w: 1 }] : []).lean);
     if (go && go.t > .98) { go = null; landed = 0; }
     run = requestAnimationFrame(hopping);
