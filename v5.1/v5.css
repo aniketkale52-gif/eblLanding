@@ -252,10 +252,11 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 @media (max-width:640px){.cor5{right:14px;bottom:14px;gap:16px}.chat5{right:10px;left:10px;bottom:10px;width:auto;height:min(560px,100dvh - 90px)}}
 /* the icon above a heading. Each plays its small move, rests, and plays again while it is on screen (page.js adds .on5) */
 .hi{display:inline-block;width:max(1.06em,32px);height:max(1.06em,32px);margin:0 -2px 10px;vertical-align:bottom;overflow:visible;filter:drop-shadow(0 .16em .16em rgba(91,67,181,.22))}.hi *{transform-box:fill-box;transform-origin:50% 50%}
-.steps .a{transform:translate(38.500px,8.500px)}.medal .a{transform:translate(24px,18.500px)}
+.hi.book .a{opacity:0}.steps .a{transform:translate(38.500px,8.500px)}.medal .a{transform:translate(24px,18.500px)}
 @media (prefers-reduced-motion:no-preference){
 .hi :is(.a,.b,.c){animation:0s ease-in-out infinite paused}.hi.on5 :is(.a,.b,.c){animation-play-state:running}
 .pin .a{transform-origin:50% 100%;animation-name:hipin;animation-duration:4s}.pin .b{animation-name:hishade;animation-duration:4s}
+.hi.book .a{transform-origin:0 50%;animation-name:hipage;animation-duration:4.500s}
 .steps .a{animation-name:histeps;animation-duration:5s}
 .grad .a{transform-origin:100% 0;animation-name:hiswing;animation-duration:4.500s}.grad .b{animation-name:hiflip;animation-duration:4.500s}
 .sign .a{transform-origin:45% 50%;animation-name:hiswing;animation-duration:4.500s}.sign .b{transform-origin:55% 50%;animation-name:hiswing;animation-duration:4.500s;animation-delay:.35s}
@@ -269,6 +270,7 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 }
 @keyframes hipin{0%,34%,100%{transform:none}8%{transform:translateY(-7px) scale(.96,1.05)}15%{transform:scale(1.08,.9)}21%{transform:translateY(-3px)}27%{transform:scale(1.03,.97)}}
 @keyframes hishade{0%,34%,100%{transform:none}8%{transform:scale(.55)}15%{transform:scale(1.15)}21%{transform:scale(.8)}}
+@keyframes hipage{0%{opacity:0;transform:none}4%{opacity:1;transform:none}13%{opacity:1;transform:scaleX(.45) skewY(-14deg)}18%{opacity:1;transform:scaleX(0) skewY(-18deg)}23%{opacity:1;transform:scaleX(-.45) skewY(14deg)}32%{opacity:1;transform:scaleX(-1)}37%,100%{opacity:0;transform:scaleX(-1)}}
 @keyframes histeps{0%{transform:translate(9.500px,23.500px) scale(0)}6%{transform:translate(9.500px,23.500px)}12%{transform:translate(9.500px,23.500px)}18%{transform:translate(17px,8px) rotate(36deg)}24%{transform:translate(24px,16.500px) rotate(72deg)}29%{transform:translate(24px,16.500px) rotate(72deg)}35%{transform:translate(31.500px,0) rotate(108deg)}41%{transform:translate(38.500px,8.500px) rotate(144deg)}45%{transform:translate(38.500px,8.500px) rotate(144deg) scale(1.25)}50%,96%{transform:translate(38.500px,8.500px) rotate(144deg)}100%{transform:translate(38.500px,8.500px) rotate(144deg) scale(0)}}
 @keyframes hiswing{0%,40%,100%{transform:none}8%{transform:rotate(9deg)}17%{transform:rotate(-7deg)}25%{transform:rotate(4deg)}33%{transform:rotate(-2deg)}}
 @keyframes hiflip{0%,8%,40%,100%{transform:none}16%{transform:translateY(-5px) scaleX(.1)}24%{transform:translateY(-6px) scaleX(-1)}32%{transform:translateY(-2px) scaleX(.1)}}
