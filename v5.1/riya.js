@@ -1,14 +1,14 @@
 /* Riya peeks over the deck: comes up, waves, then looks around and follows the mouse. On the footer's edge and the contact page all of her sits and looks around.
    The rig (down to pose) is copied from riya-v3-fluffy/riya.js; sizes are pixels of its source/front.webp (1312 x 1199). */
 (() => {
-  const NAMES = ['body', 'wingL', 'cheekL', 'wingR', 'cheekR', 'eyes'];
+  const NAMES = ['body', 'wingL', 'cheekL', 'wingR', 'cheekR', 'eyes', 'head'];
   const peek = document.querySelector('.riya-up'), cv = peek.firstElementChild;
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return;
 
   const VS = `
   attribute vec2 p; varying vec2 r; uniform vec2 look; uniform vec4 rect;
-  uniform float breathe, tilt, ears, flap, raise, sway, bounce, wing, mirror;
+  uniform float breathe, tilt, ears, flap, raise, sway, bounce, wing, mirror, onlyHead;
   vec2 rot(vec2 q, vec2 c, float a){ q -= c; return c + vec2(q.x*cos(a) - q.y*sin(a), q.x*sin(a) + q.y*cos(a)); }
   float dot2(vec2 a){ return dot(a, a); }
   void main(){
@@ -19,6 +19,17 @@
       q = rot(q, s, raise + sway * d / 230. + flap * (.5 + d / 260.));
     }
     if (mirror > .5) q.x = 1311. - q.x;                              // the left wing is stored mirrored
+    if (onlyHead > .5) {                                                  // head only: the face travels round the ball, ears lag behind it
+      vec2 o = q, n = (o - vec2(656., 556.)) / vec2(492., 418.), b = (o - vec2(658., 610.)) / vec2(75., 90.);
+      float le = smoothstep(0., 230., 330. - o.y) * smoothstep(470., 380., o.x), re = smoothstep(0., 230., 330. - o.y) * smoothstep(850., 930., o.x);
+      q = rot(q, vec2(370., 300.), -ears * le); q = rot(q, vec2(950., 300.), ears * re);
+      q += look * (vec2(138., 104.) * max(0., 1. - pow(dot2(n), 1.5)) + vec2(34., 26.) * exp(-dot2(b)) - vec2(26., 22.) * (le + re));
+      q = rot(q, vec2(656., 640.), tilt * 1.6);
+      q.x += (q.x - 656.) * (breathe * .012 - bounce * .6);
+      q.y -= (965. - q.y) * (breathe * .012 + bounce);
+      gl_Position = vec4((q.x - 656.) / 620., -(q.y - 500.) / 620., 0., 1.);
+      return;
+    }
     if (wing < .5) {
       vec2 o = q;
       float le = smoothstep(0., 230., 330. - o.y) * smoothstep(470., 380., o.x);
@@ -102,7 +113,7 @@
   }
   gl.linkProgram(prog); gl.useProgram(prog);
   const loc = {}, F1 = ['breathe', 'tilt', 'ears', 'flap', 'bounce', 'pupil', 'mouth', 'round', 'blush'], F2 = ['look', 'gaze', 'lid', 'happy'];
-  for (const n of [...F1, ...F2, 'raise', 'sway', 'rect', 'wing', 'mirror', 'plain', 'tex', 'eyes']) loc[n] = gl.getUniformLocation(prog, n);
+  for (const n of [...F1, ...F2, 'raise', 'sway', 'rect', 'wing', 'mirror', 'onlyHead', 'plain', 'tex', 'eyes']) loc[n] = gl.getUniformLocation(prog, n);
   const N = 48, v = [];
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = x / N, b = y / N, d = 1 / N; v.push(a, b, a + d, b, a, b + d, a + d, b, a + d, b + d, a, b + d); }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
@@ -143,15 +154,16 @@
   }
 
   const T = [], all = [0, 0, 1312, 1199];
-  function draw(s) {
+  function draw(s, head) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     for (const k of F1) gl.uniform1f(loc[k], s[k]);
     for (const k of F2) gl.uniform2f(loc[k], ...s[k]);
-    gl.uniform1i(loc.eyes, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T[5]); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1f(loc.onlyHead, head ? 1 : 0); gl.uniform1i(loc.eyes, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T[5]); gl.activeTexture(gl.TEXTURE0);
     const layer = (tex, rect, plain = 1, wing = 0, left = 0) => {
       gl.bindTexture(gl.TEXTURE_2D, T[tex]); gl.uniform4f(loc.rect, ...rect); gl.uniform1f(loc.plain, plain); gl.uniform1f(loc.wing, wing); gl.uniform1f(loc.mirror, left);
       gl.uniform1f(loc.raise, s.raise[left ? 0 : 1]); gl.uniform1f(loc.sway, s.sway[left ? 0 : 1]); gl.drawArrays(gl.TRIANGLES, 0, N * N * 6);
     };
+    if (head) return layer(6, all, 0);
     layer(0, all, 0); layer(1, [980, 680, 250, 360], 1, 1, 1); layer(2, [900, 560, 260, 290], 1, 0, 1); layer(3, [980, 680, 250, 360], 1, 1); layer(4, [900, 560, 260, 290]);
   }
 
@@ -183,16 +195,18 @@
       cancelAnimationFrame(raf);
       if (e.isIntersecting && !calm) { seen = 0; peek.classList.remove('r-in', 'r-low'); last = performance.now(); raf = requestAnimationFrame(frame); }
     }).observe(peek);
-    document.querySelectorAll('.sub5 canvas, .end5 canvas').forEach(beside);
+    document.querySelectorAll('.sub5 canvas, .end5 canvas, .sty5 canvas').forEach(beside);
   });
 
   // ---- all of her, on the footer's edge and the contact page: waves when she comes into view, then looks around and follows the mouse. Drawn with the hero's canvas and copied over, so there is one WebGL context.
   function beside(el) {
-    const c = el.getContext('2d');
+    const c = el.getContext('2d'), head = !!el.closest('.riy7'), s = el.width;   // in the story's chat only her head, as on V5's headings
+    c.imageSmoothingQuality = 'high';
     let on = 0, start, then, look = [0, 0];
-    const paint = p => { draw(p); c.clearRect(0, 0, 500, 500); c.drawImage(cv, 0, 0); };
+    const paint = p => { draw(p, head); c.clearRect(0, 0, s, s); c.drawImage(cv, 0, 0, s, s); };
     if (calm) return paint(pose(0, [], look));
     const step = now => {
+      if (el.closest('.live .riy7:not(.in)')) start = now;             // she smiles when her answer comes, not before
       const dt = Math.min(.05, (now - then) / 1000), t = (now - start) / 1000 - .5, waving = t < MOVES.wave.d(); then = now;
       look = aim(el, waving ? [0, 0] : idle(now / 1000), waving, now, dt, look);
       paint(pose(now / 1000, t > 0 && waving ? [{ name: 'wave', t, w: 1 }] : [], look)); on = requestAnimationFrame(step);

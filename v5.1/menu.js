@@ -4,7 +4,7 @@
 const nav = document.querySelector('.bar nav'), phone = document.querySelector('.mm>div'), deck = document.querySelector('.deck'), REG = '../register/index.html', HOME = deck.hidden ? 'index.html' : '';   // other pages carry the deck hidden, only for these previews
 const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`, row = (i, t, d) => `${im(i)}<span><b>${t}</b><small>${d}</small></span>`;
 
-const programmes = [['centre', 'Skills to Win', 'Banking, IT and retail', HOME + '#courses'], ['ailab', 'School of AI', 'AI and cybersecurity', REG], ['germany', 'Work in Germany', 'For nurses, to begin', HOME + '#tb3']];
+const programmes = [['centre', 'Skills to Win', 'Banking, IT and retail', REG], ['ailab', 'School of AI', 'AI and cybersecurity', REG], ['germany', 'Work in Germany', 'For nurses, to begin', HOME + '#tb3']];
 const more = [['case', 'Earn while you learn', REG], ['heart', 'See if I qualify for free', HOME + '#scholarship'], ['pin', 'Learn at your college', HOME + '#places']];
 /* tab and scene in the hero that show each one; the preview is a copy of that scene */
 const tools = [['shield', 'Job Readiness Test', 'See your grade and next step', 0, 2], ['chat', 'Speak English with Riya', 'A little every day, no marks', 1, 0], ['file', 'Resume', 'One that hiring software can read', 2, 0], ['mic', 'Practice interviews', 'On video, at home', 2, 1], ['case', 'Jobs', 'Find one that fits you, and apply', 2, 2]];

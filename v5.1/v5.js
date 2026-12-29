@@ -40,47 +40,6 @@ $('.tlist').addEventListener('keydown', e => {
 document.addEventListener('click', e => { const a = e.target.closest('[data-tab],a[href^="#tb"]'); if (!a) return; e.preventDefault(); show(+(a.dataset.tab ?? a.hash.slice(3))); if (a.dataset.sc) scene(+a.dataset.sc); stop(); deck.scrollIntoView({ block: 'start' }) });
 }
 
-/* courses: pick a state, then a city, and see what our centres there teach.
-   shortcut: subjects per city come from edubridgeindia.com's centre search, which doesn't name the exact IT course; use the course API when live */
-{
-const $ = s => document.querySelector(s), state = $('#st5'), cities = $('.cty5'), list = $('.cds5');
-const TEACH = { banking: /banking|finance/i, tally: /tally/i, desk: /service desk/i, java: /\bIT\b/, testing: /\bIT\b/, aws: /\bIT\b/ };
-const FREE = ['excel', 'interview', 'marketing'], byId = id => COURSES.find(c => c.id === id);
-const POSE = { banking: 'point', tally: 'book', desk: 'wave', java: 'laptop', testing: 'idea', aws: 'fly', excel: 'laptop', interview: 'wave', marketing: 'cheer' };
-const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const card = ({ c, where }, i) => { const [name, note, , ...faded] = ART[c.id];
-  return `<li><a href="../register/index.html" data-c="${i % 4}"><span class="cb" aria-hidden="true">${faded.map(im).join('')}<span class="cb-t"><b>${name}</b><i>${note}</i></span><img src="img/pose/${POSE[c.id]}.webp" alt="" loading="lazy"></span>
-    <h3>${c.name}</h3><p>${c.line}</p><small>${im('pin')}${where}</small><span class="ft5"><span>${c.hours} hours</span><span>${feeText(c)}</span><b>Register${im('arrow')}</b></span></a></li>` };
-let picked = '';
-const show = city => {
-  const s = picked, all = CENTRES.filter(x => x[0] === s), here = city ? all.filter(x => x[1] === city) : all, n = here.reduce((t, x) => t + x[2], 0);
-  const near = Object.keys(TEACH).map(id => ({ c: byId(id), at: here.filter(x => TEACH[id].test(x[3])).map(x => x[1]) })).filter(x => x.at.length)
-    .map(({ c, at }) => ({ c, where: at.slice(0, 2).join(', ') + (at.length > 2 ? ` and ${at.length - 2} more` : '') }));
-  const free = FREE.slice(0, near.length ? (3 - near.length % 3) % 3 : 3).map(id => ({ c: byId(id), where: 'Online, from anywhere' })); // fills the last row
-  const names = here.map(x => x[1]).join(' and '), count = `${n} ${n > 1 ? 'centres' : 'centre'}`;
-  $('.sum5').textContent = !s ? 'These courses are free and online, so you can start from anywhere.'
-    : !near.length ? `In ${names} we teach ${[...new Set(here.map(x => x[3].toLowerCase()))].join(' and ')}. Register to hear about the next batch, or start with these free online courses.`
-    : `We have ${count} in ${city || (all.length > 1 ? all.length + ' cities in ' + s : names + ', ' + s)}.`;
-  cities.hidden = all.length < 2;
-  cities.innerHTML = ['', ...all.map(x => x[1])].map(x => `<button aria-pressed="${x === (city || '')}" data-city="${x}">${x || 'All cities'}</button>`).join('');
-  list.innerHTML = [...near, ...free].map(card).join(''); list.scrollLeft = 0; $('.bat5').hidden = !near.length;
-};
-/* only the states where we have a centre, plus one way out for everyone else */
-const panel = $('.sts5'), total = s => CENTRES.reduce((t, x) => t + (x[0] === s ? x[2] : 0), 0);
-panel.innerHTML = [...new Set(CENTRES.map(x => x[0]))].sort().map(s => `<button data-state="${s}">${s}<small>${total(s)} ${total(s) > 1 ? 'centres' : 'centre'}</small></button>`).join('') + '<button data-state="">Somewhere else<small>Free online courses</small></button>';
-const open = on => { panel.hidden = !on; state.setAttribute('aria-expanded', on) };
-state.addEventListener('click', () => open(panel.hidden));
-panel.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  picked = b.dataset.state; $('#sv5').textContent = picked || 'Somewhere else';
-  panel.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); open(false); state.focus(); show() });
-const box = state.parentElement;
-document.addEventListener('click', e => box.contains(e.target) || open(false));
-box.addEventListener('focusout', e => e.relatedTarget && !box.contains(e.relatedTarget) && open(false));
-box.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); state.focus() } });
-cities.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(b.dataset.city); cities.querySelector('[aria-pressed=true]').focus() });
-console.assert(Object.keys(TEACH).concat(FREE).every(id => byId(id) && POSE[id]), 'every course shown exists and has a Riya');
-show();
-}
 /* stories: silent snippets while on screen, the full clip with sound on click; without this script the links open YouTube */
 {
 const YT = 'https://www.youtube-nocookie.com', SNIP = 5, sto = document.querySelector('.sto5'), clips = [...sto.querySelectorAll('.clip5')];
@@ -124,4 +83,56 @@ sec.addEventListener('focusin', e => on(e.target.closest('a')));
 sec.addEventListener('focusout', () => row.scrollWidth > row.clientWidth || on());
 const mid = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && row.scrollWidth > row.clientWidth && on(e.target)), { root: row, rootMargin: '0px -50% 0px -50%' });
 row.querySelectorAll('a').forEach(a => mid.observe(a));
+}
+
+/* the learner's story: each question has a tall track with one still screen. How far you scrolled in it (0 to 1) places the question, the card and the ending; Riya's answer plays by itself once the question has moved up.
+   The page scrolls as always; only these pieces ease after it, so a mouse wheel doesn't make them jump */
+{
+const sec = document.querySelector('.sty5'), root = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)');
+const beats = [...sec.querySelectorAll('.beat7')].map(el => { const $ = s => el.querySelector(s); return { el, p: 0, fin: el.matches('.fin7'), col: $('.col7'), ask: $('.ask7'), riya: $('.riy7'), card: $('.crd7'), rym: $('.rym7'), say: $('.say7'), scs: [...el.querySelectorAll('.sc')] } });
+const part = (p, a, b) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x) };
+/* a card loops through its scenes for as long as you can see it, like the tabs on the first screen; -1 stops it */
+const play = (b, n) => {
+  clearTimeout(b.clock); b.at = n; b.scs.forEach((s, k) => { s.classList.toggle('now', k === n); s.classList.toggle('was', k < n) });
+  if (n >= 0 && !calm.matches) b.clock = setTimeout(() => play(b, (n + 1) % b.scs.length), +b.scs[n].dataset.ms);
+};
+let vh = 0, small = .5, raf = 0, last = 0;
+const put = b => {
+  const { p } = b;
+  if (b.fin) {
+    b.say.style.transform = `translateY(${b.mid * (1 - part(p, .1, .5))}px)`; b.rym.style.transform = `translateY(${vh * (1 - part(p, .14, .66))}px)`; b.col.style.transform = `translateY(${b.top - b.over * part(p, .68, 1)}px)`; return;
+  }
+  const q = part(p, .06, .34), c = part(p, .42, .76);
+  b.col.style.transform = `translateY(${b.top - b.over * part(p, .78, 1)}px)`;
+  b.ask.style.transform = `translate(${b.left * (1 - q)}px,${b.mid * (1 - q)}px) scale(${1 - (1 - small) * q})`;
+  b.riya.classList.toggle('in', q > .97); b.card.style.transform = `translateY(${vh * (1 - c)}px)`;
+};
+const goal = b => { const r = b.el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - vh))) };
+const here = () => sec.classList.toggle('here', beats[0].el.getBoundingClientRect().top < vh * .55 && beats.at(-1).el.getBoundingClientRect().bottom > vh * .6);
+const tick = now => {
+  const k = 1 - Math.exp(-Math.min(.05, (now - last) / 1000) * 11); last = now; raf = 0; let busy = false;
+  for (const b of beats) { const g = goal(b); if (b.p === g) continue; b.p = Math.abs(g - b.p) < .0008 ? g : b.p + (g - b.p) * k; put(b); busy = true }
+  if (busy) raf = requestAnimationFrame(tick);
+};
+const wake = () => { if (!sec.matches('.live')) return; here(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) } };
+const measure = () => {
+  const on = !calm.matches; sec.classList.toggle('live', on); if (!on) { sec.classList.remove('here'); beats.forEach(b => { [b.el, b.col, b.ask, b.riya, b.card, b.rym, b.say].forEach(e => e?.removeAttribute('style')); play(b, b.scs.length - 1) }); return }
+  vh = beats[0].el.firstElementChild.clientHeight; small = (innerWidth > 760 ? 20 : 16.5) / parseFloat(getComputedStyle(beats[0].ask.querySelector('h3')).fontSize);
+  for (const b of beats) {
+    if (b.ask) b.ask.style.setProperty('--mb', -(1 - small) * b.ask.offsetHeight + 'px');
+    const h = b.col.offsetHeight, edge = 20;
+    b.over = Math.max(0, h + 2 * edge - vh); b.top = b.over ? edge : (vh - h) / 2;       // taller than the screen: the last bit of scroll moves it up
+    b.mid = (vh - (b.ask || b.say).offsetHeight) / 2 - b.top; if (b.ask) b.left = (b.ask.offsetWidth - b.col.offsetWidth) / 2;
+    b.el.style.height = Math.round(vh * (b.fin ? 1.8 : 2.3) + b.over) + 'px'; b.p = goal(b); put(b);
+  }
+  here();
+};
+measure(); document.fonts?.ready.then(measure); new ResizeObserver(measure).observe(root.querySelector('.stg7'));
+beats.forEach(b => {
+  if (!b.card) return; new ResizeObserver(measure).observe(b.card); b.at = -1;
+  new IntersectionObserver(([e]) => { if (calm.matches) return; if (!e.isIntersecting) play(b, -1); else if (b.at < 0 && e.intersectionRatio >= .3) play(b, 0) }, { threshold: [0, .3] }).observe(b.card.querySelector('.art'));
+});
+calm.addEventListener('change', measure); addEventListener('scroll', wake, { passive: true });
+/* keyboard: tabbing to a button that isn't on screen yet brings its card up */
+beats.forEach(b => b.el.addEventListener('focusin', () => sec.matches('.live') && b.p < .76 && scrollTo({ top: scrollY + b.el.getBoundingClientRect().top + (b.el.offsetHeight - vh) * .98 })));
 }
