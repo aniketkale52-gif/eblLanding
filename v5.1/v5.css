@@ -262,7 +262,7 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 @keyframes hihop{0%,24%,100%{transform:none}8%{transform:translateY(-4px)}14%{transform:scale(1.04,.95)}}
 /* hero tab 4, BridgeBeyond: the steps, and the plane landing on the boarding pass */
 .way5,.pass5{width:min(360px,100%)}.way5 ol{display:grid;gap:12px;margin-top:14px}.way5 li{display:flex;align-items:center;gap:14px}.way5 i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--mid);color:var(--a)}.way5 .im{width:20px;height:20px}.way5 b{font-size:15.5px}
-.bb5{display:block;width:auto;height:34px;margin:0 0 14px -2px}
+/* the four product logos: one slot, so the heading below never moves */.own5{display:block;width:auto;height:52px;max-width:178px;margin:0 0 16px;object-fit:contain;object-position:0 50%}
 .pick5>b{margin-top:4px;font-size:19px}
 .fly5{display:grid;justify-items:center;width:100%}.pl5{position:relative;z-index:1;width:246px;height:113px;margin-bottom:-26px}.pl5 b{position:absolute;inset:0;background:url(img/plane.webp) 100% 0/2400% 100%}
 .pass5>small{display:flex;justify-content:space-between}.pass5 em{font-style:normal}.pass5 p{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.pass5 p span:last-child{text-align:right}.pass5 p b{font-size:22px}.pass5 p .im{width:26px;height:26px;color:var(--a)}.pass5 ul{display:grid;gap:7px;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line)}.pass5 li{display:flex;gap:9px;font-size:14px;line-height:1.45}.pass5 li .im{flex:none;width:19px;height:19px;color:var(--a)}
