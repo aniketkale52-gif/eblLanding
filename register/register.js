@@ -21,7 +21,7 @@ const HOME = dash('/app/p6-06?flow=new');
 
 // demo person: the same one the dashboard greets
 const data = { name: 'Priya Rao', email: 'priya.rao@example.com', password: 'demo-pass-1', confirm: 'demo-pass-1', phone: '+91 98765 43210', user: 'priya.rao@example.com', work: 'anita.shetty@example.com', workpass: 'demo-pass-1' };
-const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Com', pin: '571401', year: '1st year', gender: 'Woman' };
+const fromId = { college: 'Demo Govt First Grade College, Mandya', course: 'B.Com', pin: '571401', year: '1st year' };
 
 // consent: three ticks on the last screen, the full words in a box behind the link
 const CONSENT = `<section class="agree" aria-labelledby="reg-agree"><div class="head"><h3 id="reg-agree">Your data, your choice</h3><button type="button" class="full-link">Read full consent</button></div>
@@ -56,7 +56,7 @@ const STEPS = {
       <ul class="tips"><li>${im('check')}Flat, dark surface, all 4 corners showing</li><li>${im('check')}No shadow or glare on the name</li><li>${im('shield')}Only your trainer and our team can see this</li></ul>` },
   details: { part: 4, title: 'Check your details', sub: 'Fix anything that looks wrong.', cta: 'Go to my dashboard', go: HOME, back: 'id',
     body: input('College', 'college', 'required') + `<div class="two">${input('Course or stream', 'course', 'required')}${input('Your pincode', 'pin', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 digits" required')}</div>` + chips('Year', 'year', ['1st year', '2nd year', '3rd year', 'Finished']) + chips('Gender', 'gender', ['Woman', 'Man', 'Other', 'Prefer not to say']) + chips('How old are you?', 'age', ['Under 18', '18 or older'])
-      + `<fieldset class="kid" aria-label="Parent or guardian" hidden disabled>${input('Parent or guardian’s email', 'parent', 'type="email" autocomplete="off" required', 'You’re under 18, so we’ll email them to ask if you can join.')}</fieldset>` + CONSENT },
+      + `<fieldset class="kid" aria-label="Parent or guardian" hidden disabled>${input('Parent or guardian’s name', 'parentname', 'autocomplete="off" required')}${input('Parent or guardian’s email', 'parent', 'type="email" autocomplete="off" required', 'You’re under 18, so we’ll email them to ask if you can join.')}</fieldset>` + CONSENT },
 };
 
 function signUp(form, start) {
@@ -111,7 +111,7 @@ function signUp(form, start) {
     const kid = form.querySelector('.kid');
     if (kid) {
       kid.hidden = kid.disabled = form.elements.age.value !== 'Under 18';
-      const el = kid.querySelector('input'); el.setCustomValidity(el.value && el.value.toLowerCase() === data.email.toLowerCase() ? 'This is your email. Add your parent or guardian’s' : '');
+      const el = kid.querySelector('[name=parent]'); el.setCustomValidity(el.value && el.value.toLowerCase() === data.email.toLowerCase() ? 'This is your email. Add your parent or guardian’s' : '');
     }
     const agree = form.querySelector('[name=agree]');
     agree?.setCustomValidity(agree.checked ? '' : 'Tick this box to join');
