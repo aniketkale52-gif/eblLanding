@@ -37,8 +37,8 @@ const open = m => {
   clearTimeout(wait); if (m === on) return;
   on = m; for (const x of words) { x.w.classList.toggle('on', x === m); x.b.ariaExpanded = x === m }
   if (!m) return;
-  const at = m.w.getBoundingClientRect(), wide = m.p.offsetWidth, room = document.documentElement.clientWidth;
-  m.p.style.left = Math.max(16, Math.min(room - wide - 16, at.left + at.width / 2 - wide / 2)) - nav.getBoundingClientRect().left + 'px';
+  const at = m.w.getBoundingClientRect(), wide = m.p.offsetWidth, bar = nav.parentElement.getBoundingClientRect();   // the panel stays inside the bar's own edges
+  m.p.style.left = Math.max(bar.left, Math.min(bar.right - wide, at.left + at.width / 2 - wide / 2)) - nav.getBoundingClientRect().left + 'px';
   const first = m.p.querySelector('.ml5>li'); if (first) pick(first);
 };
 for (const m of words) {
