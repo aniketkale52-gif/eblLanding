@@ -1,26 +1,21 @@
-/* menu: Courses, Programmes and Get job-ready open a panel on hover, on tap or with the small arrow button; phones get the same links as fold-out rows.
+/* menu: Programmes and Get job-ready open a panel on hover, on tap or with the small arrow button; phones get the same links as fold-out rows.
    Runs after flow.js, which copies the plain links into the phone menu; without this file all of them stay plain links. */
 {
 const nav = document.querySelector('.bar nav'), phone = document.querySelector('.mm>div'), deck = document.querySelector('.deck'), REG = '../register/index.html', HOME = deck.hidden ? 'index.html' : '';   // other pages carry the deck hidden, only for these previews
 const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`, row = (i, t, d) => `${im(i)}<span><b>${t}</b><small>${d}</small></span>`;
-const find = `<a class="lk5" href="${HOME}#courses">${im('pin')}Find a course near you${im('arrow')}</a>`;
 
-const topics = [['money', 'card', 'Finance', 'Banking, Tally and GST'], ['tech', 'cloud', 'IT and software', 'Java, testing, cloud and AI'], ['biz', 'trend', 'Business', 'Marketing and supply chain'], ['office', 'file', 'Office skills', 'Excel, slides and interviews']];
 const programmes = [['centre', 'Skills to Win', 'Banking, IT and retail', HOME + '#courses'], ['ailab', 'School of AI', 'AI and cybersecurity', REG], ['germany', 'Work in Germany', 'For nurses, to begin', HOME + '#tb3']];
 const more = [['case', 'Earn while you learn', REG], ['heart', 'See if I qualify for free', HOME + '#scholarship'], ['pin', 'Learn at your college', HOME + '#places']];
 /* tab and scene in the hero that show each one; the preview is a copy of that scene */
 const tools = [['shield', 'Job Readiness Test', 'See your grade and next step', 0, 2], ['chat', 'Speak English with Riya', 'A little every day, no marks', 1, 0], ['file', 'Resume', 'One that hiring software can read', 2, 0], ['mic', 'Practice interviews', 'On video, at home', 2, 1], ['case', 'Jobs', 'Find one that fits you, and apply', 2, 2]];
 const tool = ([i, t, d, tab, sc]) => `<a href="${HOME}#tb${tab}" data-tab="${tab}" data-sc="${sc}">${row(i, t, d)}</a>`;
 const shot = (tab, sc) => { const s = deck.querySelectorAll('.pan5')[tab].querySelectorAll('.sc')[sc].cloneNode(true); s.className = 'sc'; return `<div class="art" data-tone="${tab}" aria-hidden="true">${s.outerHTML}</div>` };
-const course = c => `<li><a href="${REG}"><b>${c.name}</b><small>${c.hours} hours</small><small class="fee5">${feeText(c)}</small>${im('arrow')}</a></li>`;
 
 const PANELS = {
-  Courses: `<ul class="ml5">${topics.map(([k, i, t, d]) => `<li><button>${row(i, t, d)}</button><div class="mr5"><p>Pick a course to register</p><ul>${COURSES.filter(c => c.topic === k).map(course).join('')}</ul></div></li>`).join('')}<li>${find}</li></ul>`,
   Programmes: `<ul class="mc5">${programmes.map(([k, t, d, h]) => `<li><a href="${h}"><b>${t}</b><small>${d}</small><span class="pic5" aria-hidden="true">${`<img src="img/places/${k}.webp" width="560" height="651" alt="" loading="lazy">`.repeat(2)}</span></a></li>`).join('')}</ul><div class="mo5"><p>More ways in</p>${more.map(([i, t, h]) => `<a href="${h}">${im(i)}<b>${t}</b>${im('arrow')}</a>`).join('')}</div>`,
   'Get job-ready': `<ul class="ml5">${tools.map(t => `<li>${tool(t)}${shot(t[3], t[4])}</li>`).join('')}</ul>`,
 };
 const FOLDS = {
-  Courses: find + `<p>Free online courses</p>` + ['excel', 'interview', 'marketing'].map(id => COURSES.find(c => c.id === id)).map(c => `<a href="${REG}">${im('check')}<span><b>${c.name}</b><small>${c.hours} hours</small></span></a>`).join(''),
   Programmes: programmes.map(([k, t, d, h]) => `<a href="${h}"><img src="img/places/${k}.webp" width="560" height="651" alt="" loading="lazy">${`<span><b>${t}</b><small>${d}</small></span>`}</a>`).join('') + more.map(([i, t, h]) => `<a href="${h}">${im(i)}<span><b>${t}</b></span></a>`).join(''),
   'Get job-ready': tools.map(tool).join(''),
 };
