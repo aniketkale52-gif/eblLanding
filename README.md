@@ -1,7 +1,9 @@
 # EduBridge Learning: landing page
 
-Design prototype. Plain HTML, CSS and JavaScript, no build step: open `index.html`, which goes to the latest version.
+Design prototype. Plain HTML, CSS and JavaScript, no build step: open `index.html`, which goes to V5.1, the current version.
 
+- `v5.1/`: the current design. It also uses `v4/v4.css` and `shared/`, so keep both
+- `v1/` to `v5/`: older designs, kept at their own links and not linked from V5.1. Take them offline before launch
 - `v1/`: the violet design
 - `v2/`: the light design (`v2.css` holds its own styles)
 - `shared/`: used by both versions: images, fonts, base styles, the course list (`courses.js`) and the course pages
@@ -9,10 +11,10 @@ Design prototype. Plain HTML, CSS and JavaScript, no build step: open `index.htm
 - `about.html` in each version is the About us page
 - In each version, `courses.html` is the course list and `courses.html#java` opens one course
 
-To start a V3: copy `v2/` to `v3/`, add `'v3'` to `shared/version.js`, and change `v2` to `v3` in the root `index.html`.
+`shared/version.js` is the switcher between versions. Only V1 to V5 load it.
 A change in `shared/` affects every version.
 
-Before launch, delete `shared/version.js` (the V1 | V2 switch) and its script tags, and the `noindex` line in each page.
+Before launch, remove the `noindex` line in each V5.1 page.
 
 The more polished design from before the flow review is in commit `644c8ca`.
 
