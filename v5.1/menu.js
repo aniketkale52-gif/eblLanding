@@ -5,7 +5,7 @@ const nav = document.querySelector('.bar nav'), phone = document.querySelector('
 const im = n => `<svg class="im" aria-hidden="true"><use href="#i-${n}"/></svg>`, row = (i, t, d) => `${im(i)}<span><b>${t}</b><small>${d}</small></span>`;
 
 /* tab and scene in the hero that show each one; the preview is a copy of that scene */
-const tools = [['shield', 'Job Readiness Test', 'See your grade and next step', 0, 2], ['chat', 'Speak English with Riya', 'A little every day, no marks', 1, 0], ['file', 'Resume', 'One that hiring software can read', 2, 0], ['mic', 'Practice interviews', 'On video, at home', 2, 1], ['case', 'Jobs', 'Find one that fits you, and apply', 2, 2]];
+const tools = [['shield', 'Job Readiness Test', 'See your grade and next step', 0, 2], ['chat', 'Speak English with Riya', 'A little every day, no marks', 1, 0], ['case', 'Resume and interviews', 'Get ready, then apply for jobs', 2, 0], ['plane', 'International placement', 'Nurses to Germany first', 3, 0]];
 const tool = ([i, t, d, tab, sc]) => `<a href="${HOME}#tb${tab}" data-tab="${tab}" data-sc="${sc}">${row(i, t, d)}</a>`;
 const shot = (tab, sc) => { const s = deck.querySelectorAll('.pan5')[tab].querySelectorAll('.sc')[sc].cloneNode(true); s.className = 'sc'; return `<div class="art" aria-hidden="true">${s.outerHTML}</div>` };
 

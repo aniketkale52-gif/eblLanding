@@ -2,7 +2,7 @@
 :is(.let5,.how5,.did5,.aim5,.tem5,.off5){max-width:1128px;margin:auto;padding:0 24px}
 :is(.let5,.how5,.did5,.aim5,.tem5,.off5) h2{font-size:clamp(26px,2.5vw,34px);line-height:1.2;letter-spacing:-.018em;text-wrap:balance}
 .sub5{padding-bottom:0}.sub5 .msg{padding-bottom:44px}.sub5 .msg p{margin-bottom:0}.sub5 h1{letter-spacing:-.025em}.sub5 .flow{opacity:.45}:is(.con5,.trm5) .flow{display:none}
-main>section:is(.let5,.aim5):not(.hero){--up:112px}
+main>section:is(.let5,.aim5):not(.hero){--up:84px}
 
 /* about: class photos drift by under the headline, like the partner logos on the home page */
 .snap5{display:flex;width:max-content;margin-bottom:52px}.snap5 ul{display:flex;gap:18px;padding:0 18px 26px 0;margin:0;list-style:none}.snap5 img{display:block;width:216px;height:252px;object-fit:cover;border-radius:24px;box-shadow:0 18px 34px -22px rgba(41,51,83,.55)}.snap5 li:nth-child(even){translate:0 26px}
@@ -43,7 +43,7 @@ main>.twrap{--tr:24px;--ts:none;width:min(1080px,100% - 48px);padding:56px 0 0;s
 @media (max-width:940px){.twrap .tdoc{padding:0;background:none;box-shadow:none}main>.twrap{padding-top:32px}.tsel select{height:52px;border:1.5px solid var(--line);border-radius:26px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B43B5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10L12 15L17 10'/%3E%3C/svg%3E") right 16px center/20px no-repeat}
 .pap5{padding:32px 32px 28px}.let5 img{position:static;display:block;margin:18px auto -44px}.tem5 ul{grid-template-columns:1fr 1fr}.cin5{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:48px}.cin5>div{position:relative}.con5 canvas{--s:200px;position:absolute;right:0;bottom:-46px;margin:0}
 .off5>div{grid-template-columns:1fr 1fr}.off5 figure{grid-column:1/-1}}
-@media (max-width:700px){:is(.let5,.how5,.did5,.aim5,.tem5,.off5){padding:0 20px}main>section:is(.let5,.aim5):not(.hero){--up:76px}
+@media (max-width:700px){:is(.let5,.how5,.did5,.aim5,.tem5,.off5){padding:0 20px}main>section:is(.let5,.aim5):not(.hero){--up:60px}
 .sub5 .msg{padding-bottom:32px}.snap5{margin-bottom:36px}.snap5 ul{gap:12px;padding-right:12px}.snap5 img{width:158px;height:190px;border-radius:20px}
 .let5>div{margin-inline:-8px;padding:14px 14px 44px;border-radius:24px}.pap5{padding:26px 22px 24px;font-size:16px}.let5 img{width:160px}
 .how5>div{display:block}.how5>div>div{padding:0}.how5 img{width:270px;margin:20px auto 0}.how5 ol{display:block;padding:28px 0 0}.how5 li{padding:0 0 22px 28px;border-left:2px solid var(--v3);margin-left:7px}.how5 li:last-child{padding-bottom:0}.how5 li::before{left:-9px;top:4px}

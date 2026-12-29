@@ -61,7 +61,7 @@ h1,h2{font-weight:500}.btn.big{min-height:48px;padding:10px 24px;font-size:15px;
 /* 4 programmes */
 .prog{display:flex;align-items:center;gap:16px;width:min(390px,100%);padding:20px 22px}.prog .im{width:32px;height:32px;color:var(--a)}
 /* photos drift in three columns, edge to edge */
-#tp3 .sc:first-child{place-content:stretch;align-items:end;margin:-22px -28px;padding-bottom:22px;overflow:hidden;border-radius:18px}.mont5{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 12px}.mont5 div{display:grid;gap:12px;align-content:start}.mont5 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}.mont5 div:nth-child(2){margin-top:-150px}.mont5+.say6{position:relative}
+:is(#tp3,.ml5) .sc:has(>.mont5){place-content:stretch;align-items:end;margin:-22px -28px;padding-bottom:22px;overflow:hidden;border-radius:18px}.mont5{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 12px}.mont5 div{display:grid;gap:12px;align-content:start}.mont5 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}.mont5 div:nth-child(2){margin-top:-150px}.mont5+.say6{position:relative}
 .pick5,.days5,.chk5{width:min(350px,100%)}.jobs5{width:min(380px,100%)}
 .pick5 ul,.chk5 ul{display:grid;gap:9px;margin-top:12px}.pick5 li,.chk5 li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:6px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:15px;font-weight:500;line-height:1.35}.pick5 .chose{border-color:var(--a)}.pick5 .im{color:var(--a)}
 .days5 b{font-size:20px}.days5 ol{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px;text-align:center;font-size:13px;font-weight:500;color:var(--soft)}.days5 i{display:grid;place-items:center;aspect-ratio:1;margin-bottom:5px;border-radius:50%;background:var(--mid);color:var(--a)}.days5 .im{width:20px;height:20px}
@@ -154,8 +154,8 @@ img.lg5{display:block;width:auto;height:28px}
 /* no mouse to point with: the banner stays in colour, and so do the cards when they are not a swipe row */
 @media (min-width:701px) and (hover:none){.pic5 img+img{opacity:1}}
 /* one rhythm: every section sets only the space above itself */
-main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin-top:calc(96px - var(--up))}main>section:last-child{margin-bottom:104px}main>section:not(.hero,.num5):has(.hi){--up:88px}
-@media (max-width:700px){main>section:not(.hero,.num5){--up:76px;scroll-margin-top:calc(84px - var(--up))}main>section:last-child{margin-bottom:64px}}
+main>section:not(.hero,.num5){--up:84px;padding-block:var(--up) 0;scroll-margin-top:calc(96px - var(--up))}main>section:last-child{margin-bottom:104px}main>section:not(.hero,.num5):has(.hi){--up:64px}
+@media (max-width:700px){main>section:not(.hero,.num5){--up:60px;scroll-margin-top:calc(84px - var(--up))}main>section:last-child{margin-bottom:64px}}
 /* hover menu (menu.js): one panel per word, all in the same spot under the bar, so moving along fades one into the next */
 /* sits midway between the logo and Log in; -12px because the last word has no pill to fill its padding */.bar nav{position:relative;left:auto;translate:none;margin-right:-12px;align-items:center}.mw5{display:flex;align-items:center}.bar nav .mw5>a{padding-right:2px}.mw5>button{display:grid;place-items:center;width:20px;height:44px;margin-right:9px;padding:0;border:0;border-radius:12px;background:none;color:inherit}.mw5>button .im{width:14px;height:14px;rotate:90deg;transition:rotate .25s var(--ease)}.mw5.on>button .im{rotate:-90deg}.bar nav .mw5.on>a,.mw5.on>button,.mw5>button:hover{color:var(--violet)}
 .mp5{position:absolute;top:calc(100% + 8px);display:none;width:max-content;padding:8px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(41,51,83,.06),0 30px 60px -24px rgba(41,51,83,.42);opacity:0;pointer-events:auto;transition:opacity .18s,display .18s allow-discrete}.mw5.on .mp5{z-index:1;display:grid;opacity:1}@starting-style{.mw5.on .mp5{opacity:0}}.mp5::before{content:"";position:absolute;inset:-12px 0 100%}
@@ -163,7 +163,7 @@ main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin
 /* rows on the left; the open row takes the colour of its preview on the right and runs into it, with two small curves where they meet */
 .mp5:has(.ml5){padding-right:416px}.ml5{position:relative;display:grid;align-content:space-between;width:300px;height:372px}
 .ml5>li{--bg:#E3DBFA;--mid:#D3C5F8;--deep:#C3B1F5;--a:#5B43B5;--r:14px}
-.bar .ml5>li>a{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 12px;border-radius:16px 0 0 16px;transition:none}.bar .ml5>.on>a{margin-right:-1px;background:var(--bg)}.bar nav .ml5>li>a:hover{color:var(--navy)}
+.bar .ml5>li>a{position:relative;display:flex;align-items:center;gap:14px;min-height:87px;padding:8px 12px;border-radius:16px 0 0 16px;transition:none}.bar .ml5>.on>a{margin-right:-1px;background:var(--bg)}.bar nav .ml5>li>a:hover{color:var(--navy)}
 .ml5>.on>a::before,.ml5>.on>a::after{content:"";position:absolute;right:0;width:var(--r);height:var(--r);background:radial-gradient(circle at 0 0,transparent calc(var(--r) - .5px),var(--bg) var(--r))}.ml5>.on>a::before{bottom:100%}.ml5>.on>a::after{top:100%;scale:1 -1}
 .ml5>li>a>.im{flex:none;width:42px;height:42px;padding:10px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--violet)}
 .ml5 .art{position:absolute;left:100%;top:0;width:408px;height:100%;opacity:0;visibility:hidden;transition:none}.ml5 .art::before{content:none}.ml5>.on>.art{opacity:1;visibility:visible}.ml5 .art .sc{transform:none}/* first and last sit level with the preview, so their outer edge is one straight line */.ml5>li:first-child .art{border-top-left-radius:0}.ml5>li:last-child .art{border-bottom-left-radius:0}.bar .ml5>li:first-child>a{border-top-left-radius:18px}.bar .ml5>li:last-child>a{border-bottom-left-radius:18px}.ml5>li:first-child>a::before,.ml5>li:last-child>a::after{content:none!important}
@@ -196,12 +196,12 @@ main>section:not(.hero,.num5){--up:112px;padding-block:var(--up) 0;scroll-margin
 @media (max-width:900px){.faq5{grid-template-columns:250px minmax(0,1fr);column-gap:36px}}
 @media (max-width:700px){.faq5{display:block;padding:0 20px}.faq5 details:first-child{margin-top:8px}.faq5 .qs summary{min-height:64px;font-size:16.5px}.faq5 summary::before{flex-basis:36px}.faq5 details p{padding:0 8px 22px 36px}}
 /* last button. One piece with the footer: the footer's own top is a gentle hill, edged with the logo's two lines, and Riya (drawn by riya.js) stands on it */
-main>section.end5:last-child{--up:112px;position:relative;margin-bottom:0;background:linear-gradient(rgba(207,193,246,0),#CFC1F6)}
+main>section.end5:last-child{--up:84px;position:relative;margin-bottom:0;background:linear-gradient(rgba(207,193,246,0),#CFC1F6)}
 .in5{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,56px);width:min(1200px,100% - 48px);margin:auto}.in5>div{padding-bottom:84px}
 .end5 h2{font-size:clamp(26px,2.5vw,34px);line-height:1.2;letter-spacing:-.018em}.end5 p{margin:8px 0 22px;font-size:17px;color:var(--soft)}
 .end5 canvas{--s:330px;position:relative;z-index:2;flex:none;width:var(--s);height:var(--s);margin:-70px 0 calc(var(--s)*-.1 + 42px);pointer-events:none;background:radial-gradient(closest-side,rgba(8,12,28,.75),transparent) 50% 94%/56% 7% no-repeat}
 .ft{position:relative;z-index:1;margin-top:-72px;padding-top:108px;border-radius:50% 50% 0 0/72px 72px 0 0;box-shadow:0 -7px 0 rgba(255,255,255,.6),0 -16px 0 rgba(255,255,255,.28)}
-@media (max-width:700px){main>section.end5:last-child{--up:76px}.in5{display:flow-root;width:calc(100% - 40px)}.in5>div{padding-bottom:0}.end5 .btn{width:100%}.end5 p{font-size:16px}.end5 canvas{--s:250px;display:block;margin:-10px auto calc(var(--s)*-.1 + 24px)}.ft{margin-top:-44px;padding-top:80px;border-radius:50% 50% 0 0/44px 44px 0 0}}
+@media (max-width:700px){main>section.end5:last-child{--up:60px}.in5{display:flow-root;width:calc(100% - 40px)}.in5>div{padding-bottom:0}.end5 .btn{width:100%}.end5 p{font-size:16px}.end5 canvas{--s:250px;display:block;margin:-10px auto calc(var(--s)*-.1 + 24px)}.ft{margin-top:-44px;padding-top:80px;border-radius:50% 50% 0 0/44px 44px 0 0}}
 /* the page behind the sections: the dashboard's own backdrop (apex-vercel/ds4-page.css, .p6-ground). Fixed, so the glows stay in the corners while the page scrolls */
 body{background:#F5F6FB}
 body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(640px 520px at 6% 4%,rgba(127,119,221,.38),transparent 70%),radial-gradient(560px 460px at 97% 3%,rgba(236,179,82,.34),transparent 70%),radial-gradient(760px 480px at 50% 104%,rgba(229,156,192,.32),transparent 70%),radial-gradient(560px 440px at 32% 42%,rgba(183,174,240,.26),transparent 70%)}
@@ -278,4 +278,4 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-grad
 .ul5{position:relative;white-space:nowrap}.ul5::after{content:"";position:absolute;z-index:-1;left:-2px;right:-2px;bottom:-.14em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C25 2 68 1.500 98 5' fill='none' stroke='%23EDB140' stroke-width='3.500' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%}
 h2:has(.ul5){position:relative;z-index:0}
 @media (prefers-reduced-motion:no-preference){.ul5::after{clip-path:inset(-4px 100% -4px 0)}.ul5.on5::after{clip-path:inset(-4px 0);transition:clip-path .8s .25s cubic-bezier(.6,0,.2,1)}}
-@media (max-width:700px){main>section:not(.hero,.num5):has(.hi){--up:60px}}
+@media (max-width:700px){main>section:not(.hero,.num5):has(.hi){--up:48px}}
