@@ -1,4 +1,5 @@
 /* numbers and awards in a bento grid: coloured tiles for the big numbers, white ones for the rest, the cabinet with every award is the widest. No script */
+.beat7{--bg:#EDE7FD;--mid:#D3C5F8;--deep:#C3B1F5;--a:#5B43B5}.beat7[data-tone="1"]{--bg:#FBE9BC;--mid:#F8DA8C;--deep:#F3CC6B;--a:#7F5200}.beat7[data-tone="2"]{--bg:#E3EFB6;--mid:#D0E488;--deep:#BDD660;--a:#4A6100}.beat7[data-tone="3"]{--bg:#D3E6FC;--mid:#B9D8FA;--deep:#9CC5F4;--a:#1C599E}
 .prf9{max-width:1128px;margin:auto;padding:0 24px;text-align:center}.prf9 :is(ul,dl){margin:0;padding:0;list-style:none}
 .prf9 h2,.prf9 h3{font-size:clamp(26px,2.5vw,34px);font-weight:500;line-height:1.2;letter-spacing:-.018em;text-wrap:balance}.prf9>p{max-width:620px;margin:10px auto 0;font-size:16px;line-height:1.6;color:var(--soft);text-wrap:balance}
 /* the bridge, 72% of the way filled */
