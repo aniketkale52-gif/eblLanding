@@ -105,7 +105,9 @@ h1,h2{font-weight:500}.btn.big{min-height:48px;padding:10px 24px;font-size:15px;
 html{scroll-padding-top:82px}.nav{transition:background .3s,box-shadow .3s}.nav .bar,.ft .wrap{max-width:1080px} /* same stop as every section: 1128px less its 24px sides */
 @media (max-width:700px){.nav{padding-inline:20px}.ft .wrap{width:calc(100% - 40px)}}
 .nav .bar{height:64px;margin-top:0;padding:0}.nav .bar::before{display:none}.nav .logo img{height:38px;margin-left:-4px}.bar nav a,.login{font-size:14.5px}.nav .btn{min-height:44px;font-size:14.5px}
-.nav.stuck{pointer-events:auto;background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line),0 10px 26px -22px rgba(41,51,83,.5)}
+/* blurry glass on laptops, plain white on phones. The blur sits on ::before, so it can't trap the dropdown */
+@media (min-width:901px) and (hover:hover){.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);opacity:0;transition:opacity .3s}.nav.stuck::before{opacity:1}.nav.nav.stuck{background:none}}
+.nav.stuck{pointer-events:auto;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 26px -22px rgba(41,51,83,.5)}
 /* partner logos (V4's moving belt), then the numbers */
 .num5{max-width:1128px;margin:auto;padding:44px 24px 0;text-align:center}.num5 .belt{margin:0}.num5 .run ul{gap:110px;padding-right:110px}.num5 .run li,.num5 .run li:hover{width:auto;height:auto;padding:0;background:none;box-shadow:none}.num5 li img{width:auto;height:var(--h);max-width:none;filter:grayscale(1);opacity:.62}
 .num5 p{margin:44px 0 26px;font-size:15px;text-wrap:balance}.num5 dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px}.num5 dl div{display:flex;flex-direction:column-reverse;gap:2px}.num5 dd{color:var(--violet);font-size:clamp(30px,3vw,42px);font-weight:400;line-height:1.25;letter-spacing:-.025em}.num5 dt{font-size:14.5px;color:var(--soft)}
