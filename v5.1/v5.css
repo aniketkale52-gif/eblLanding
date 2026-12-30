@@ -104,7 +104,7 @@ h1,h2{font-weight:500}.btn.big{min-height:48px;padding:10px 24px;font-size:15px;
 /* nav: pinned full width, no pill; only its background changes, so nothing jumps */
 html{scroll-padding-top:82px}.nav{transition:background .3s,box-shadow .3s}.nav .bar,.ft .wrap{max-width:1080px} /* same stop as every section: 1128px less its 24px sides */
 @media (max-width:700px){.nav{padding-inline:20px}.ft .wrap{width:calc(100% - 40px)}}
-.nav .bar{height:64px;margin-top:0;padding:0}.nav .bar::before{display:none}.nav .logo img{height:38px;margin-left:-4px}.bar nav a,.login{font-size:14.5px}.nav .btn{min-height:44px;font-size:14.5px}
+.nav .bar{height:64px;margin-top:0;padding:0}.nav .bar::before{display:none}.nav .logo img{height:64px;margin-left:-9px}.bar nav a,.login{font-size:14.5px}.nav .btn{min-height:44px;font-size:14.5px}
 /* blurry glass on laptops, plain white on phones. The blur sits on ::before, so it can't trap the dropdown */
 @media (min-width:901px) and (hover:hover){.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);opacity:0;transition:opacity .3s}.nav.stuck::before{opacity:1}.nav.nav.stuck{background:none}}
 .nav.stuck{pointer-events:auto;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 26px -22px rgba(41,51,83,.5)}
