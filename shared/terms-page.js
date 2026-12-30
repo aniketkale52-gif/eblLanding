@@ -415,6 +415,7 @@ const TERMS = `<article id="updation_of_term" data-v="Version-2024_07_11" hidden
 </article>`;
 
 const box = document.querySelector('#terms');
+if (box) { // V5.1 shows all the terms on one page instead: v5.1/terms.js
 box.innerHTML = `<label class="tsel">Pick a topic<select></select></label><nav class="toc" aria-label="Topics"></nav><div class="tdoc">${TERMS}<p class="tnext"><a></a></p></div>`;
 const docs = [...box.querySelectorAll('article')], toc = box.querySelector('.toc'), pick = box.querySelector('select'), next = box.querySelector('.tnext a');
 const title = d => d.querySelector('h2').innerHTML;
@@ -434,3 +435,4 @@ function show(scroll) {
 pick.addEventListener('change', () => location.hash = pick.value);
 addEventListener('hashchange', () => show(true));
 show(!!location.hash);
+}
