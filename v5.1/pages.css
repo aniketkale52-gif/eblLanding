@@ -48,7 +48,7 @@ main>.twrap{--tr:24px;--ts:none;column-gap:56px;width:min(1080px,100% - 48px);pa
 .twrap .tdoc h2{font-size:clamp(25px,2.4vw,32px);letter-spacing:-.018em}.twrap .tdoc :is(b,h3){font-weight:500}.twrap .tdoc p{max-width:none}
 .who5{width:min(1080px,100% - 48px);margin:56px auto 0;padding:22px 26px;border-radius:20px;background:rgba(255,255,255,.7);font-size:14px;line-height:1.6;color:var(--soft)}.who5 b{display:block;margin-bottom:4px;font-weight:500;color:var(--navy)}
 
-@media (max-width:940px){main>.twrap{padding-top:24px}.twrap .toc{display:none}.tsel{position:sticky;top:76px;z-index:5}.tsel select{position:relative;box-shadow:0 14px 30px -16px rgba(41,51,83,.45)}.tsel::before{content:"";position:absolute;inset:-12px -20px -14px;background:linear-gradient(#fff 60%,rgba(255,255,255,0));opacity:0;pointer-events:none}.tsel.stuck::before{opacity:1}
+@media (max-width:940px){main>.twrap{padding-top:24px}.twrap .toc{display:none}.tsel{position:sticky;top:76px;z-index:5}.tsel select{position:relative;box-shadow:0 14px 30px -16px rgba(41,51,83,.45)}.tsel::before{content:"";position:absolute;inset:-12px -24px -14px;background:linear-gradient(#fff 60%,rgba(255,255,255,0));opacity:0;pointer-events:none}.tsel.stuck::before{opacity:1}
 .twrap .tdoc{gap:44px}.tdoc article+article{padding-top:44px}.twrap .tdoc article{scroll-margin-top:62px}.twrap .tdoc article+article{scroll-margin-top:18px}.twrap .tdoc h3{scroll-margin-top:70px}
 .tsel select{height:52px;border:1.5px solid var(--line);border-radius:26px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B43B5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10L12 15L17 10'/%3E%3C/svg%3E") right 16px center/20px no-repeat}
 .pap5{padding:32px 32px 28px}.let5 img{position:static;display:block;margin:18px auto -44px}.tem5 ul{grid-template-columns:1fr 1fr}.cin5{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:48px}.cin5>div{position:relative}.con5 canvas{--s:200px;position:absolute;right:0;bottom:-46px;margin:0}
@@ -61,6 +61,6 @@ main>.twrap{--tr:24px;--ts:none;column-gap:56px;width:min(1080px,100% - 48px);pa
 .tem5 ul{grid-template-columns:1fr;gap:22px;margin-top:26px}.tem5 li{align-items:flex-start}.tem5 img{width:92px;height:92px;border-radius:24px}
 .cin5{width:calc(100% - 40px);padding:88px 0 36px}.con5 canvas{--s:130px;right:-14px;bottom:-40px}.con5 .kform{margin-inline:-8px;padding:24px 18px}
 .off5>div{grid-template-columns:1fr;gap:14px}.off5 :is(figure,a){min-height:0;padding:24px 22px}.off5 a b{margin-top:18px}.off5 figure{padding-bottom:230px}.off5 img{right:50%;translate:50% 0;width:180px}
-main>.twrap,.who5{width:calc(100% - 40px)}.trm5 nav a{font-size:14.5px;padding:0 14px 0 11px}}
+main>.twrap,.who5{width:calc(100% - 40px)}.tsel::before{inset-inline:-20px}.trm5 nav a{font-size:14.5px;padding:0 14px 0 11px}}
 /* narrow phones: room for Riya under the email address, so she never covers it */
 @media (max-width:375px){.cin5>div{padding-bottom:56px}}
