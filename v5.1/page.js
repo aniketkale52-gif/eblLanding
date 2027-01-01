@@ -8,7 +8,7 @@ addEventListener('scroll', stuck, { passive: true }); stuck();
 
 /* dots follow the mouse; placed first and then shown, so they never slide in from the last spot */
 const dots = $('.dots');
-if (matchMedia('(hover:hover)').matches) {
+if (dots && matchMedia('(hover:hover)').matches) {
   hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); dots.style.setProperty('--x', e.clientX - b.left + 'px'); dots.style.setProperty('--y', e.clientY - b.top + 'px'); void dots.offsetWidth; dots.classList.add('on') });
   hero.addEventListener('pointerleave', () => dots.classList.remove('on'));
 }
