@@ -182,7 +182,7 @@
       cancelAnimationFrame(raf);
       if (e.isIntersecting && !calm) { seen = 0; peek.classList.remove('r-in', 'r-low'); last = performance.now(); raf = requestAnimationFrame(frame); }
     }).observe(peek);
-    document.querySelectorAll('.sub5 canvas, .end5 canvas').forEach(beside);
+    document.querySelectorAll('.sub5 canvas, .end5:not(.vz) canvas').forEach(beside);
   });
 
   // ---- all of her, on the footer's edge and the contact page: waves when she comes into view, then looks around and follows the mouse. Drawn with the hero's canvas and copied over, so there is one WebGL context.
